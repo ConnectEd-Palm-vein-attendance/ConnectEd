@@ -1,0 +1,23 @@
+bin/
+obj/
+*.user
+.vs/
+*.suo
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+.claude
+.claude/agents
+CLAUDE.md
+
+# Android
+android/.gradle/
+android/local.properties
+android/gradle_build.log
+android/*/build/
+android/**/build/
+android/.idea/
+android/*.iml
+android/**/*.iml
+android/captures/
+android/.cxx/

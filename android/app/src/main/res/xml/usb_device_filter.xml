@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HFSecurity / JX palm-vein module, PV915 OTG. USB VID 0xA7A9 (42921), PID 0x0619 (1561). -->
+    <usb-device vendor-id="42921" product-id="1561" />
+</resources>

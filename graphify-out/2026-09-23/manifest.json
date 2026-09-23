@@ -1,0 +1,254 @@
+{
+  "ConnectEd.Palm.sln": {
+    "mtime": 1788986874.6682806,
+    "seen": 1789990969.777032,
+    "ast_hash": "657b79d99b0af6cdfa590a395faaef11",
+    "semantic_hash": "657b79d99b0af6cdfa590a395faaef11"
+  },
+  "android/app/build.gradle.kts": {
+    "mtime": 1789184203.1659892,
+    "seen": 1789990969.7770462,
+    "ast_hash": "9965d29d3673c7eb198f934a851ada7f",
+    "semantic_hash": "9965d29d3673c7eb198f934a851ada7f"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/MainActivity.kt": {
+    "mtime": 1789184396.874278,
+    "seen": 1789990969.7770522,
+    "ast_hash": "f405660803a8cceeebab322db799ae4b",
+    "semantic_hash": "f405660803a8cceeebab322db799ae4b"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/data/EnrolledUser.kt": {
+    "mtime": 1789184218.1069455,
+    "seen": 1789990969.7770562,
+    "ast_hash": "762aa484339f5a839b989af5683f6599",
+    "semantic_hash": "762aa484339f5a839b989af5683f6599"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/data/PalmDbHelper.kt": {
+    "mtime": 1789184225.5447261,
+    "seen": 1789990969.77706,
+    "ast_hash": "1be24e5b63a9fb7b578e82ab4d52705d",
+    "semantic_hash": "1be24e5b63a9fb7b578e82ab4d52705d"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/data/PalmRepository.kt": {
+    "mtime": 1789184236.0826516,
+    "seen": 1789990969.7770638,
+    "ast_hash": "a5c973a1046493c81c87aac544316264",
+    "semantic_hash": "a5c973a1046493c81c87aac544316264"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/data/TemplateCrypto.kt": {
+    "mtime": 1789184213.252022,
+    "seen": 1789990969.7770681,
+    "ast_hash": "264ba6c3e760da66b1f1e3f3c1cd0692",
+    "semantic_hash": "264ba6c3e760da66b1f1e3f3c1cd0692"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/palm/PalmModels.kt": {
+    "mtime": 1789184116.10238,
+    "seen": 1789990969.7770724,
+    "ast_hash": "9316d3b757ca66cfd4a83a384ed0e710",
+    "semantic_hash": "9316d3b757ca66cfd4a83a384ed0e710"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/palm/PalmScanner.kt": {
+    "mtime": 1789184195.071693,
+    "seen": 1789990969.7770762,
+    "ast_hash": "a62995d67d6944b43e0d126ae22653d9",
+    "semantic_hash": "a62995d67d6944b43e0d126ae22653d9"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt": {
+    "mtime": 1789184390.2749004,
+    "seen": 1789990969.7770798,
+    "ast_hash": "2934b7812da1ebe2230aeb48117b3fb6",
+    "semantic_hash": "2934b7812da1ebe2230aeb48117b3fb6"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/ui/PalmViewModel.kt": {
+    "mtime": 1789184288.7246475,
+    "seen": 1789990969.7770839,
+    "ast_hash": "e3e258a031d6285d0615c753d41ce15d",
+    "semantic_hash": "e3e258a031d6285d0615c753d41ce15d"
+  },
+  "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt": {
+    "mtime": 1789184246.8228703,
+    "seen": 1789990969.777088,
+    "ast_hash": "dd2466bfe000523d77f500e3155afe33",
+    "semantic_hash": "dd2466bfe000523d77f500e3155afe33"
+  },
+  "android/build.gradle.kts": {
+    "mtime": 1789184059.9614744,
+    "seen": 1789990969.777092,
+    "ast_hash": "5074809a5a0018c02de1bd9d0314cc6a",
+    "semantic_hash": "5074809a5a0018c02de1bd9d0314cc6a"
+  },
+  "android/gradlew": {
+    "mtime": 1789184039.8905902,
+    "seen": 1789990969.7770965,
+    "ast_hash": "c6ea21dea2d500b277296894708cf792",
+    "semantic_hash": "c6ea21dea2d500b277296894708cf792"
+  },
+  "android/settings.gradle.kts": {
+    "mtime": 1789184054.8169734,
+    "seen": 1789990969.7771006,
+    "ast_hash": "5989c0ca5b0fd5c996fca960746a83e4",
+    "semantic_hash": "5989c0ca5b0fd5c996fca960746a83e4"
+  },
+  "docs/vendor/JXPalmAPI.h": {
+    "mtime": 1788987525.4129598,
+    "seen": 1789990969.7771044,
+    "ast_hash": "79a2623034473c4ac2a4e7831d50d96a",
+    "semantic_hash": "79a2623034473c4ac2a4e7831d50d96a"
+  },
+  "global.json": {
+    "mtime": 1788986863.7310424,
+    "seen": 1789990969.7771087,
+    "ast_hash": "081451badee4998df6b74ca64a79ede0",
+    "semantic_hash": "081451badee4998df6b74ca64a79ede0"
+  },
+  "src/ConnectEd.Palm/App.xaml": {
+    "mtime": 1788987323.050833,
+    "seen": 1789990969.7771125,
+    "ast_hash": "beb88b1969560828c46cfd6c47a26fd7",
+    "semantic_hash": "beb88b1969560828c46cfd6c47a26fd7"
+  },
+  "src/ConnectEd.Palm/App.xaml.cs": {
+    "mtime": 1788987330.1962411,
+    "seen": 1789990969.7771175,
+    "ast_hash": "70f77bea403a9f37407f17385d199afe",
+    "semantic_hash": "70f77bea403a9f37407f17385d199afe"
+  },
+  "src/ConnectEd.Palm/AssemblyInfo.cs": {
+    "mtime": 1788986872.9676988,
+    "seen": 1789990969.7771215,
+    "ast_hash": "8a158a8a488c0dd7d226a06783fc2860",
+    "semantic_hash": "8a158a8a488c0dd7d226a06783fc2860"
+  },
+  "src/ConnectEd.Palm/ConnectEd.Palm.csproj": {
+    "mtime": 1788987010.4532444,
+    "seen": 1789990969.7771258,
+    "ast_hash": "7460c50e0f8709169994a81c60c42ece",
+    "semantic_hash": "7460c50e0f8709169994a81c60c42ece"
+  },
+  "src/ConnectEd.Palm/Converters/AppConverters.cs": {
+    "mtime": 1788988955.0544438,
+    "seen": 1789990969.7771301,
+    "ast_hash": "382582b7a15d6c85d0abe5316036c5d9",
+    "semantic_hash": "382582b7a15d6c85d0abe5316036c5d9"
+  },
+  "src/ConnectEd.Palm/Data/EnrolledUser.cs": {
+    "mtime": 1788987222.729159,
+    "seen": 1789990969.7771363,
+    "ast_hash": "0181115e75c849f18b3f4e3da26582ae",
+    "semantic_hash": "0181115e75c849f18b3f4e3da26582ae"
+  },
+  "src/ConnectEd.Palm/Data/PalmDatabase.cs": {
+    "mtime": 1788987458.8560646,
+    "seen": 1789990969.7771401,
+    "ast_hash": "7d0e4b7601f3cd9842866979fc89b811",
+    "semantic_hash": "7d0e4b7601f3cd9842866979fc89b811"
+  },
+  "src/ConnectEd.Palm/Data/TemplateProtector.cs": {
+    "mtime": 1788987217.8677604,
+    "seen": 1789990969.7771435,
+    "ast_hash": "975004fcb49abbae41e484e7e0742c18",
+    "semantic_hash": "975004fcb49abbae41e484e7e0742c18"
+  },
+  "src/ConnectEd.Palm/Interop/JXPalmNative.cs": {
+    "mtime": 1788987109.3923721,
+    "seen": 1789990969.7771485,
+    "ast_hash": "a8714fe748e99d44ce724728154876bf",
+    "semantic_hash": "a8714fe748e99d44ce724728154876bf"
+  },
+  "src/ConnectEd.Palm/Interop/PalmCodes.cs": {
+    "mtime": 1788987117.802379,
+    "seen": 1789990969.777153,
+    "ast_hash": "fa252eaae55a6e5df4f655e9e3aa1f33",
+    "semantic_hash": "fa252eaae55a6e5df4f655e9e3aa1f33"
+  },
+  "src/ConnectEd.Palm/Palm/PalmModels.cs": {
+    "mtime": 1788989144.7673063,
+    "seen": 1789990969.7771585,
+    "ast_hash": "f5f1d3001a4d5baf17e8e00d078b78f8",
+    "semantic_hash": "f5f1d3001a4d5baf17e8e00d078b78f8"
+  },
+  "src/ConnectEd.Palm/Palm/PalmService.cs": {
+    "mtime": 1788988919.6541693,
+    "seen": 1789990969.7771626,
+    "ast_hash": "79f4114f0bc118df0d3b5ba9ebed5735",
+    "semantic_hash": "79f4114f0bc118df0d3b5ba9ebed5735"
+  },
+  "src/ConnectEd.Palm/ViewModels/MainViewModel.cs": {
+    "mtime": 1788988938.1638567,
+    "seen": 1789990969.777167,
+    "ast_hash": "6f6d80b913e77893c5d76c4627f8f2c8",
+    "semantic_hash": "6f6d80b913e77893c5d76c4627f8f2c8"
+  },
+  "src/ConnectEd.Palm/Views/MainWindow.xaml": {
+    "mtime": 1788989053.8238845,
+    "seen": 1789990969.7771714,
+    "ast_hash": "a7b2854ac540b402b7ea2be7931a01b6",
+    "semantic_hash": "a7b2854ac540b402b7ea2be7931a01b6"
+  },
+  "src/ConnectEd.Palm/Views/MainWindow.xaml.cs": {
+    "mtime": 1788987414.6253402,
+    "seen": 1789990969.777177,
+    "ast_hash": "f1fe1c793bb0a06d2f6e7093b5d066bf",
+    "semantic_hash": "f1fe1c793bb0a06d2f6e7093b5d066bf"
+  },
+  "src/ConnectEd.Palm/runtime/JXPalmAPI.h": {
+    "mtime": 1788987001.9747503,
+    "seen": 1789990969.7771826,
+    "ast_hash": "79a2623034473c4ac2a4e7831d50d96a",
+    "semantic_hash": "79a2623034473c4ac2a4e7831d50d96a"
+  },
+  ".claude/agents/code-critic.md": {
+    "mtime": 1789995926.4854653,
+    "seen": 1789996222.4133556,
+    "ast_hash": "479d242c47ee578241860a5961545d94",
+    "semantic_hash": ""
+  },
+  ".claude/agents/engineer.md": {
+    "mtime": 1789995914.2865746,
+    "seen": 1789996222.4133747,
+    "ast_hash": "771202e68986be9131163ee8d7ced568",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1789995947.6069531,
+    "seen": 1789996222.413383,
+    "ast_hash": "54ae2f06b17e3d5c580f9ab4de15d29e",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1789184962.0128393,
+    "seen": 1789996222.4133906,
+    "ast_hash": "cf3f70fc384046cb1f50c9b56534d1d6",
+    "semantic_hash": ""
+  },
+  "docs/ANDROID-SETUP.md": {
+    "mtime": 1789184920.1790037,
+    "seen": 1789996222.413398,
+    "ast_hash": "c42fed2643aa1161abbb12759d4a8d86",
+    "semantic_hash": ""
+  },
+  "docs/SDK-ANDROID.md": {
+    "mtime": 1789184901.8320055,
+    "seen": 1789996222.413405,
+    "ast_hash": "69ce70b74ee58107f584961d512d48a1",
+    "semantic_hash": ""
+  },
+  "docs/SDK-WINDOWS.md": {
+    "mtime": 1788987564.8980415,
+    "seen": 1789996222.4134126,
+    "ast_hash": "8dd6f35c13433db04bb00b3d4807b0a7",
+    "semantic_hash": ""
+  },
+  "docs/vendor/Palm SDK For Windows_en.pdf": {
+    "mtime": 1788987525.4528952,
+    "seen": 1789996222.4134197,
+    "ast_hash": "b6e1f25fca0fc7cc76649fd9dfc41928",
+    "semantic_hash": ""
+  },
+  "docs/vendor/android/Palm vein module 91x, 92x, 96x series SDK User Guide.pdf": {
+    "mtime": 1789184855.8679423,
+    "seen": 1789996222.413427,
+    "ast_hash": "6c2dd66488c3f69f5be95b1e6531ca83",
+    "semantic_hash": ""
+  }
+}
