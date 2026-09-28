@@ -27,6 +27,13 @@ import kotlin.coroutines.resume
  */
 class PalmScanner(private val appContext: Context) {
 
+    companion object {
+        /** Matches the `api.setEnrollTimes(5)` call in [openDevice] -- the vendor SDK always
+         *  drives exactly this many raw captures per enrolment, reported one at a time via
+         *  [JXPalmApiListener.onEnroll]'s `times` argument. */
+        const val ENROLL_CAPTURES_TOTAL = 5
+    }
+
     private val _state = MutableStateFlow(PalmDeviceState.Disconnected)
     val state: StateFlow<PalmDeviceState> = _state.asStateFlow()
 
@@ -41,6 +48,14 @@ class PalmScanner(private val appContext: Context) {
 
     private val _log = MutableStateFlow<String?>(null)
     val log: StateFlow<String?> = _log.asStateFlow()
+
+    /** Real raw-capture count (0..[ENROLL_CAPTURES_TOTAL]) for the enrolment currently -- or
+     *  most recently -- in flight, straight from [JXPalmApiListener.onEnroll]'s `times`
+     *  argument. This is genuine per-capture SDK telemetry (not a UI-side guess): the vendor
+     *  library already reports one callback per raw capture during `startEnroll()`, this class
+     *  previously only logged it as free text. Reset to 0 each time [enroll] starts. */
+    private val _enrollCaptures = MutableStateFlow(0)
+    val enrollCaptures: StateFlow<Int> = _enrollCaptures.asStateFlow()
 
     /** Fired for every successful live-recognition hit once templates are loaded via [addUser]. */
     var onIdentify: ((userId: String, score: Int) -> Unit)? = null
@@ -98,7 +113,15 @@ class PalmScanner(private val appContext: Context) {
 
         override fun onEnroll(actionResult: Int, times: Int, verTemplate: ByteArray?, regTemplate: ByteArray?) {
             when (actionResult) {
-                0 -> emitLog("Enrol capture $times/5")
+                0 -> {
+                    // Guard against a stale progress callback landing after cancelEnroll()
+                    // fired but before the hardware actually stopped -- once the continuation
+                    // is no longer active there's no live enrolment to report progress for.
+                    if (enrollContinuation?.isActive == true) {
+                        _enrollCaptures.value = times
+                        emitLog("Enrol capture $times/$ENROLL_CAPTURES_TOTAL")
+                    }
+                }
                 1 -> resumeEnroll(
                     if (regTemplate != null) EnrollOutcome(true, regTemplate, "Enrolled.")
                     else EnrollOutcome(false, null, "SDK returned no template.")
@@ -145,7 +168,7 @@ class PalmScanner(private val appContext: Context) {
             _state.value = PalmDeviceState.Faulted
             return
         }
-        api.setEnrollTimes(5)
+        api.setEnrollTimes(ENROLL_CAPTURES_TOTAL)
         api.setPalmApiListener(apiListener)
         api.startCapture()
         _state.value = PalmDeviceState.Ready
@@ -163,19 +186,29 @@ class PalmScanner(private val appContext: Context) {
 
     suspend fun enroll(): EnrollOutcome {
         _state.value = PalmDeviceState.Enrolling
-        val outcome = suspendCancellableCoroutine { cont ->
-            enrollContinuation = cont
-            cont.invokeOnCancellation { runCatching { api.cancelEnroll() } }
-            api.startEnroll()
+        _enrollCaptures.value = 0
+        try {
+            return suspendCancellableCoroutine { cont ->
+                enrollContinuation = cont
+                cont.invokeOnCancellation { runCatching { api.cancelEnroll() } }
+                api.startEnroll()
+            }
+        } finally {
+            // Runs whether enroll() finishes normally or the coroutine is cancelled (cancelling
+            // suspendCancellableCoroutine throws at the call site above, skipping any code that
+            // would otherwise follow it) -- without this, cancelEnroll() leaves deviceState
+            // stuck on Enrolling and "Start Palm Scan" disabled until the device is replugged.
+            if (_state.value == PalmDeviceState.Enrolling) _state.value = PalmDeviceState.Ready
         }
-        if (_state.value == PalmDeviceState.Enrolling) _state.value = PalmDeviceState.Ready
-        return outcome
     }
 
     private fun resumeEnroll(outcome: EnrollOutcome) {
         val cont = enrollContinuation ?: return
         enrollContinuation = null
-        if (cont.isActive) cont.resume(outcome)
+        // cont.isActive and cont.resume() aren't atomic: cancelEnroll() can cancel this same
+        // continuation between the check and the resume (vendor callback thread vs. the
+        // ViewModel's job.cancel()), which would otherwise throw IllegalStateException here.
+        if (cont.isActive) runCatching { cont.resume(outcome) }
     }
 
     fun addUser(userId: String, template: ByteArray) = api.dbAdd(userId, 0, template)

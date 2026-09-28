@@ -13,6 +13,7 @@ import com.connected.palm.data.PalmRepository
 import com.connected.palm.palm.PalmDeviceState
 import com.connected.palm.palm.PalmPosition
 import com.connected.palm.palm.PalmScanner
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -36,6 +37,13 @@ class PalmViewModel(application: Application) : AndroidViewModel(application) {
     var resultText by mutableStateOf(""); private set
     var resultKind by mutableStateOf(ResultKind.None); private set
 
+    /** Real per-capture progress (0..[PalmScanner.ENROLL_CAPTURES_TOTAL]) for the enrolment
+     *  currently in flight -- mirrors [PalmScanner.enrollCaptures], see that field's doc for
+     *  why this is genuine SDK telemetry rather than a UI-side estimate. */
+    var enrollCaptures by mutableStateOf(0); private set
+
+    private var enrollJob: Job? = null
+
     val users = mutableStateListOf<EnrolledUser>()
     val activityLog = mutableStateListOf<String>()
 
@@ -54,6 +62,7 @@ class PalmViewModel(application: Application) : AndroidViewModel(application) {
             palmRect = it.palmRect
         }.launchIn(viewModelScope)
         scanner.log.onEach { message -> if (message != null) appendLog(message) }.launchIn(viewModelScope)
+        scanner.enrollCaptures.onEach { enrollCaptures = it }.launchIn(viewModelScope)
 
         scanner.onIdentify = { userId, score ->
             val name = users.firstOrNull { u -> u.userId == userId }?.name ?: "user $userId"
@@ -101,9 +110,10 @@ class PalmViewModel(application: Application) : AndroidViewModel(application) {
 
         isBusy = true
         setResult(ResultKind.Info, "Enrolling $trimmed…")
-        viewModelScope.launch {
+        enrollJob = viewModelScope.launch {
             val outcome = scanner.enroll()
             isBusy = false
+            enrollJob = null
             val template = outcome.template
             if (outcome.success && template != null) {
                 val user = repository.add(trimmed, template, sdkVersion)
@@ -114,6 +124,18 @@ class PalmViewModel(application: Application) : AndroidViewModel(application) {
                 setResult(ResultKind.Failure, outcome.message)
             }
         }
+    }
+
+    /** Cancels the in-flight [enroll] call for real: cancelling this job resumes
+     *  [PalmScanner.enroll]'s suspendCancellableCoroutine via its `invokeOnCancellation`
+     *  handler, which calls the vendor SDK's `cancelEnroll()` so the hardware actually stops
+     *  capturing rather than leaving a background enrolment running after the UI moves on. */
+    fun cancelEnroll() {
+        val job = enrollJob ?: return
+        job.cancel()
+        enrollJob = null
+        isBusy = false
+        setResult(ResultKind.Info, "Enrolment cancelled.")
     }
 
     fun deleteUser(user: EnrolledUser) {

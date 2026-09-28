@@ -54,10 +54,10 @@
     "semantic_hash": "a62995d67d6944b43e0d126ae22653d9"
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt": {
-    "mtime": 1789184390.2749004,
-    "seen": 1789990969.7770798,
-    "ast_hash": "2934b7812da1ebe2230aeb48117b3fb6",
-    "semantic_hash": "2934b7812da1ebe2230aeb48117b3fb6"
+    "mtime": 1790586639.4973798,
+    "seen": 1790587154.1566753,
+    "ast_hash": "16cb83c57bc2f273bba5f1bf2106a572",
+    "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/PalmViewModel.kt": {
     "mtime": 1789184288.7246475,
@@ -66,10 +66,10 @@
     "semantic_hash": "e3e258a031d6285d0615c753d41ce15d"
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt": {
-    "mtime": 1789184246.8228703,
-    "seen": 1789990969.777088,
-    "ast_hash": "dd2466bfe000523d77f500e3155afe33",
-    "semantic_hash": "dd2466bfe000523d77f500e3155afe33"
+    "mtime": 1790586462.4108677,
+    "seen": 1790587154.1566894,
+    "ast_hash": "ea4bb68f35e9ccaba19d8bb86e294a72",
+    "semantic_hash": ""
   },
   "android/build.gradle.kts": {
     "mtime": 1789184059.9614744,
@@ -231,6 +231,12 @@
     "mtime": 1789184855.8679423,
     "seen": 1789996222.413427,
     "ast_hash": "6c2dd66488c3f69f5be95b1e6531ca83",
+    "semantic_hash": ""
+  },
+  "android/app/licenses/PlusJakartaSans-OFL.txt": {
+    "mtime": 1790586274.797506,
+    "seen": 1790587154.156861,
+    "ast_hash": "028e355944f58645eb2a8d190e6b24f6",
     "semantic_hash": ""
   }
 }

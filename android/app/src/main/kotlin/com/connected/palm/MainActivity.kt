@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.connected.palm.ui.MainScreen
+import com.connected.palm.ui.ConnectEdApp
 import com.connected.palm.ui.theme.ConnectEdPalmTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ConnectEdPalmTheme {
-                MainScreen()
+                ConnectEdApp()
             }
         }
     }

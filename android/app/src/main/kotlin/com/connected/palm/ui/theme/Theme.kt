@@ -1,18 +1,13 @@
 package com.connected.palm.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -89,14 +84,9 @@ private val LightColors = lightColorScheme(
     surfaceContainerLowest = Color(0xFFFFFFFF),
 )
 
-// DESIGN.md defines no dark-mode palette (the app targets bright outdoor use, not dark
-// mode) — this keeps the previous placeholder scheme's structure but pulls the brand hue
-// from the YAML's own inverse-tone roles so a device set to dark theme doesn't clash with
-// the new light palette. A real dark redesign would need its own Decision/DESIGN pass.
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFF9ED1BD),
-    secondary = Color(0xFFFFB595),
-)
+// DESIGN.md defines no dark-mode palette — the app targets bright outdoor use, not dark
+// mode, so ConnectEdPalmTheme below always applies LightColors regardless of system theme.
+// A real dark redesign would need its own Decision/DESIGN pass before one is added here.
 
 // --- Typography: Plus Jakarta Sans, bundled as a static resource (see res/font) rather
 // than fetched via the Google Fonts downloadable-font provider, since this app must render
@@ -199,22 +189,20 @@ val ConnectEdShapes = Shapes(
     extraLarge = RoundedCornerShape(24.dp),
 )
 
+// DESIGN.md has no dark-mode design — this app is built for outdoor daylight glare, so it
+// always renders the bespoke light "savanna" palette regardless of the phone's system theme
+// or wallpaper. `darkTheme`/`dynamicColor` params are kept so callers don't need to change,
+// but they're intentionally ignored: Material You dynamic color and system dark theme would
+// otherwise silently override the palette DESIGN.md specifies (confirmed on-device regression).
+@Suppress("UNUSED_PARAMETER")
 @Composable
 fun ConnectEdPalmTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val context = LocalContext.current
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        darkTheme -> DarkColors
-        else -> LightColors
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = LightColors,
         typography = ConnectEdTypography,
         shapes = ConnectEdShapes,
         content = content,
