@@ -197,24 +197,6 @@
     "ast_hash": "79a2623034473c4ac2a4e7831d50d96a",
     "semantic_hash": "79a2623034473c4ac2a4e7831d50d96a"
   },
-  ".claude/agents/code-critic.md": {
-    "mtime": 1789995926.4854653,
-    "seen": 1789996222.4133556,
-    "ast_hash": "479d242c47ee578241860a5961545d94",
-    "semantic_hash": ""
-  },
-  ".claude/agents/engineer.md": {
-    "mtime": 1789995914.2865746,
-    "seen": 1789996222.4133747,
-    "ast_hash": "771202e68986be9131163ee8d7ced568",
-    "semantic_hash": ""
-  },
-  "CLAUDE.md": {
-    "mtime": 1789995947.6069531,
-    "seen": 1789996222.413383,
-    "ast_hash": "54ae2f06b17e3d5c580f9ab4de15d29e",
-    "semantic_hash": ""
-  },
   "README.md": {
     "mtime": 1789184962.0128393,
     "seen": 1789996222.4133906,

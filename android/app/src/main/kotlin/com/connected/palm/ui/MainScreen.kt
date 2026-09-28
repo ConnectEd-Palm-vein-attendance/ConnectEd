@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,12 +20,12 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -89,6 +90,20 @@ private fun PalmPosition.guidance(): String = when (this) {
     PalmPosition.Good -> "In position — hold still."
 }
 
+/** Minimum interactive tap target per DESIGN.md ("Minimum tap target 56dp"). */
+private val MinTapTarget = 56.dp
+
+/** DESIGN.md "Physical Edge Framing": solid structural border instead of M3 tonal elevation. */
+private val StructuralBorderWidth = 2.dp
+
+@Composable
+private fun structuralCardColors() =
+    CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)
+
+@Composable
+private fun structuralCardBorder() =
+    BorderStroke(StructuralBorderWidth, MaterialTheme.colorScheme.outline)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(vm: PalmViewModel = viewModel()) {
@@ -111,13 +126,16 @@ fun MainScreen(vm: PalmViewModel = viewModel()) {
                 Text(
                     "Enrolled · ${vm.users.size}",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
                 )
             }
             items(vm.users, key = { it.userId }) { user -> UserRow(user, vm) }
             if (vm.users.isNotEmpty()) {
                 item {
-                    OutlinedButton(onClick = { vm.clearAll() }) { Text("Clear all") }
+                    OutlinedButton(
+                        onClick = { vm.clearAll() },
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier.heightIn(min = MinTapTarget),
+                    ) { Text("Clear all") }
                 }
             }
             item { ActivityLogCard(vm) }
@@ -127,10 +145,16 @@ fun MainScreen(vm: PalmViewModel = viewModel()) {
 
 @Composable
 private fun ScannerStatusCard(vm: PalmViewModel) {
-    Card(Modifier.fillMaxWidth()) {
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = structuralCardColors(),
+        border = structuralCardBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
         Column(Modifier.padding(16.dp)) {
-            Text("SCANNER", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(vm.deviceState.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("SCANNER", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(vm.deviceState.name, style = MaterialTheme.typography.headlineSmall)
             Text(
                 "SDK ${vm.sdkVersion.ifBlank { "—" }}",
                 style = MaterialTheme.typography.bodyMedium,
@@ -138,8 +162,18 @@ private fun ScannerStatusCard(vm: PalmViewModel) {
             )
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { vm.connect() }, enabled = !vm.isConnected) { Text("Connect") }
-                OutlinedButton(onClick = { vm.disconnect() }, enabled = vm.isConnected) { Text("Disconnect") }
+                Button(
+                    onClick = { vm.connect() },
+                    enabled = !vm.isConnected,
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.heightIn(min = MinTapTarget),
+                ) { Text("Connect") }
+                OutlinedButton(
+                    onClick = { vm.disconnect() },
+                    enabled = vm.isConnected,
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.heightIn(min = MinTapTarget),
+                ) { Text("Disconnect") }
             }
         }
     }
@@ -147,7 +181,13 @@ private fun ScannerStatusCard(vm: PalmViewModel) {
 
 @Composable
 private fun PositionCard(vm: PalmViewModel) {
-    Card(Modifier.fillMaxWidth()) {
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = structuralCardColors(),
+        border = structuralCardBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             DistanceMeter(vm.distanceMm, vm.palmPosition, Modifier.width(56.dp).height(180.dp))
             Spacer(Modifier.width(16.dp))
@@ -155,7 +195,6 @@ private fun PositionCard(vm: PalmViewModel) {
                 Text(
                     if (vm.distanceMm > 0) "${vm.distanceMm.toInt()} mm" else "— —",
                     style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
                 )
                 val action = vm.palmPosition.action()
                 if (action.isNotEmpty()) {
@@ -196,13 +235,19 @@ private fun DistanceMeter(distanceMm: Float, position: PalmPosition, modifier: M
 @Composable
 private fun PreviewCard(vm: PalmViewModel) {
     val borderColor = vm.palmPosition.brush()
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFF0B0B0D))) {
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.inverseSurface),
+        border = structuralCardBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
         Box(
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(480f / 640f)
-                .border(3.dp, borderColor, RoundedCornerShape(12.dp))
-                .clip(RoundedCornerShape(12.dp)),
+                .border(3.dp, borderColor, MaterialTheme.shapes.large)
+                .clip(MaterialTheme.shapes.large),
             contentAlignment = Alignment.Center,
         ) {
             val bmp = vm.previewBitmap
@@ -252,7 +297,7 @@ private fun BoxScope.CueBubble(
         Modifier
             .align(align)
             .padding(16.dp)
-            .background(Color(0xCC1A1A1A), RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.8f), MaterialTheme.shapes.medium)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -260,7 +305,7 @@ private fun BoxScope.CueBubble(
             Icon(icon, contentDescription = null, tint = accent)
             Spacer(Modifier.width(6.dp))
         }
-        Text(text, color = Color.White, fontWeight = FontWeight.Bold)
+        Text(text, color = Color.White, style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -277,31 +322,43 @@ private fun BoxScope.HoldStillCue() {
         Modifier
             .align(Alignment.Center)
             .graphicsLayer { scaleX = scale; scaleY = scale }
-            .background(Color(0xCC0F3D1B), RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f), MaterialTheme.shapes.medium)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("HOLD STILL", color = Color.White, fontWeight = FontWeight.Bold)
+        Text("HOLD STILL", color = Color.White, style = MaterialTheme.typography.labelLarge)
     }
 }
 
 @Composable
 private fun EnrollRow(vm: PalmViewModel) {
     var name by remember { mutableStateOf("") }
-    Card(Modifier.fillMaxWidth()) {
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = structuralCardColors(),
+        border = structuralCardBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
         Column(Modifier.padding(16.dp)) {
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
                 label = { Text("Name to enrol") },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.small,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = MinTapTarget),
             )
             Spacer(Modifier.height(10.dp))
             Button(
                 onClick = { vm.enroll(name); name = "" },
                 enabled = vm.canEnrol && name.isNotBlank(),
-                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.small,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = MinTapTarget),
             ) {
                 Text(if (vm.isBusy) "Enrolling…" else "Enrol palm")
             }
@@ -320,16 +377,22 @@ private fun ResultBanner(vm: PalmViewModel) {
     Box(
         Modifier
             .fillMaxWidth()
-            .background(color, RoundedCornerShape(8.dp))
+            .background(color, MaterialTheme.shapes.small)
             .padding(14.dp),
     ) {
-        Text(vm.resultText, color = Color.White, fontWeight = FontWeight.SemiBold)
+        Text(vm.resultText, color = Color.White, style = MaterialTheme.typography.titleMedium)
     }
 }
 
 @Composable
 private fun UserRow(user: EnrolledUser, vm: PalmViewModel) {
-    Card(Modifier.fillMaxWidth()) {
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = structuralCardColors(),
+        border = structuralCardBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
         Row(
             Modifier
                 .fillMaxWidth()
@@ -338,14 +401,17 @@ private fun UserRow(user: EnrolledUser, vm: PalmViewModel) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column {
-                Text(user.name, fontWeight = FontWeight.SemiBold)
+                Text(user.name, style = MaterialTheme.typography.titleMedium)
                 Text(
                     "enrolled ${user.createdLocal}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            IconButton(onClick = { vm.deleteUser(user) }) {
+            IconButton(
+                onClick = { vm.deleteUser(user) },
+                modifier = Modifier.heightIn(min = MinTapTarget),
+            ) {
                 Icon(Icons.Filled.Delete, contentDescription = "Delete ${user.name}")
             }
         }
@@ -354,7 +420,13 @@ private fun UserRow(user: EnrolledUser, vm: PalmViewModel) {
 
 @Composable
 private fun ActivityLogCard(vm: PalmViewModel) {
-    Card(Modifier.fillMaxWidth()) {
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = structuralCardColors(),
+        border = structuralCardBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
         Column(Modifier.padding(12.dp)) {
             Text("Activity", style = MaterialTheme.typography.labelLarge)
             Spacer(Modifier.height(4.dp))
