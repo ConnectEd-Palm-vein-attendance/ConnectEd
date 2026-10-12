@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -31,16 +30,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.connected.palm.ui.theme.HardwareReady
-import com.connected.palm.ui.theme.VerifiedBorder
-import com.connected.palm.ui.theme.VerifiedInk
-import com.connected.palm.ui.theme.VerifiedSurface
 
 /**
- * Two destinations that have no backing data model yet (learners/classes, sync telemetry — see
- * CLAUDE.md: this app only resolves a scan to a student_id, it doesn't own rosters or sync
- * history). Rather than empty boxes, each gets a real static shell built from the same
- * design-system tokens as the Attendance tab. The third original placeholder here, New Enrol,
- * is now the real wizard in EnrolScreen.kt.
+ * The one remaining destination with no backing data model yet (sync telemetry -- see CLAUDE.md:
+ * this app only resolves a scan to a student_id, it doesn't own sync history). Rather than an
+ * empty box it gets a real static shell built from the same design-system tokens as the
+ * Attendance tab. Learners is now the real roster in LearnersScreen.kt, and New Enrol is the
+ * real wizard in EnrolScreen.kt.
  */
 @Composable
 private fun placeholderCardColors() =
@@ -113,21 +109,6 @@ private fun ComingSoonScreen(
             }
         }
     }
-}
-
-@Composable
-fun LearnersScreen() {
-    ComingSoonScreen(
-        title = "Learners",
-        subtitle = "Class roster and per-learner attendance history.",
-        icon = Icons.Filled.Groups,
-        accentSurface = VerifiedSurface,
-        accentBorder = VerifiedBorder,
-        accentInk = VerifiedInk,
-        body = "A roster view isn't wired up yet — this app currently resolves a scan to " +
-            "a student_id and nothing more. Class and attendance records will need their " +
-            "own data model before this tab can show real learners.",
-    )
 }
 
 // NewEnrolScreen used to be a placeholder here; it's now the real wizard in EnrolScreen.kt

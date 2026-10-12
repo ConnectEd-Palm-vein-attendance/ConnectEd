@@ -16,8 +16,11 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -25,7 +28,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.delay
 
 /**
  * The four destinations of the bottom nav bar, matching the Stitch reference export's
@@ -49,7 +60,78 @@ enum class AppDestination(val label: String, val icon: ImageVector) {
  * existing capture screen).
  */
 @Composable
-fun ConnectEdApp() {
+fun ConnectEdApp(
+    palm: PalmViewModel = viewModel(),
+    session: SessionViewModel = viewModel(),
+    enrol: EnrolViewModel = viewModel(),
+) {
+    // Palm matches come off the vendor thread via PalmViewModel.matches; collecting here delivers
+    // them on the main thread to whichever of login / attendance applies.
+    LaunchedEffect(palm, session) { palm.matches.collect { session.onPalmMatch(it) } }
+    // A locked phone must not keep showing the last person's palm image.
+    // Locking also abandons any enrolment in flight (and clears the wizard's half-filled form).
+    LaunchedEffect(session.teacher) {
+        if (session.teacher == null) {
+            palm.clearPreview()
+            enrol.reset()
+            palm.cancelEnroll()
+        }
+    }
+    // Re-run the cached roster whenever a palm gets linked/unlinked (enrol wizard, device delete).
+    LaunchedEffect(palm.linksVersion) { session.reloadRoster() }
+    // Auto-lock after 5 idle minutes (SessionViewModel.touch() is reset by any pointer event or scan).
+    LaunchedEffect(session.teacher) {
+        while (session.teacher != null) {
+            delay(10_000)
+            // A hand on the sensor mid-scan is activity, even with no touches.
+            if (palm.isBusy) session.touch()
+            session.checkIdleLock()
+        }
+    }
+
+    // The delay loop above doesn't tick while the app is backgrounded, so check on return too.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, session, palm) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                if (palm.isBusy) session.touch()
+                session.checkIdleLock()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    // Root surface paints the theme background and sets the default content colour, so the
+    // lock screen and class picker (which sit outside any Scaffold) never fall through to the
+    // window's own background -- which is dark on a dark-mode phone while this app's palette is
+    // always light (see ConnectEdPalmTheme), leaving dark-green text on dark grey.
+    // The pointer observer uses the Initial pass and never consumes: it sees every touch
+    // without interfering with children.
+    Surface(
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground,
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        awaitPointerEvent(PointerEventPass.Initial)
+                        session.touch()
+                    }
+                }
+            },
+    ) {
+        when {
+            session.teacher == null -> LockedScreen(session, palm)
+            session.activeClass == null -> ClassPickerScreen(session)
+            else -> MainTabs()
+        }
+    }
+}
+
+@Composable
+private fun MainTabs(session: SessionViewModel = viewModel()) {
     var selected by rememberSaveable { mutableStateOf(AppDestination.Attendance) }
 
     Scaffold(
@@ -74,7 +156,14 @@ fun ConnectEdApp() {
                         selected = selected == destination,
                         onClick = { selected = destination },
                         icon = { Icon(destination.icon, contentDescription = destination.label) },
-                        label = { Text(destination.label) },
+                        label = {
+                            Text(
+                                destination.label,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.labelSmall,
+                            )
+                        },
                         colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = MaterialTheme.colorScheme.primary,
                             selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -90,8 +179,11 @@ fun ConnectEdApp() {
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (selected) {
                 AppDestination.Attendance -> AttendanceScreen()
-                AppDestination.Learners -> LearnersScreen()
-                AppDestination.NewEnrol -> NewEnrolScreen()
+                AppDestination.Learners -> LearnersScreen(onEnrolPalm = { studentId ->
+                    session.pendingEnrolStudentId = studentId
+                    selected = AppDestination.NewEnrol
+                })
+                AppDestination.NewEnrol -> NewEnrolScreen(onGoToAttendance = { selected = AppDestination.Attendance })
                 AppDestination.SyncStats -> SyncStatsScreen()
             }
         }

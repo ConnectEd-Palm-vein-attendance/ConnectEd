@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,10 +38,11 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FrontHand
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -55,11 +59,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,7 +73,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.connected.palm.BuildConfig
+import com.connected.palm.data.AttendanceMark
+import com.connected.palm.data.AttendanceStatus
 import com.connected.palm.data.EnrolledUser
+import com.connected.palm.data.MarkMethod
+import com.connected.palm.data.Student
 import com.connected.palm.palm.PalmDeviceState
 import com.connected.palm.palm.PalmPosition
 import com.connected.palm.palm.PalmZone
@@ -86,12 +95,6 @@ import com.connected.palm.ui.theme.VerifiedSurface
 import android.widget.ImageView
 import android.graphics.Bitmap
 
-private fun PalmPosition.brush(): Color = when (this) {
-    PalmPosition.Good -> Good
-    PalmPosition.TooClose, PalmPosition.TooFar -> Adjust
-    PalmPosition.None -> Idle
-}
-
 /** Minimum interactive tap target per DESIGN.md ("Minimum tap target 56dp"). */
 private val MinTapTarget = 56.dp
 
@@ -106,83 +109,139 @@ private fun structuralCardColors() =
 private fun structuralCardBorder() =
     BorderStroke(StructuralBorderWidth, MaterialTheme.colorScheme.outline)
 
-// --- DEMO ROSTER DATA -------------------------------------------------------------------
-// Placeholder only, NOT wired to PalmRepository, PalmDbHelper or any real class-roster model.
-// ConnectEd currently has no learner/class data source (see CLAUDE.md: this app resolves a
-// scan to a student_id and nothing more); the "Learners" tab that will eventually own real
-// roster data is still a placeholder (see PlaceholderScreens.kt). This hardcoded seed exists
-// purely so the Attendance tab's layout/interaction can be built and verified against the
-// Stitch `live_attendance_capture` mockup. Replace with a real roster data source once one
-// exists — nothing here should be mistaken for persisted or synced data.
-private data class DemoLearner(
-    val id: String,
-    val name: String,
-    val admissionNo: String,
-    val desk: String,
-)
-
-private enum class DemoAttendanceStatus { Present, Absent }
-private enum class DemoMarkMethod { Palm, Qr }
-private data class DemoMark(val status: DemoAttendanceStatus, val method: DemoMarkMethod = DemoMarkMethod.Palm)
-
-private val DemoRosterSeed = listOf(
-    DemoLearner("1", "Achieng Odhiambo", "0413", "Desk 4"),
-    DemoLearner("2", "Emmanuel Chemweno", "0414", "Desk 7"),
-    DemoLearner("3", "Wanjiku Njoroge", "0418", "Desk 11"),
-    DemoLearner("4", "Brian Kiptoo", "0421", "Desk 2"),
-    DemoLearner("5", "Faith Nasimiyu", "0405", "Desk 9"),
-    DemoLearner("6", "Dennis Otieno", "0407", "Desk 5"),
-    DemoLearner("7", "Grace Wambui", "0409", "Desk 3"),
-    DemoLearner("8", "Peter Mwangi", "0411", "Desk 6"),
-    DemoLearner("9", "Mercy Chebet", "0416", "Desk 8"),
-    DemoLearner("10", "Samuel Kimani", "0419", "Desk 10"),
-    DemoLearner("11", "Joyce Atieno", "0422", "Desk 1"),
-    DemoLearner("12", "Collins Barasa", "0424", "Desk 12"),
-)
-
 private enum class RosterTab { NotHere, Present }
 
 /**
  * The "Attendance" tab of the bottom nav shell (see [com.connected.palm.ui.ConnectEdApp]),
  * rebuilt to match the Stitch `live_attendance_capture` reference screen: a present-today
- * summary, a focused palm-scanner zone, and a Not-Here/Present learner roster. See the
- * private composables below for how each section maps real [PalmViewModel] state (scanner
- * connection, live preview, scan results, enrolled users, activity log) vs. the clearly
- * marked-placeholder [DemoRosterSeed] roster data.
+ * summary, a focused palm-scanner zone, and a Not-Here/Present learner roster. Roster, marks and
+ * summary come from [SessionViewModel] (SQLite, today's session for the active class); scanner
+ * connection, live preview and enrolment still come from [PalmViewModel].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AttendanceScreen(vm: PalmViewModel = viewModel()) {
-    // Placeholder in-memory presence tracking for DemoRosterSeed above — drives the summary
-    // numeral, the roster tab counts and each row's badge/actions. Not persisted anywhere;
-    // resets every time this composable is recreated, same as any other remembered UI state.
-    val marks = remember {
-        mutableStateMapOf<String, DemoMark>().apply {
-            put("5", DemoMark(DemoAttendanceStatus.Present, DemoMarkMethod.Palm))
-            put("6", DemoMark(DemoAttendanceStatus.Present, DemoMarkMethod.Palm))
-            put("7", DemoMark(DemoAttendanceStatus.Present, DemoMarkMethod.Palm))
-            put("8", DemoMark(DemoAttendanceStatus.Present, DemoMarkMethod.Palm))
-            put("9", DemoMark(DemoAttendanceStatus.Present, DemoMarkMethod.Qr))
-            put("10", DemoMark(DemoAttendanceStatus.Present, DemoMarkMethod.Qr))
-            put("11", DemoMark(DemoAttendanceStatus.Present, DemoMarkMethod.Palm))
-            put("12", DemoMark(DemoAttendanceStatus.Present, DemoMarkMethod.Palm))
+fun AttendanceScreen(vm: PalmViewModel = viewModel(), session: SessionViewModel = viewModel()) {
+    var segment by rememberSaveable { mutableStateOf(AttendanceSegment.Today) }
+    // Session attendance for the ACTIVE class, derived only from the stored marks of its current
+    // roster -- never from scan events, so rejected/duplicate/other-class/teacher scans can't move it.
+    val roster = session.students
+    val present = roster.count { session.marks[it.id]?.status == AttendanceStatus.Present }
+    val absent = roster.count { session.marks[it.id]?.status == AttendanceStatus.Absent }
+    val notMarked = roster.size - present - absent
+
+    // contentWindowInsets zeroed: the top bar owns the status-bar inset, and the outer shell's
+    // bottom bar already owns the navigation-bar inset.
+    Scaffold(
+        topBar = { AttendanceTopBar(vm, session) },
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+    ) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            SegmentTabs(segment) { segment = it }
+            when (segment) {
+                AttendanceSegment.Today -> LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    item { AttendanceSummaryCard(present, absent, notMarked, roster.size) }
+                    item { SessionControlCard(session, notMarked) }
+                    // Scanning only means something inside an open session.
+                    if (session.sessionOpen) item { ScannerZoneCard(vm, session) }
+                    if (session.attendanceSession != null) item { RosterSection(session, editable = session.sessionOpen) }
+                    item { DeviceAndLogs(vm) }
+                }
+                AttendanceSegment.History -> HistoryContent(
+                    session = session,
+                    modifier = Modifier.fillMaxSize(),
+                    onContinue = { segment = AttendanceSegment.Today },
+                )
+            }
         }
     }
-    val presentCount = marks.values.count { it.status == DemoAttendanceStatus.Present }
+}
 
-    Scaffold(topBar = { AttendanceTopBar(vm) }) { padding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+private enum class AttendanceSegment(val label: String) { Today("Today"), History("History") }
+
+/** Today | History switch at the top of the Attendance page, plus the static "Offline Safe"
+ *  chip (this app is offline-first end to end -- no backend sync yet, see CLAUDE.md -- so it is
+ *  always offline-safe by construction and there is no real flag to bind it to). */
+@Composable
+private fun SegmentTabs(selected: AttendanceSegment, onSelect: (AttendanceSegment) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(
+            Modifier
+                .weight(1f)
+                .clip(MaterialTheme.shapes.small)
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(3.dp),
         ) {
-            item { AttendanceSummaryCard(presentCount, DemoRosterSeed.size) }
-            item { ScannerZoneCard(vm) }
-            item { RosterSection(marks) }
-            item { DeviceDataDisclosure(vm) }
-            item { ActivityLogDisclosure(vm) }
+            AttendanceSegment.entries.forEach { seg ->
+                val isSelected = seg == selected
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .clip(MaterialTheme.shapes.extraSmall)
+                        .background(if (isSelected) MaterialTheme.colorScheme.surfaceContainerLowest else Color.Transparent)
+                        .clickable { onSelect(seg) }
+                        .padding(vertical = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        seg.label,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+        Box(
+            Modifier
+                .clip(MaterialTheme.shapes.extraLarge)
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(horizontal = 10.dp, vertical = 6.dp),
+        ) {
+            Text(
+                "Offline Safe",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
+    }
+}
+
+/** The developer-facing parts -- enrolled device users and the activity log -- behind one
+ *  collapsed disclosure so they don't dominate the page. */
+@Composable
+private fun DeviceAndLogs(vm: PalmViewModel) {
+    var expanded by remember { mutableStateOf(false) }
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        colors = structuralCardColors(),
+        border = structuralCardBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.fillMaxWidth().clickable { expanded = !expanded },
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Device & logs", style = MaterialTheme.typography.labelLarge)
+                Icon(if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = null)
+            }
+            if (expanded) {
+                DeviceDataDisclosure(vm)
+                ActivityLogDisclosure(vm)
+            }
         }
     }
 }
@@ -190,61 +249,47 @@ fun AttendanceScreen(vm: PalmViewModel = viewModel()) {
 // --- 0. TOP BAR ---------------------------------------------------------------------------
 
 @Composable
-private fun AttendanceTopBar(vm: PalmViewModel) {
+private fun AttendanceTopBar(vm: PalmViewModel, session: SessionViewModel) {
     Row(
         Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surface)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+            // The shell zeroes Scaffold insets, so this header owns the status-bar inset itself.
+            .windowInsetsPadding(WindowInsets.statusBars)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Box(
-                Modifier
-                    .size(40.dp)
-                    .clip(MaterialTheme.shapes.small)
-                    .background(MaterialTheme.colorScheme.primary),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.Filled.School, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
-            }
-            Column {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("ConnectED", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-                    ScannerStatusPill(vm)
-                }
-                // Placeholder chrome text: this app has no school/class data model yet (see
-                // CLAUDE.md — it resolves a scan to a student_id, it does not own roster
-                // records), kept purely for Stitch layout parity.
-                Text(
-                    "Demo School • Demo Class",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+        Box(
+            Modifier
+                .size(36.dp)
+                .clip(MaterialTheme.shapes.small)
+                .background(MaterialTheme.colorScheme.primary),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Filled.School, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            // Static chrome: this app is offline-first end to end with no backend sync yet
-            // (see CLAUDE.md bounded-edge-adapter scope), so there is no real vm flag to bind
-            // an "online/offline" pill to — it is always offline-safe by construction.
-            Box(
-                Modifier
-                    .clip(MaterialTheme.shapes.extraLarge)
-                    .background(MaterialTheme.colorScheme.surfaceContainer)
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
-            ) {
-                Text("Offline Safe", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Box(
-                Modifier
-                    .size(32.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.Filled.Person, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
-            }
+        Column(Modifier.weight(1f)) {
+            Text("ConnectED", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+            // Real signed-in teacher + active class; tap to switch class when they have several.
+            Text(
+                "${session.teacher?.name.orEmpty()} \u2022 ${session.activeClass?.name.orEmpty()}",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = if (session.classes.size > 1) Modifier.clickable { session.selectClass(null) } else Modifier,
+            )
+        }
+        ScannerStatusPill(vm)
+        IconButton(
+            onClick = { session.lock() },
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+        ) {
+            Icon(Icons.Filled.Lock, contentDescription = "Lock", tint = MaterialTheme.colorScheme.onSurface)
         }
     }
 }
@@ -270,14 +315,14 @@ private fun ScannerStatusPill(vm: PalmViewModel) {
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(dotColor))
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, softWrap = false)
     }
 }
 
 // --- 1. CLEAN ATTENDANCE SUMMARY --------------------------------------------------------
 
 @Composable
-private fun AttendanceSummaryCard(presentCount: Int, total: Int) {
+private fun AttendanceSummaryCard(presentCount: Int, absentCount: Int, notMarked: Int, total: Int) {
     val turnoutPct = if (total > 0) presentCount * 100 / total else 0
     Card(
         Modifier.fillMaxWidth(),
@@ -300,7 +345,7 @@ private fun AttendanceSummaryCard(presentCount: Int, total: Int) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        " Present today",
+                        " Present in this session",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 4.dp),
@@ -331,14 +376,176 @@ private fun AttendanceSummaryCard(presentCount: Int, total: Int) {
                         .background(MaterialTheme.colorScheme.primary),
                 )
             }
+            Text(
+                "Present $presentCount \u2022 Absent $absentCount \u2022 Not yet marked $notMarked",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
+}
+
+/**
+ * Start / end / reopen for the active class's attendance sessions today. A class can have several
+ * sessions a day (one per lesson), each started explicitly and starting EMPTY; only one can be
+ * open at a time. Real: all of it is SessionViewModel state and DB-backed. No open session ->
+ * "Start new session" (palm scans do nothing until then) plus the sessions already ended today
+ * (each with Reopen); open -> End (with a confirmation saying how many unmarked learners become
+ * Absent). Past days are never offered here (History is read-only).
+ */
+@Composable
+private fun SessionControlCard(session: SessionViewModel, notMarked: Int) {
+    var confirmEnd by remember { mutableStateOf(false) }
+    var starting by remember { mutableStateOf(false) }
+    var newTitle by remember { mutableStateOf("") }
+    val current = session.attendanceSession
+    val cls = session.activeClass
+    val canReopen = current != null && !current.isOpen && current.sessionDate == session.todayKey()
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        colors = structuralCardColors(),
+        border = structuralCardBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            when {
+                current == null -> {
+                    Text("No session started", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "${cls?.name.orEmpty()} \u2022 ${formatDay(session.todayKey())} \u2022 ${session.students.size} learners",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        "Start a session to take attendance. Palm scans don't mark anyone until you do.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    StartSessionButton { newTitle = session.defaultSessionTitle(); starting = true }
+                }
+                current.isOpen -> {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                "${current.title ?: "Session"} in progress",
+                                style = MaterialTheme.typography.titleMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                "Started ${formatTime(current.startedAt)}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = { confirmEnd = true },
+                            shape = MaterialTheme.shapes.small,
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) { Text("End session") }
+                    }
+                }
+                else -> {
+                    Text(
+                        "${current.title ?: "Session"} ended ${formatTime(current.endedAt ?: current.startedAt)}",
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        "Marks are locked. Start a new session for the next lesson, or reopen this one.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    StartSessionButton { newTitle = session.defaultSessionTitle(); starting = true }
+                    // Today's session only (past days are read-only); the repository also checks
+                    // class ownership and that no other session is open.
+                    if (canReopen) {
+                        OutlinedButton(
+                            onClick = { session.reopenSession(current.id) },
+                            shape = MaterialTheme.shapes.small,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = MinTapTarget),
+                        ) { Text("Reopen this session") }
+                    }
+                }
+            }
+            if (current?.isOpen != true) {
+                val others = session.todaySessions.filter { it.session.id != current?.id }
+                if (others.isNotEmpty()) {
+                    Text("Earlier sessions today", style = MaterialTheme.typography.labelLarge)
+                    others.forEach { summary ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(summary.session.title ?: "Session", style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    "${formatTime(summary.session.startedAt)} \u2022 Present ${summary.present} \u2022 Absent ${summary.absent}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            TextButton(onClick = { session.reopenSession(summary.session.id) }) { Text("Reopen") }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (starting) {
+        AlertDialog(
+            onDismissRequest = { starting = false },
+            title = { Text("Start new session") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Everyone starts as not yet marked. Name it after the lesson if you like.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    OutlinedTextField(
+                        value = newTitle,
+                        onValueChange = { newTitle = it.take(40) },
+                        label = { Text("Session name (optional)") },
+                        singleLine = true,
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { starting = false; session.startSession(newTitle) }) { Text("Start") }
+            },
+            dismissButton = { TextButton(onClick = { starting = false }) { Text("Cancel") } },
+        )
+    }
+    if (confirmEnd) {
+        AlertDialog(
+            onDismissRequest = { confirmEnd = false },
+            title = { Text("End this session?") },
+            text = {
+                Text(
+                    "$notMarked learner${if (notMarked == 1) "" else "s"} not marked will be recorded Absent. " +
+                        "You can reopen it later today, or start a new session."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { confirmEnd = false; session.endSession() }) { Text("End session") }
+            },
+            dismissButton = { TextButton(onClick = { confirmEnd = false }) { Text("Cancel") } },
+        )
+    }
+}
+
+@Composable
+private fun StartSessionButton(onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.small,
+        modifier = Modifier.fillMaxWidth().heightIn(min = MinTapTarget),
+    ) { Text("Start new session") }
 }
 
 // --- 2. FOCUSED PALM SCANNER ZONE -------------------------------------------------------
 
 @Composable
-private fun ScannerZoneCard(vm: PalmViewModel) {
+private fun ScannerZoneCard(vm: PalmViewModel, session: SessionViewModel) {
     Card(
         Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -347,161 +554,51 @@ private fun ScannerZoneCard(vm: PalmViewModel) {
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ScannerVisual(vm)
-            LastVerifiedRow(vm)
+            ScannerVisual(vm, session)
+            LastVerifiedRow(session)
+            if (BuildConfig.DEBUG) SimulateScanButton(session)
             SecondaryActionsRow()
-            EnrolDisclosure(vm)
         }
     }
 }
 
 /**
- * The Stitch mockup shows a static icon + instruction card here (no live camera preview in
- * the reference design). This app's live preview and RAISE/LOWER/HOLD STILL position cues are
- * genuinely useful hardware feedback though, so they are kept: the mockup's static look is
- * used as the *idle* state (no frame yet, or hardware not connected), and the real preview +
- * cues (same [BitmapView]/[PositionCue] used before this restructure) take over automatically
- * once the sensor is actually streaming frames.
+ * The scanner zone. Connected (Ready/Enrolling): the gamified [IdentifyScanPanel] -- live
+ * distance gauge, Raise/Lower/Just Right pill, a ring that pulses in the Good zone with the
+ * sensor's live preview inside it, and a green check + name when [SessionViewModel.matchFlash]
+ * fires on an accepted match. Not connected (Disconnected/Connecting/Faulted): the same honest
+ * [ScannerConnectPrompt] as before, never a misleading "hold your palm" for a scanner that isn't
+ * there (see ScannerConnectPrompt's doc comment for the untimed USB-OTG wait).
  */
 @Composable
-private fun ScannerVisual(vm: PalmViewModel) {
-    val bmp = vm.previewBitmap
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .aspectRatio(16f / 10f)
-            .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.primaryContainer),
-        contentAlignment = Alignment.Center,
-    ) {
-        when {
-            bmp != null && vm.isConnected -> {
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .border(3.dp, vm.palmPosition.brush(), MaterialTheme.shapes.medium)
-                        .clip(MaterialTheme.shapes.medium),
-                ) {
-                    BitmapView(bmp, Modifier.fillMaxSize())
-                    if (vm.isBusy) CircularProgressIndicator(color = Color.White, modifier = Modifier.align(Alignment.Center))
-                    PositionCue(vm.palmPosition)
-                }
-            }
-            // Connecting falls in here too -- not the generic ready-state `else` below -- so a
-            // teacher waiting on PalmScanner.start()'s untimed USB-OTG wait (see
-            // ScannerConnectPrompt's doc comment) gets the same honest "still looking, here's
-            // what to plug in" guidance New Enrol shows, instead of a misleading "Hold palm over
-            // sensor" as if a scanner were already present.
-            vm.deviceState == PalmDeviceState.Disconnected ||
-                vm.deviceState == PalmDeviceState.Faulted ||
-                vm.deviceState == PalmDeviceState.Connecting -> {
+private fun ScannerVisual(vm: PalmViewModel, session: SessionViewModel) {
+    when (vm.deviceState) {
+        PalmDeviceState.Disconnected, PalmDeviceState.Faulted, PalmDeviceState.Connecting -> {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(16f / 10f)
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
                 ScannerConnectPrompt(state = vm.deviceState, onConnect = { vm.connect() }, asCard = false)
             }
-            else -> {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Box(
-                        Modifier
-                            .size(72.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            Icons.Filled.FrontHand,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.size(36.dp),
-                        )
-                    }
-                    Spacer(Modifier.height(4.dp))
-                    Text("Hold palm over sensor", style = MaterialTheme.typography.headlineSmall, color = Color.White)
-                    // Derived from PalmZone's real calibration constants (mm -> cm), not
-                    // copied literally from the mockup's "10-15 cm" placeholder text.
-                    Text(
-                        "Distance: ${(PalmZone.GOOD_MIN_MM / 10).toInt()}–${(PalmZone.GOOD_MAX_MM / 10).toInt()} cm flat above scanner",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.inversePrimary,
-                    )
-                }
-            }
         }
-    }
-}
-
-/** Cheap AndroidView bridge for a plain Bitmap (avoids re-wrapping into ImageBitmap every frame). */
-@Composable
-private fun BitmapView(bitmap: Bitmap, modifier: Modifier = Modifier) {
-    AndroidView(
-        modifier = modifier,
-        factory = { ctx -> ImageView(ctx).apply { scaleType = ImageView.ScaleType.FIT_CENTER } },
-        update = { it.setImageBitmap(bitmap) },
-    )
-}
-
-@Composable
-private fun BoxScope.PositionCue(position: PalmPosition) {
-    when (position) {
-        PalmPosition.TooClose -> CueBubble(Icons.Filled.KeyboardArrowUp, "RAISE YOUR PALM", Alignment.TopCenter, Adjust)
-        PalmPosition.TooFar -> CueBubble(Icons.Filled.KeyboardArrowDown, "LOWER YOUR PALM", Alignment.BottomCenter, Adjust)
-        PalmPosition.Good -> HoldStillCue()
-        PalmPosition.None -> CueBubble(null, "Hold your palm flat over the sensor", Alignment.Center, Color.White)
-    }
-}
-
-@Composable
-private fun BoxScope.CueBubble(
-    icon: androidx.compose.ui.graphics.vector.ImageVector?,
-    text: String,
-    align: Alignment,
-    accent: Color,
-) {
-    Row(
-        Modifier
-            .align(align)
-            .padding(16.dp)
-            .background(MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.8f), MaterialTheme.shapes.medium)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = accent)
-            Spacer(Modifier.width(6.dp))
-        }
-        Text(text, color = Color.White, style = MaterialTheme.typography.labelLarge)
-    }
-}
-
-@Composable
-private fun BoxScope.HoldStillCue() {
-    val transition = rememberInfiniteTransition(label = "hold-pulse")
-    val scale by transition.animateFloat(
-        initialValue = 1f,
-        targetValue = 1.06f,
-        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
-        label = "scale",
-    )
-    Row(
-        Modifier
-            .align(Alignment.Center)
-            .graphicsLayer { scaleX = scale; scaleY = scale }
-            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f), MaterialTheme.shapes.medium)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text("HOLD STILL", color = Color.White, style = MaterialTheme.typography.labelLarge)
+        else -> IdentifyScanPanel(vm, session.matchFlash)
     }
 }
 
 /**
  * Mirrors the mockup's "Minimal Recent Scan Card". Real when it matters: only renders from
- * [PalmViewModel.resultText]/[PalmViewModel.resultKind] (an actual scan/enrol outcome) — no
- * fabricated name/photo/timestamp is shown standing in for a scan that did not happen. There is
- * no "Undo" action (unlike the mockup) because PalmViewModel has no operation to undo here yet:
- * a scan result is ephemeral UI feedback, not a persisted attendance mark.
+ * [SessionViewModel.lastScan] (an actual match outcome -- success, or a rejected palm) -- no
+ * fabricated name/photo/timestamp is shown standing in for a scan that did not happen. Undo
+ * lives on the roster row itself, where it writes through to the DB.
  */
 @Composable
-private fun LastVerifiedRow(vm: PalmViewModel) {
-    if (vm.resultText.isEmpty()) {
+private fun LastVerifiedRow(session: SessionViewModel) {
+    val scan = session.lastScan
+    if (scan == null) {
         Row(
             Modifier
                 .fillMaxWidth()
@@ -518,7 +615,7 @@ private fun LastVerifiedRow(vm: PalmViewModel) {
         }
         return
     }
-    val (icon, tint) = when (vm.resultKind) {
+    val (icon, tint) = when (scan.kind) {
         ResultKind.Success -> Icons.Filled.CheckCircle to Good
         ResultKind.Failure -> Icons.Filled.Close to Danger
         ResultKind.Info, ResultKind.None -> Icons.Filled.CheckCircle to MaterialTheme.colorScheme.primary
@@ -527,13 +624,30 @@ private fun LastVerifiedRow(vm: PalmViewModel) {
         Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .background(if (scan.kind == ResultKind.Success) VerifiedSurface else MaterialTheme.colorScheme.surfaceContainer)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(icon, contentDescription = null, tint = tint)
-        Text(vm.resultText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+        Text(scan.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+/** Debug builds only (call site is gated on BuildConfig.DEBUG): feeds the seeded sample student
+ *  through the same mark/ding/highlight path as a real palm match. */
+@Composable
+private fun SimulateScanButton(session: SessionViewModel) {
+    OutlinedButton(
+        onClick = { session.simulateSampleScan() },
+        shape = MaterialTheme.shapes.small,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
+    ) {
+        Icon(Icons.Filled.FrontHand, contentDescription = null, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(6.dp))
+        Text("Simulate scan (debug)")
     }
 }
 
@@ -570,71 +684,18 @@ private fun SecondaryActionsRow() {
     }
 }
 
-/**
- * The Stitch `live_attendance_capture` screen has no enrol form (enrolment has its own "New
- * Enrol" tab — see [NewEnrolScreen]). That tab is still a placeholder though, and the working
- * enrol-by-name flow ([PalmViewModel.enroll]) needs to stay reachable somewhere real, so it
- * lives here as a compact, collapsed-by-default disclosure instead of the full-width form the
- * old layout had — small enough not to compete with the Stitch-matched layout above it.
- */
-@Composable
-private fun EnrolDisclosure(vm: PalmViewModel) {
-    var expanded by remember { mutableStateOf(false) }
-    var name by remember { mutableStateOf("") }
-    Column {
-        OutlinedButton(
-            onClick = { expanded = !expanded },
-            shape = MaterialTheme.shapes.small,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 40.dp),
-        ) {
-            Icon(
-                if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(6.dp))
-            Text(if (expanded) "Hide enrol form" else "+ Enrol a new palm")
-        }
-        if (expanded) {
-            Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Name to enrol") },
-                    singleLine = true,
-                    shape = MaterialTheme.shapes.small,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = MinTapTarget),
-                )
-                Button(
-                    onClick = { vm.enroll(name); name = "" },
-                    enabled = vm.canEnrol && name.isNotBlank(),
-                    shape = MaterialTheme.shapes.small,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = MinTapTarget),
-                ) {
-                    Text(if (vm.isBusy) "Enrolling…" else "Enrol palm")
-                }
-            }
-        }
-    }
-}
-
-// --- 3. CLEAN LEARNER ROSTER (placeholder data — see DemoRosterSeed above) --------------
+// --- 3. CLEAN LEARNER ROSTER (today's session, from SessionViewModel) --------------------
 
 @Composable
-private fun RosterSection(marks: SnapshotStateMap<String, DemoMark>) {
+private fun RosterSection(session: SessionViewModel, editable: Boolean) {
     var tab by remember { mutableStateOf(RosterTab.NotHere) }
     var searchOpen by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var notHereExpanded by remember { mutableStateOf(false) }
 
-    val notHere = DemoRosterSeed.filter { marks[it.id]?.status != DemoAttendanceStatus.Present }
-    val present = DemoRosterSeed.filter { marks[it.id]?.status == DemoAttendanceStatus.Present }
+    val marks = session.marks
+    val notHere = session.students.filter { marks[it.id]?.status != AttendanceStatus.Present }
+    val present = session.students.filter { marks[it.id]?.status == AttendanceStatus.Present }
 
     Card(
         Modifier.fillMaxWidth(),
@@ -681,9 +742,11 @@ private fun RosterSection(marks: SnapshotStateMap<String, DemoMark>) {
                     RosterRow(
                         learner = learner,
                         mark = marks[learner.id],
-                        onScan = { marks[learner.id] = DemoMark(DemoAttendanceStatus.Present, DemoMarkMethod.Qr) },
-                        onAbsent = { marks[learner.id] = DemoMark(DemoAttendanceStatus.Absent) },
-                        onUndo = { marks.remove(learner.id) },
+                        highlighted = session.highlightedStudentId == learner.id,
+                        editable = editable,
+                        onScan = { session.markManual(learner, AttendanceStatus.Present) },
+                        onAbsent = { session.markManual(learner, AttendanceStatus.Absent) },
+                        onUndo = { session.undo(learner) },
                     )
                 }
             }
@@ -727,8 +790,10 @@ private fun RosterTabChip(label: String, selected: Boolean, onClick: () -> Unit)
  *  as-yet-unmarked learner, the Scan/Absent action pair from the Stitch mockup's Not Here rows. */
 @Composable
 private fun RosterRow(
-    learner: DemoLearner,
-    mark: DemoMark?,
+    learner: Student,
+    mark: AttendanceMark?,
+    highlighted: Boolean,
+    editable: Boolean,
     onScan: () -> Unit,
     onAbsent: () -> Unit,
     onUndo: () -> Unit,
@@ -737,7 +802,8 @@ private fun RosterRow(
         Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(if (highlighted) VerifiedSurface else MaterialTheme.colorScheme.surfaceContainerLow)
+            .then(if (highlighted) Modifier.border(2.dp, VerifiedBorder, MaterialTheme.shapes.small) else Modifier)
             .padding(10.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
@@ -751,16 +817,16 @@ private fun RosterRow(
             Column {
                 Text(learner.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1)
                 Text(
-                    "ADM #${learner.admissionNo} • ${learner.desk}",
+                    "ADM #${learner.admissionNo}" + if (learner.desk.isNotBlank()) " • ${learner.desk}" else "",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
         when (mark?.status) {
-            DemoAttendanceStatus.Present -> {
+            AttendanceStatus.Present -> {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    val methodLabel = if (mark.method == DemoMarkMethod.Qr) "PRESENT (QR)" else "PRESENT (PALM)"
+                    val methodLabel = if (mark.method == MarkMethod.Manual) "PRESENT (MANUAL)" else "PRESENT (PALM)"
                     Row(
                         Modifier
                             .clip(MaterialTheme.shapes.extraSmall)
@@ -772,10 +838,10 @@ private fun RosterRow(
                         Spacer(Modifier.width(4.dp))
                         Text(methodLabel, style = MaterialTheme.typography.labelMedium, color = VerifiedInk)
                     }
-                    TextButtonUndo(onUndo)
+                    if (editable) TextButtonUndo(onUndo)
                 }
             }
-            DemoAttendanceStatus.Absent -> {
+            AttendanceStatus.Absent -> {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Box(
                         Modifier
@@ -785,10 +851,19 @@ private fun RosterRow(
                     ) {
                         Text("ABSENT", style = MaterialTheme.typography.labelMedium, color = AbsentInk)
                     }
-                    TextButtonUndo(onUndo)
+                    if (editable) TextButtonUndo(onUndo)
                 }
             }
-            null -> {
+            null -> if (!editable) {
+                Box(
+                    Modifier
+                        .clip(MaterialTheme.shapes.extraSmall)
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                ) {
+                    Text("NOT MARKED", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton(
                         onClick = onScan,
@@ -796,9 +871,9 @@ private fun RosterRow(
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                         modifier = Modifier.heightIn(min = 36.dp),
                     ) {
-                        Icon(Icons.Filled.QrCodeScanner, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Filled.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("Scan", style = MaterialTheme.typography.labelMedium)
+                        Text("Present", style = MaterialTheme.typography.labelMedium)
                     }
                     Button(
                         onClick = onAbsent,
@@ -826,7 +901,7 @@ private fun TextButtonUndo(onClick: () -> Unit) {
 
 @Composable
 private fun RosterAvatar(name: String) {
-    val initials = name.trim().split(" ").filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }
+    val initials = initialsOf(name)
     Box(
         Modifier
             .size(40.dp)

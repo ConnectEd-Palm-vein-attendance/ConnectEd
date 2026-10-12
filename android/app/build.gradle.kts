@@ -34,6 +34,8 @@ android {
 
     buildFeatures {
         compose = true
+        // BuildConfig.DEBUG gates the debug-only simulated-scan button (MainScreen.kt).
+        buildConfig = true
     }
 
     // The vendor AAR ships native libs for arm64-v8a / armeabi-v7a only (real hardware,

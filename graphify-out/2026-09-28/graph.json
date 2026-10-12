@@ -10,7 +10,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -29,7 +29,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -48,7 +48,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -67,7 +67,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -86,7 +86,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -105,7 +105,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -124,7 +124,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -143,7 +143,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -162,7 +162,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -181,7 +181,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "is_nested_type": true,
@@ -201,7 +201,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -220,7 +220,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "file_type": "code",
       "norm_label": "mainactivity",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/MainActivity.kt",
@@ -291,7 +291,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "WPF Enroll Button Handling",
+      "community_name": "MainWindow",
       "file_type": "code",
       "metadata": {
         "is_partial": true,
@@ -448,7 +448,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -467,7 +467,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -486,7 +486,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -657,7 +657,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "metadata": {
         "is_partial": true,
@@ -703,7 +703,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -721,7 +721,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -739,7 +739,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -757,7 +757,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -775,7 +775,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -793,7 +793,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -819,7 +819,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -837,7 +837,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -893,7 +893,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -911,7 +911,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -929,7 +929,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -942,12 +942,30 @@
       "source_location": "L93"
     },
     {
+      "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_closesdkanddevice",
+      "label": ".CloseSdkAndDevice()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "PalmService",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.Palm",
+        "scope_chain": [
+          "s132"
+        ]
+      },
+      "norm_label": ".closesdkanddevice()",
+      "source_file": "src/ConnectEd.Palm/Palm/PalmService.cs",
+      "source_location": "L229"
+    },
+    {
       "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_emit",
       "label": ".Emit()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -973,7 +991,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1041,7 +1059,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1059,7 +1077,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1077,7 +1095,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1090,12 +1108,30 @@
       "source_location": "L81"
     },
     {
+      "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_opensdkanddevice",
+      "label": ".OpenSdkAndDevice()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "PalmService",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.Palm",
+        "scope_chain": [
+          "s132"
+        ]
+      },
+      "norm_label": ".opensdkanddevice()",
+      "source_file": "src/ConnectEd.Palm/Palm/PalmService.cs",
+      "source_location": "L195"
+    },
+    {
       "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_pad",
       "label": ".Pad()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1127,7 +1163,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1159,7 +1195,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1197,7 +1233,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1215,7 +1251,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1233,7 +1269,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1259,7 +1295,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1280,12 +1316,30 @@
       "source_location": "L453"
     },
     {
+      "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_setstream",
+      "label": ".SetStream()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "PalmService",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.Palm",
+        "scope_chain": [
+          "s132"
+        ]
+      },
+      "norm_label": ".setstream()",
+      "source_file": "src/ConnectEd.Palm/Palm/PalmService.cs",
+      "source_location": "L244"
+    },
+    {
       "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_smoothdistance",
       "label": ".SmoothDistance()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1317,7 +1371,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1361,7 +1415,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1379,7 +1433,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1397,7 +1451,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1415,7 +1469,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -1466,12 +1520,30 @@
       "source_location": "L111"
     },
     {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_applytracking",
+      "label": ".ApplyTracking()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "PalmService",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".applytracking()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L263"
+    },
+    {
       "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_ondevicestatechanged",
       "label": ".OnDeviceStateChanged()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -1484,12 +1556,38 @@
       "source_location": "L59"
     },
     {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_onframeready",
+      "label": ".OnFrameReady()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "PalmService",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "WritePixels",
+            "receiver_type": "WriteableBitmap",
+            "lang": "csharp",
+            "line": "L258"
+          }
+        ]
+      },
+      "norm_label": ".onframeready()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L253"
+    },
+    {
       "id": "android_app_src_main_kotlin_com_connected_palm_mainactivity_mainactivity_oncreate",
       "label": ".onCreate()",
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "file_type": "code",
       "norm_label": ".oncreate()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/MainActivity.kt",
@@ -1501,11 +1599,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "file_type": "code",
       "norm_label": "connectedpalmtheme()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L29"
+      "source_location": "L202"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_data_palmdbhelper_palmdbhelper_oncreate",
@@ -1640,28 +1738,16 @@
       "source_location": "L23"
     },
     {
-      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_action",
-      "label": "action()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Android Scan UI Components",
-      "file_type": "code",
-      "norm_label": "action()",
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L78"
-    },
-    {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_bitmapview",
       "label": "BitmapView()",
       "_callable": true,
       "_origin": "ast",
       "community": 15,
-      "community_name": "Android Scan UI Components",
+      "community_name": "DistanceMeter",
       "file_type": "code",
       "norm_label": "bitmapview()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L225"
+      "source_location": "L270"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_brush",
@@ -1669,11 +1755,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 15,
-      "community_name": "Android Scan UI Components",
+      "community_name": "DistanceMeter",
       "file_type": "code",
       "norm_label": "brush()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L72"
+      "source_location": "L73"
+    },
+    {
+      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_cuebubble",
+      "label": "CueBubble()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DistanceMeter",
+      "file_type": "code",
+      "norm_label": "cuebubble()",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L289"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_distancemeter",
@@ -1681,35 +1779,47 @@
       "_callable": true,
       "_origin": "ast",
       "community": 15,
-      "community_name": "Android Scan UI Components",
+      "community_name": "DistanceMeter",
       "file_type": "code",
       "norm_label": "distancemeter()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L170"
+      "source_location": "L209"
     },
     {
-      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_guidance",
-      "label": "guidance()",
+      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_holdstillcue",
+      "label": "HoldStillCue()",
       "_callable": true,
       "_origin": "ast",
       "community": 15,
-      "community_name": "Android Scan UI Components",
+      "community_name": "DistanceMeter",
       "file_type": "code",
-      "norm_label": "guidance()",
+      "norm_label": "holdstillcue()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L85"
+      "source_location": "L312"
     },
     {
-      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncard",
-      "label": "PositionCard()",
+      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncue",
+      "label": "PositionCue()",
       "_callable": true,
       "_origin": "ast",
       "community": 15,
-      "community_name": "Android Scan UI Components",
+      "community_name": "DistanceMeter",
       "file_type": "code",
-      "norm_label": "positioncard()",
+      "norm_label": "positioncue()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L148"
+      "source_location": "L279"
+    },
+    {
+      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_action",
+      "label": "action()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "MainScreen",
+      "file_type": "code",
+      "norm_label": "action()",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L79"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_activitylogcard",
@@ -1717,11 +1827,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 16,
-      "community_name": "Android Screen UI Components",
+      "community_name": "MainScreen",
       "file_type": "code",
       "norm_label": "activitylogcard()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L355"
+      "source_location": "L421"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_enrollrow",
@@ -1729,11 +1839,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 16,
-      "community_name": "Android Screen UI Components",
+      "community_name": "MainScreen",
       "file_type": "code",
       "norm_label": "enrollrow()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L288"
+      "source_location": "L333"
+    },
+    {
+      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_guidance",
+      "label": "guidance()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "MainScreen",
+      "file_type": "code",
+      "norm_label": "guidance()",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L86"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_mainscreen",
@@ -1741,11 +1863,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 16,
-      "community_name": "Android Screen UI Components",
+      "community_name": "MainScreen",
       "file_type": "code",
       "norm_label": "mainscreen()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L92"
+      "source_location": "L107"
+    },
+    {
+      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncard",
+      "label": "PositionCard()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "MainScreen",
+      "file_type": "code",
+      "norm_label": "positioncard()",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L182"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_previewcard",
@@ -1753,11 +1887,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 16,
-      "community_name": "Android Screen UI Components",
+      "community_name": "MainScreen",
       "file_type": "code",
       "norm_label": "previewcard()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L196"
+      "source_location": "L235"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_resultbanner",
@@ -1765,11 +1899,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 16,
-      "community_name": "Android Screen UI Components",
+      "community_name": "MainScreen",
       "file_type": "code",
       "norm_label": "resultbanner()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L312"
+      "source_location": "L369"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_scannerstatuscard",
@@ -1777,11 +1911,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 16,
-      "community_name": "Android Screen UI Components",
+      "community_name": "MainScreen",
       "file_type": "code",
       "norm_label": "scannerstatuscard()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L128"
+      "source_location": "L146"
+    },
+    {
+      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardborder",
+      "label": "structuralCardBorder()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "MainScreen",
+      "file_type": "code",
+      "norm_label": "structuralcardborder()",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L103"
+    },
+    {
+      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardcolors",
+      "label": "structuralCardColors()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "MainScreen",
+      "file_type": "code",
+      "norm_label": "structuralcardcolors()",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L99"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_userrow",
@@ -1789,11 +1947,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 16,
-      "community_name": "Android Screen UI Components",
+      "community_name": "MainScreen",
       "file_type": "code",
       "norm_label": "userrow()",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L330"
+      "source_location": "L387"
     },
     {
       "id": "src_connected_palm_app_xaml_connected_palm_app_onstartup",
@@ -1801,7 +1959,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "WPF Enroll Button Handling",
+      "community_name": "MainWindow",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm",
@@ -1820,24 +1978,6 @@
       "norm_label": ".onstartup()",
       "source_file": "src/ConnectEd.Palm/App.xaml.cs",
       "source_location": "L25"
-    },
-    {
-      "id": "src_connected_palm_views_mainwindow_xaml_connected_palm_views_mainwindow_onenrollclick",
-      "label": ".OnEnrollClick()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "WPF Enroll Button Handling",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.Views",
-        "scope_chain": [
-          "s104"
-        ]
-      },
-      "norm_label": ".onenrollclick()",
-      "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml.cs",
-      "source_location": "L21"
     },
     {
       "id": "android_app_src_main_kotlin_com_connected_palm_palm_palmmodels_palmzone_classify",
@@ -1916,40 +2056,174 @@
       "source_location": "L37"
     },
     {
-      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_cuebubble",
-      "label": "CueBubble()",
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_appendlog",
+      "label": ".AppendLog()",
       "_callable": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "Android Positioning Cue UI",
+      "community_name": ".SetResult",
       "file_type": "code",
-      "norm_label": "cuebubble()",
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L244"
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".appendlog()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L300"
     },
     {
-      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_holdstillcue",
-      "label": "HoldStillCue()",
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_clearallasync",
+      "label": ".ClearAllAsync()",
       "_callable": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "Android Positioning Cue UI",
+      "community_name": ".SetResult",
       "file_type": "code",
-      "norm_label": "holdstillcue()",
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L267"
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".clearallasync()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L227"
     },
     {
-      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncue",
-      "label": "PositionCue()",
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_connectasync",
+      "label": ".ConnectAsync()",
       "_callable": true,
       "_origin": "ast",
       "community": 20,
-      "community_name": "Android Positioning Cue UI",
+      "community_name": ".SetResult",
       "file_type": "code",
-      "norm_label": "positioncue()",
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L234"
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".connectasync()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L113"
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_deleteselectedasync",
+      "label": ".DeleteSelectedAsync()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": ".SetResult",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".deleteselectedasync()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L215"
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_identifyonceasync",
+      "label": ".IdentifyOnceAsync()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": ".SetResult",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".identifyonceasync()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L173"
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_initialiseasync",
+      "label": ".InitialiseAsync()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": ".SetResult",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".initialiseasync()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L81"
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_setresult",
+      "label": ".SetResult()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": ".SetResult",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".setresult()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L293"
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_showidentify",
+      "label": ".ShowIdentify()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": ".SetResult",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".showidentify()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L280"
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_togglecontinuousidentifyasync",
+      "label": ".ToggleContinuousIdentifyAsync()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": ".SetResult",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Delay",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "line": "L208"
+          }
+        ]
+      },
+      "norm_label": ".togglecontinuousidentifyasync()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L186"
     },
     {
       "id": "src_connected_palm_data_palmdatabase_connected_palm_data_palmdatabase_add",
@@ -1957,7 +2231,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -1975,7 +2249,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -1993,7 +2267,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -2031,7 +2305,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -2049,7 +2323,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -2067,7 +2341,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -2093,7 +2367,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -2119,7 +2393,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -2137,7 +2411,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -2163,7 +2437,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -2184,12 +2458,66 @@
       "source_location": "L17"
     },
     {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_enrollasync",
+      "label": ".EnrollAsync()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "EnrolledUser",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".enrollasync()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L126"
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_onselecteduserchanged",
+      "label": ".OnSelectedUserChanged()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "EnrolledUser",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.ViewModels",
+        "scope_chain": [
+          "s288"
+        ]
+      },
+      "norm_label": ".onselecteduserchanged()",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L249"
+    },
+    {
+      "id": "src_connected_palm_views_mainwindow_xaml_connected_palm_views_mainwindow_onenrollclick",
+      "label": ".OnEnrollClick()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "EnrolledUser",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "ConnectEd.Palm.Views",
+        "scope_chain": [
+          "s104"
+        ]
+      },
+      "norm_label": ".onenrollclick()",
+      "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml.cs",
+      "source_location": "L21"
+    },
+    {
       "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_dispose",
       "label": ".Dispose()",
       "_callable": true,
       "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community": 39,
+      "community_name": ".Stop",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -2206,8 +2534,8 @@
       "label": ".Stop()",
       "_callable": true,
       "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community": 39,
+      "community_name": ".Stop",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -2234,84 +2562,12 @@
       "source_location": "L65"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_appendlog",
-      "label": ".AppendLog()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".appendlog()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L300"
-    },
-    {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_clearallasync",
-      "label": ".ClearAllAsync()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".clearallasync()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L227"
-    },
-    {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_connectasync",
-      "label": ".ConnectAsync()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".connectasync()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L113"
-    },
-    {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_deleteselectedasync",
-      "label": ".DeleteSelectedAsync()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".deleteselectedasync()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L215"
-    },
-    {
       "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_disconnect",
       "label": ".Disconnect()",
       "_callable": true,
       "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community": 39,
+      "community_name": ".Stop",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -2324,120 +2580,12 @@
       "source_location": "L117"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_enrollasync",
-      "label": ".EnrollAsync()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".enrollasync()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L126"
-    },
-    {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_identifyonceasync",
-      "label": ".IdentifyOnceAsync()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".identifyonceasync()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L173"
-    },
-    {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_initialiseasync",
-      "label": ".InitialiseAsync()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".initialiseasync()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L81"
-    },
-    {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_onselecteduserchanged",
-      "label": ".OnSelectedUserChanged()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".onselecteduserchanged()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L249"
-    },
-    {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_setresult",
-      "label": ".SetResult()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".setresult()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L293"
-    },
-    {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_showidentify",
-      "label": ".ShowIdentify()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".showidentify()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L280"
-    },
-    {
       "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_shutdown",
       "label": ".Shutdown()",
       "_callable": true,
       "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community": 39,
+      "community_name": ".Stop",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -2448,32 +2596,6 @@
       "norm_label": ".shutdown()",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
       "source_location": "L105"
-    },
-    {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_togglecontinuousidentifyasync",
-      "label": ".ToggleContinuousIdentifyAsync()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Delay",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "line": "L208"
-          }
-        ]
-      },
-      "norm_label": ".togglecontinuousidentifyasync()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L186"
     },
     {
       "id": "src_connected_palm_converters_appconverters_connected_palm_converters_booltovisibilityconverter_convert",
@@ -2744,30 +2866,12 @@
       "source_location": "L29"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_applytracking",
-      "label": ".ApplyTracking()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "Windows Main ViewModel",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ]
-      },
-      "norm_label": ".applytracking()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L263"
-    },
-    {
       "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_canconnect",
       "label": ".CanConnect()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -2785,7 +2889,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -2803,7 +2907,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -2816,38 +2920,12 @@
       "source_location": "L236"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_onframeready",
-      "label": ".OnFrameReady()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "Windows Main ViewModel",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.ViewModels",
-        "scope_chain": [
-          "s288"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "WritePixels",
-            "receiver_type": "WriteableBitmap",
-            "lang": "csharp",
-            "line": "L258"
-          }
-        ]
-      },
-      "norm_label": ".onframeready()",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L253"
-    },
-    {
       "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_onisbusychanged",
       "label": ".OnIsBusyChanged()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -2985,7 +3063,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3003,7 +3081,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3021,7 +3099,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3039,7 +3117,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3057,7 +3135,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3075,7 +3153,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3093,7 +3171,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3111,7 +3189,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3129,7 +3207,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3147,7 +3225,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3165,7 +3243,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3183,7 +3261,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3201,7 +3279,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3219,7 +3297,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3237,7 +3315,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3255,7 +3333,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3273,7 +3351,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3291,7 +3369,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3309,7 +3387,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3327,7 +3405,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Interop",
@@ -3340,65 +3418,11 @@
       "source_location": "L102"
     },
     {
-      "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_closesdkanddevice",
-      "label": ".CloseSdkAndDevice()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 9,
-      "community_name": "Windows Native SDK Interop",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.Palm",
-        "scope_chain": [
-          "s132"
-        ]
-      },
-      "norm_label": ".closesdkanddevice()",
-      "source_file": "src/ConnectEd.Palm/Palm/PalmService.cs",
-      "source_location": "L229"
-    },
-    {
-      "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_opensdkanddevice",
-      "label": ".OpenSdkAndDevice()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 9,
-      "community_name": "Windows Native SDK Interop",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.Palm",
-        "scope_chain": [
-          "s132"
-        ]
-      },
-      "norm_label": ".opensdkanddevice()",
-      "source_file": "src/ConnectEd.Palm/Palm/PalmService.cs",
-      "source_location": "L195"
-    },
-    {
-      "id": "src_connected_palm_palm_palmservice_connected_palm_palm_palmservice_setstream",
-      "label": ".SetStream()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 9,
-      "community_name": "Windows Native SDK Interop",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "ConnectEd.Palm.Palm",
-        "scope_chain": [
-          "s132"
-        ]
-      },
-      "norm_label": ".setstream()",
-      "source_file": "src/ConnectEd.Palm/Palm/PalmService.cs",
-      "source_location": "L244"
-    },
-    {
       "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_kt_palmposition",
       "label": "PalmPosition",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "palmposition",
       "source_file": "",
@@ -3409,7 +3433,7 @@
       "label": "CancellationToken",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "cancellationtoken",
       "source_file": "",
@@ -3420,7 +3444,7 @@
       "label": "ConcurrentQueue",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "concurrentqueue",
       "source_file": "",
@@ -3431,7 +3455,7 @@
       "label": "Func",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "func",
       "source_file": "",
@@ -3442,7 +3466,7 @@
       "label": "IDisposable",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "idisposable",
       "source_file": "",
@@ -3453,7 +3477,7 @@
       "label": "IProgress",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "iprogress",
       "source_file": "",
@@ -3464,7 +3488,7 @@
       "label": "Job",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "job",
       "source_file": "",
@@ -3475,7 +3499,7 @@
       "label": "ManualResetEventSlim",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "manualreseteventslim",
       "source_file": "",
@@ -3486,7 +3510,7 @@
       "label": "msg",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "msg",
       "source_file": "",
@@ -3497,7 +3521,7 @@
       "label": "ok",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "ok",
       "source_file": "",
@@ -3508,7 +3532,7 @@
       "label": "PalmModels.cs",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "palmmodels.cs",
       "source_file": "src/ConnectEd.Palm/Palm/PalmModels.cs",
@@ -3519,7 +3543,7 @@
       "label": "Connecting",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3536,7 +3560,7 @@
       "label": "Disconnected",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3553,7 +3577,7 @@
       "label": "Enrolling",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3570,7 +3594,7 @@
       "label": "Faulted",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3587,7 +3611,7 @@
       "label": "Identifying",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3604,7 +3628,7 @@
       "label": "Ready",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3621,7 +3645,7 @@
       "label": "InZone",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3638,7 +3662,7 @@
       "label": "GoodBandBottomFraction",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3655,7 +3679,7 @@
       "label": "GoodBandHeightFraction",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3672,7 +3696,7 @@
       "label": "GoodBandTopFraction",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3689,7 +3713,7 @@
       "label": "SdkVersion",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3706,7 +3730,7 @@
       "label": "State",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Palm",
@@ -3723,7 +3747,7 @@
       "label": "IntPtr",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "intptr",
       "source_file": "",
@@ -3734,7 +3758,7 @@
       "label": "PalmPosition",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "palmposition",
       "source_file": "",
@@ -3745,7 +3769,7 @@
       "label": "Task",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "task",
       "source_file": "",
@@ -3756,7 +3780,7 @@
       "label": "TaskCompletionSource",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "taskcompletionsource",
       "source_file": "",
@@ -3767,7 +3791,7 @@
       "label": "Thread",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "thread",
       "source_file": "",
@@ -3778,7 +3802,7 @@
       "label": "ver",
       "_origin": "ast",
       "community": 0,
-      "community_name": "Windows Palm Service Core",
+      "community_name": "PalmService",
       "file_type": "code",
       "norm_label": "ver",
       "source_file": "",
@@ -3789,7 +3813,7 @@
       "label": "MainScreen.kt",
       "_origin": "ast",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "file_type": "code",
       "norm_label": "mainscreen.kt",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
@@ -3926,7 +3950,7 @@
       "label": "MainActivity.kt",
       "_origin": "ast",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "file_type": "code",
       "norm_label": "mainactivity.kt",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/MainActivity.kt",
@@ -3937,7 +3961,7 @@
       "label": "Theme.kt",
       "_origin": "ast",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "file_type": "code",
       "norm_label": "theme.kt",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
@@ -3948,7 +3972,7 @@
       "label": "Bundle",
       "_origin": "ast",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "file_type": "code",
       "norm_label": "bundle",
       "source_file": "",
@@ -3959,7 +3983,7 @@
       "label": "ComponentActivity",
       "_origin": "ast",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "file_type": "code",
       "norm_label": "componentactivity",
       "source_file": "",
@@ -4157,11 +4181,33 @@
       "source_location": "L18"
     },
     {
+      "id": "alignment",
+      "label": "Alignment",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DistanceMeter",
+      "file_type": "code",
+      "norm_label": "alignment",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "androidx",
+      "label": "androidx",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DistanceMeter",
+      "file_type": "code",
+      "norm_label": "androidx",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "bitmap",
       "label": "Bitmap",
       "_origin": "ast",
       "community": 15,
-      "community_name": "Android Scan UI Components",
+      "community_name": "DistanceMeter",
       "file_type": "code",
       "norm_label": "bitmap",
       "source_file": "",
@@ -4172,7 +4218,7 @@
       "label": "Color",
       "_origin": "ast",
       "community": 15,
-      "community_name": "Android Scan UI Components",
+      "community_name": "DistanceMeter",
       "file_type": "code",
       "norm_label": "color",
       "source_file": "",
@@ -4183,18 +4229,29 @@
       "label": "Modifier",
       "_origin": "ast",
       "community": 15,
-      "community_name": "Android Scan UI Components",
+      "community_name": "DistanceMeter",
       "file_type": "code",
       "norm_label": "modifier",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_kt_enrolleduser",
+      "id": "palmposition",
+      "label": "PalmPosition",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DistanceMeter",
+      "file_type": "code",
+      "norm_label": "palmposition",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "enrolleduser",
       "label": "EnrolledUser",
       "_origin": "ast",
       "community": 16,
-      "community_name": "Android Screen UI Components",
+      "community_name": "MainScreen",
       "file_type": "code",
       "norm_label": "enrolleduser",
       "source_file": "",
@@ -4205,7 +4262,7 @@
       "label": "PalmViewModel",
       "_origin": "ast",
       "community": 16,
-      "community_name": "Android Screen UI Components",
+      "community_name": "MainScreen",
       "file_type": "code",
       "norm_label": "palmviewmodel",
       "source_file": "",
@@ -4311,59 +4368,15 @@
       "source_location": null
     },
     {
-      "id": "routedeventargs",
-      "label": "RoutedEventArgs",
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "WPF Enroll Button Handling",
-      "file_type": "code",
-      "norm_label": "routedeventargs",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_connected_palm_views_mainwindow_enrollbutton",
-      "label": "EnrollButton",
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "WPF Enroll Button Handling",
-      "file_type": "code",
-      "norm_label": "enrollbutton",
-      "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
-      "source_location": "L221"
-    },
-    {
       "id": "startupeventargs",
       "label": "StartupEventArgs",
       "_origin": "ast",
       "community": 18,
-      "community_name": "WPF Enroll Button Handling",
+      "community_name": "MainWindow",
       "file_type": "code",
       "norm_label": "startupeventargs",
       "source_file": "",
       "source_location": ""
-    },
-    {
-      "id": "binding_canenrol",
-      "label": "CanEnrol",
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "WPF Enroll Button Handling",
-      "file_type": "concept",
-      "norm_label": "canenrol",
-      "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
-      "source_location": "L223"
-    },
-    {
-      "id": "xaml_button",
-      "label": "Button",
-      "_origin": "ast",
-      "community": 18,
-      "community_name": "WPF Enroll Button Handling",
-      "file_type": "concept",
-      "norm_label": "button",
-      "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
-      "source_location": "L221"
     },
     {
       "id": "repo::readme",
@@ -4765,24 +4778,35 @@
       "source_location": "L1"
     },
     {
-      "id": "alignment",
-      "label": "Alignment",
+      "id": "relaycommand",
+      "label": "RelayCommand",
       "_origin": "ast",
       "community": 20,
-      "community_name": "Android Positioning Cue UI",
+      "community_name": ".SetResult",
       "file_type": "code",
-      "norm_label": "alignment",
+      "norm_label": "relaycommand",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "androidx",
-      "label": "androidx",
+      "id": "resultkind",
+      "label": "ResultKind",
       "_origin": "ast",
       "community": 20,
-      "community_name": "Android Positioning Cue UI",
+      "community_name": ".SetResult",
       "file_type": "code",
-      "norm_label": "androidx",
+      "norm_label": "resultkind",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_cs_task",
+      "label": "Task",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": ".SetResult",
+      "file_type": "code",
+      "norm_label": "task",
       "source_file": "",
       "source_location": ""
     },
@@ -5085,7 +5109,7 @@
       "label": "ConnectEd.Palm.Data",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "kind": "csharp_namespace",
@@ -5101,7 +5125,7 @@
       "label": "DateTime",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "norm_label": "datetime",
       "source_file": "",
@@ -5112,31 +5136,20 @@
       "label": "IReadOnlyList",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "norm_label": "ireadonlylist",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "relaycommand",
-      "label": "RelayCommand",
+      "id": "routedeventargs",
+      "label": "RoutedEventArgs",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
-      "norm_label": "relaycommand",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "resultkind",
-      "label": "ResultKind",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "Windows Palm Data Layer",
-      "file_type": "code",
-      "norm_label": "resultkind",
+      "norm_label": "routedeventargs",
       "source_file": "",
       "source_location": ""
     },
@@ -5145,7 +5158,7 @@
       "label": "SqliteConnection",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "norm_label": "sqliteconnection",
       "source_file": "",
@@ -5156,7 +5169,7 @@
       "label": "EnrolledUser.cs",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "norm_label": "enrolleduser.cs",
       "source_file": "src/ConnectEd.Palm/Data/EnrolledUser.cs",
@@ -5167,7 +5180,7 @@
       "label": "AlgoVersion",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -5184,7 +5197,7 @@
       "label": "CreatedLocal",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -5201,7 +5214,7 @@
       "label": "CreatedUtc",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -5218,7 +5231,7 @@
       "label": "Name",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -5235,7 +5248,7 @@
       "label": "Template",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -5252,7 +5265,7 @@
       "label": "UserId",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -5269,7 +5282,7 @@
       "label": "PalmDatabase.cs",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "norm_label": "palmdatabase.cs",
       "source_file": "src/ConnectEd.Palm/Data/PalmDatabase.cs",
@@ -5280,7 +5293,7 @@
       "label": "FilePath",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.Data",
@@ -5297,22 +5310,44 @@
       "label": "TemplateProtector.cs",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
       "norm_label": "templateprotector.cs",
       "source_file": "src/ConnectEd.Palm/Data/TemplateProtector.cs",
       "source_location": "L1"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_cs_task",
-      "label": "Task",
+      "id": "src_connected_palm_views_mainwindow_enrollbutton",
+      "label": "EnrollButton",
       "_origin": "ast",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "file_type": "code",
-      "norm_label": "task",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "enrollbutton",
+      "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
+      "source_location": "L221"
+    },
+    {
+      "id": "binding_canenrol",
+      "label": "CanEnrol",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "EnrolledUser",
+      "file_type": "concept",
+      "norm_label": "canenrol",
+      "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
+      "source_location": "L223"
+    },
+    {
+      "id": "xaml_button",
+      "label": "Button",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "EnrolledUser",
+      "file_type": "concept",
+      "norm_label": "button",
+      "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
+      "source_location": "L221"
     },
     {
       "id": "android_app_build_gradle",
@@ -5644,11 +5679,22 @@
       "source_location": ""
     },
     {
+      "id": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_kt_enrolleduser",
+      "label": "EnrolledUser",
+      "_origin": "ast",
+      "community": 40,
+      "community_name": "EnrolledUser",
+      "file_type": "code",
+      "norm_label": "enrolleduser",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "action",
       "label": "Action",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "action",
       "source_file": "",
@@ -5659,7 +5705,7 @@
       "label": "CancellationTokenSource",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "cancellationtokensource",
       "source_file": "",
@@ -5670,7 +5716,7 @@
       "label": "ImageSource",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "imagesource",
       "source_file": "",
@@ -5681,7 +5727,7 @@
       "label": "ObservableCollection",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "observablecollection",
       "source_file": "",
@@ -5692,7 +5738,7 @@
       "label": "ObservableObject",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "observableobject",
       "source_file": "",
@@ -5703,7 +5749,7 @@
       "label": "ActivityLog",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -5720,7 +5766,7 @@
       "label": "CanEnrol",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -5737,7 +5783,7 @@
       "label": "ClearAllCommand",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "clearallcommand",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5748,29 +5794,18 @@
       "label": "ConnectCommand",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "connectcommand",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
       "source_location": "L113"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_continuousidentify",
-      "label": "ContinuousIdentify",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "Windows Main ViewModel",
-      "file_type": "code",
-      "norm_label": "continuousidentify",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L51"
-    },
-    {
       "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_deleteselectedcommand",
       "label": "DeleteSelectedCommand",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "deleteselectedcommand",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5781,51 +5816,51 @@
       "label": "DeviceState",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "devicestate",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
       "source_location": "L39"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_disconnectcommand",
-      "label": "DisconnectCommand",
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_distancemm",
+      "label": "DistanceMm",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
-      "norm_label": "disconnectcommand",
+      "norm_label": "distancemm",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L117"
+      "source_location": "L40"
     },
     {
       "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_enrollprogress",
       "label": "EnrollProgress",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "enrollprogress",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
       "source_location": "L47"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_isbusy",
-      "label": "IsBusy",
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_identifyoncecommand",
+      "label": "IdentifyOnceCommand",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
-      "norm_label": "isbusy",
+      "norm_label": "identifyoncecommand",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L46"
+      "source_location": "L173"
     },
     {
       "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_isconnected",
       "label": "IsConnected",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -5842,7 +5877,7 @@
       "label": "PalmGuidance",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "palmguidance",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5853,7 +5888,7 @@
       "label": "PalmInZone",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "palminzone",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5864,7 +5899,7 @@
       "label": "PositionAction",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "positionaction",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5875,7 +5910,7 @@
       "label": "PreviewImage",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "previewimage",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5886,7 +5921,7 @@
       "label": "ResultKind",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "resultkind",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5897,7 +5932,7 @@
       "label": "ResultText",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "resulttext",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5908,7 +5943,7 @@
       "label": "SdkVersion",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "sdkversion",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5919,7 +5954,7 @@
       "label": "SelectedUser",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "selecteduser",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5930,7 +5965,7 @@
       "label": "ToggleContinuousIdentifyCommand",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "togglecontinuousidentifycommand",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
@@ -5941,7 +5976,7 @@
       "label": "Users",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "metadata": {
         "namespace": "ConnectEd.Palm.ViewModels",
@@ -5954,22 +5989,11 @@
       "source_location": "L54"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_zonefraction",
-      "label": "ZoneFraction",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "Windows Main ViewModel",
-      "file_type": "code",
-      "norm_label": "zonefraction",
-      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L41"
-    },
-    {
       "id": "src_connected_palm_viewmodels_mainviewmodel_cs_palmposition",
       "label": "PalmPosition",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "palmposition",
       "source_file": "",
@@ -5980,7 +6004,7 @@
       "label": "WriteableBitmap",
       "_origin": "ast",
       "community": 5,
-      "community_name": "Windows Main ViewModel",
+      "community_name": "MainViewModel",
       "file_type": "code",
       "norm_label": "writeablebitmap",
       "source_file": "",
@@ -6113,33 +6137,55 @@
       "source_location": "L44"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_distancemm",
-      "label": "DistanceMm",
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_continuousidentify",
+      "label": "ContinuousIdentify",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "code",
-      "norm_label": "distancemm",
+      "norm_label": "continuousidentify",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L40"
+      "source_location": "L51"
     },
     {
-      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_identifyoncecommand",
-      "label": "IdentifyOnceCommand",
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_disconnectcommand",
+      "label": "DisconnectCommand",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "code",
-      "norm_label": "identifyoncecommand",
+      "norm_label": "disconnectcommand",
       "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
-      "source_location": "L173"
+      "source_location": "L117"
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_isbusy",
+      "label": "IsBusy",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "FluentWindow",
+      "file_type": "code",
+      "norm_label": "isbusy",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L46"
+    },
+    {
+      "id": "src_connected_palm_viewmodels_mainviewmodel_connected_palm_viewmodels_mainviewmodel_zonefraction",
+      "label": "ZoneFraction",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "FluentWindow",
+      "file_type": "code",
+      "norm_label": "zonefraction",
+      "source_file": "src/ConnectEd.Palm/ViewModels/MainViewModel.cs",
+      "source_location": "L41"
     },
     {
       "id": "src_connected_palm_views_mainwindow",
       "label": "MainWindow.xaml",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "code",
       "norm_label": "mainwindow.xaml",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6150,7 +6196,7 @@
       "label": "FluentWindow",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "code",
       "norm_label": "fluentwindow",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6161,7 +6207,7 @@
       "label": "ActivityLog",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "activitylog",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6172,7 +6218,7 @@
       "label": "ClearAllCommand",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "clearallcommand",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6183,7 +6229,7 @@
       "label": "ConnectCommand",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "connectcommand",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6194,7 +6240,7 @@
       "label": "ContinuousIdentify",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "continuousidentify",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6205,7 +6251,7 @@
       "label": "BoolVis",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "boolvis",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6216,7 +6262,7 @@
       "label": "DistText",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "disttext",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6227,7 +6273,7 @@
       "label": "FracLen",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "fraclen",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6238,7 +6284,7 @@
       "label": "PosBrush",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "posbrush",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6249,7 +6295,7 @@
       "label": "ResultBrush",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "resultbrush",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6260,7 +6306,7 @@
       "label": "StringVis",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "stringvis",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6271,7 +6317,7 @@
       "label": "CreatedLocal",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "createdlocal",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6282,7 +6328,7 @@
       "label": "DeleteSelectedCommand",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "deleteselectedcommand",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6293,7 +6339,7 @@
       "label": "DeviceState",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "devicestate",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6304,7 +6350,7 @@
       "label": "DisconnectCommand",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "disconnectcommand",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6315,7 +6361,7 @@
       "label": "DistanceMm",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "distancemm",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6326,7 +6372,7 @@
       "label": "EnrollProgress",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "enrollprogress",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6337,7 +6383,7 @@
       "label": "IdentifyOnceCommand",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "identifyoncecommand",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6348,7 +6394,7 @@
       "label": "IsBusy",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "isbusy",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6359,7 +6405,7 @@
       "label": "Name",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "name",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6370,7 +6416,7 @@
       "label": "PalmGuidance",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "palmguidance",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6381,7 +6427,7 @@
       "label": "PositionAction",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "positionaction",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6392,7 +6438,7 @@
       "label": "PreviewImage",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "previewimage",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6403,7 +6449,7 @@
       "label": "ResultKind",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "resultkind",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6414,7 +6460,7 @@
       "label": "ResultText",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "resulttext",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6425,7 +6471,7 @@
       "label": "SdkVersion",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "sdkversion",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6436,7 +6482,7 @@
       "label": "SelectedUser",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "selecteduser",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6447,7 +6493,7 @@
       "label": "ToggleContinuousIdentifyCommand",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "togglecontinuousidentifycommand",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6458,7 +6504,7 @@
       "label": "Users",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "users",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6469,7 +6515,7 @@
       "label": "Users.Count",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "users.count",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6480,7 +6526,7 @@
       "label": "ZoneFraction",
       "_origin": "ast",
       "community": 7,
-      "community_name": "WPF UI Bindings & Converters",
+      "community_name": "FluentWindow",
       "file_type": "concept",
       "norm_label": "zonefraction",
       "source_file": "src/ConnectEd.Palm/Views/MainWindow.xaml",
@@ -6601,7 +6647,7 @@
       "label": "DllImport",
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "norm_label": "dllimport",
       "source_file": "",
@@ -6612,7 +6658,7 @@
       "label": "IntPtr",
       "_origin": "ast",
       "community": 9,
-      "community_name": "Windows Native SDK Interop",
+      "community_name": "JXPalmNative",
       "file_type": "code",
       "norm_label": "intptr",
       "source_file": "",
@@ -8351,7 +8397,7 @@
       "label": "adjust",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "adjust",
@@ -8363,7 +8409,7 @@
       "label": "androidview",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "androidview",
@@ -8375,7 +8421,7 @@
       "label": "animatefloat",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "animatefloat",
@@ -8387,7 +8433,7 @@
       "label": "arrangement",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "arrangement",
@@ -8399,7 +8445,7 @@
       "label": "asimagebitmap",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "asimagebitmap",
@@ -8411,7 +8457,7 @@
       "label": "aspectratio",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "aspectratio",
@@ -8423,7 +8469,7 @@
       "label": "background",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "background",
@@ -8435,7 +8481,7 @@
       "label": "border",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "border",
@@ -8447,7 +8493,7 @@
       "label": "box",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "box",
@@ -8459,7 +8505,7 @@
       "label": "boxscope",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "boxscope",
@@ -8471,7 +8517,7 @@
       "label": "button",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "button",
@@ -8483,7 +8529,7 @@
       "label": "canvas",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "canvas",
@@ -8495,7 +8541,7 @@
       "label": "card",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "card",
@@ -8507,7 +8553,7 @@
       "label": "carddefaults",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "carddefaults",
@@ -8519,7 +8565,7 @@
       "label": "circularprogressindicator",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "circularprogressindicator",
@@ -8531,7 +8577,7 @@
       "label": "clip",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "clip",
@@ -8543,7 +8589,7 @@
       "label": "column",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "column",
@@ -8555,7 +8601,7 @@
       "label": "danger",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "danger",
@@ -8567,22 +8613,10 @@
       "label": "delete",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "delete",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "dp",
-      "label": "dp",
-      "_origin": "semantic",
-      "community": 1,
-      "community_name": "Android Main Screen UI",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "dp",
       "source_file": "",
       "type": "external"
     },
@@ -8591,7 +8625,7 @@
       "label": "experimentalmaterial3api",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "experimentalmaterial3api",
@@ -8603,7 +8637,7 @@
       "label": "fillmaxsize",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "fillmaxsize",
@@ -8615,22 +8649,10 @@
       "label": "fillmaxwidth",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "fillmaxwidth",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "fontweight",
-      "label": "fontweight",
-      "_origin": "semantic",
-      "community": 1,
-      "community_name": "Android Main Screen UI",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "fontweight",
       "source_file": "",
       "type": "external"
     },
@@ -8639,7 +8661,7 @@
       "label": "good",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "good",
@@ -8651,7 +8673,7 @@
       "label": "graphicslayer",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "graphicslayer",
@@ -8663,7 +8685,7 @@
       "label": "height",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "height",
@@ -8675,7 +8697,7 @@
       "label": "icon",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "icon",
@@ -8687,7 +8709,7 @@
       "label": "iconbutton",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "iconbutton",
@@ -8699,7 +8721,7 @@
       "label": "icons",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "icons",
@@ -8711,7 +8733,7 @@
       "label": "idle",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "idle",
@@ -8723,7 +8745,7 @@
       "label": "imageview",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "imageview",
@@ -8735,7 +8757,7 @@
       "label": "infiniterepeatable",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "infiniterepeatable",
@@ -8747,7 +8769,7 @@
       "label": "items",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "items",
@@ -8759,7 +8781,7 @@
       "label": "keyboardarrowdown",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "keyboardarrowdown",
@@ -8771,7 +8793,7 @@
       "label": "keyboardarrowup",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "keyboardarrowup",
@@ -8783,7 +8805,7 @@
       "label": "lazycolumn",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "lazycolumn",
@@ -8795,7 +8817,7 @@
       "label": "offset",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "offset",
@@ -8807,7 +8829,7 @@
       "label": "outlinedbutton",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "outlinedbutton",
@@ -8819,7 +8841,7 @@
       "label": "outlinedtextfield",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "outlinedtextfield",
@@ -8831,7 +8853,7 @@
       "label": "padding",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "padding",
@@ -8843,7 +8865,7 @@
       "label": "paddingvalues",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "paddingvalues",
@@ -8855,7 +8877,7 @@
       "label": "remember",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "remember",
@@ -8867,7 +8889,7 @@
       "label": "rememberinfinitetransition",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "rememberinfinitetransition",
@@ -8879,22 +8901,10 @@
       "label": "repeatmode",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "repeatmode",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "roundedcornershape",
-      "label": "roundedcornershape",
-      "_origin": "semantic",
-      "community": 1,
-      "community_name": "Android Main Screen UI",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "roundedcornershape",
       "source_file": "",
       "type": "external"
     },
@@ -8903,7 +8913,7 @@
       "label": "row",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "row",
@@ -8915,7 +8925,7 @@
       "label": "scaffold",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "scaffold",
@@ -8927,7 +8937,7 @@
       "label": "size",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "size",
@@ -8939,7 +8949,7 @@
       "label": "spacer",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "spacer",
@@ -8951,7 +8961,7 @@
       "label": "text",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "text",
@@ -8963,7 +8973,7 @@
       "label": "topappbar",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "topappbar",
@@ -8975,7 +8985,7 @@
       "label": "tween",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "tween",
@@ -8987,7 +8997,7 @@
       "label": "viewmodel",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "viewmodel",
@@ -8999,7 +9009,7 @@
       "label": "width",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "Android Main Screen UI",
+      "community_name": "MainScreen.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "width",
@@ -9011,7 +9021,7 @@
       "label": "build",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "build",
@@ -9023,7 +9033,7 @@
       "label": "composable",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "composable",
@@ -9035,10 +9045,22 @@
       "label": "darkcolorscheme",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "darkcolorscheme",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "dp",
+      "label": "dp",
+      "_origin": "semantic",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "dp",
       "source_file": "",
       "type": "external"
     },
@@ -9047,7 +9069,7 @@
       "label": "dynamicdarkcolorscheme",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "dynamicdarkcolorscheme",
@@ -9059,7 +9081,7 @@
       "label": "dynamiclightcolorscheme",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "dynamiclightcolorscheme",
@@ -9071,10 +9093,22 @@
       "label": "enableedgetoedge",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "enableedgetoedge",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "fontweight",
+      "label": "fontweight",
+      "_origin": "semantic",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "fontweight",
       "source_file": "",
       "type": "external"
     },
@@ -9083,7 +9117,7 @@
       "label": "issystemindarktheme",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "issystemindarktheme",
@@ -9095,7 +9129,7 @@
       "label": "lightcolorscheme",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "lightcolorscheme",
@@ -9107,7 +9141,7 @@
       "label": "localcontext",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "localcontext",
@@ -9119,10 +9153,22 @@
       "label": "materialtheme",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "materialtheme",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "roundedcornershape",
+      "label": "roundedcornershape",
+      "_origin": "semantic",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "roundedcornershape",
       "source_file": "",
       "type": "external"
     },
@@ -9131,7 +9177,7 @@
       "label": "setcontent",
       "_origin": "semantic",
       "community": 11,
-      "community_name": "Android App Entry & Theme",
+      "community_name": "Theme.kt",
       "external": true,
       "file_type": "concept",
       "norm_label": "setcontent",
@@ -9407,7 +9453,7 @@
       "label": "microsoft_data_sqlite",
       "_origin": "semantic",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "external": true,
       "file_type": "concept",
       "norm_label": "microsoft_data_sqlite",
@@ -9419,7 +9465,7 @@
       "label": "system_io",
       "_origin": "semantic",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "external": true,
       "file_type": "concept",
       "norm_label": "system_io",
@@ -9431,7 +9477,7 @@
       "label": "system_security_cryptography",
       "_origin": "semantic",
       "community": 3,
-      "community_name": "Windows Palm Data Layer",
+      "community_name": "EnrolledUser",
       "external": true,
       "file_type": "concept",
       "norm_label": "system_security_cryptography",
@@ -9711,6 +9757,160 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "suspendcancellablecoroutine",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "borderstroke",
+      "label": "borderstroke",
+      "community": 1,
+      "community_name": "MainScreen.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "borderstroke",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "heightin",
+      "label": "heightin",
+      "community": 1,
+      "community_name": "MainScreen.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "heightin",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "palmdevicestate",
+      "label": "palmdevicestate",
+      "community": 1,
+      "community_name": "MainScreen.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "palmdevicestate",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "palmzone",
+      "label": "palmzone",
+      "community": 1,
+      "community_name": "MainScreen.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "palmzone",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "em",
+      "label": "em",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "em",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "experimentaltextapi",
+      "label": "experimentaltextapi",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "experimentaltextapi",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "font",
+      "label": "font",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "font",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "fontfamily",
+      "label": "fontfamily",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "fontfamily",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "fontvariation",
+      "label": "fontvariation",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "fontvariation",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "r",
+      "label": "r",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "r",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "shapes",
+      "label": "shapes",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "shapes",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "sp",
+      "label": "sp",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "sp",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "textstyle",
+      "label": "textstyle",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "textstyle",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "typography",
+      "label": "typography",
+      "community": 11,
+      "community_name": "Theme.kt",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "typography",
       "source_file": "",
       "type": "external"
     }
@@ -10683,6 +10883,30 @@
       "weight": 1.0
     },
     {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_activitylogcard",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardcolors",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L426",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_activitylogcard",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardborder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L427",
+      "weight": 1.0
+    },
+    {
       "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_distancemeter",
       "target": "android_app_src_main_kotlin_com_connected_palm_palm_palmmodels_palmzone_fraction",
       "relation": "calls",
@@ -10691,7 +10915,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L172",
+      "source_location": "L211",
       "weight": 1.0
     },
     {
@@ -10703,7 +10927,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L173",
+      "source_location": "L212",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_enrollrow",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardcolors",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L339",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_enrollrow",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardborder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L340",
       "weight": 1.0
     },
     {
@@ -10715,7 +10963,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L105",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -10727,7 +10975,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L106",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -10739,7 +10987,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L107",
+      "source_location": "L122",
       "weight": 1.0
     },
     {
@@ -10751,7 +10999,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L108",
+      "source_location": "L123",
       "weight": 1.0
     },
     {
@@ -10763,7 +11011,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L109",
+      "source_location": "L124",
       "weight": 1.0
     },
     {
@@ -10775,7 +11023,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L117",
+      "source_location": "L131",
       "weight": 1.0
     },
     {
@@ -10787,7 +11035,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L123",
+      "source_location": "L141",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncard",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardcolors",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L187",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncard",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardborder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L188",
       "weight": 1.0
     },
     {
@@ -10799,7 +11071,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L152",
+      "source_location": "L192",
       "weight": 1.0
     },
     {
@@ -10811,7 +11083,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L160",
+      "source_location": "L199",
       "weight": 1.0
     },
     {
@@ -10823,7 +11095,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L162",
+      "source_location": "L201",
       "weight": 1.0
     },
     {
@@ -10835,7 +11107,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L164",
+      "source_location": "L203",
       "weight": 1.0
     },
     {
@@ -10847,7 +11119,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L237",
+      "source_location": "L282",
       "weight": 1.0
     },
     {
@@ -10859,7 +11131,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L239",
+      "source_location": "L284",
       "weight": 1.0
     },
     {
@@ -10871,7 +11143,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L198",
+      "source_location": "L237",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_previewcard",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardborder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L242",
       "weight": 1.0
     },
     {
@@ -10883,7 +11167,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L210",
+      "source_location": "L255",
       "weight": 1.0
     },
     {
@@ -10895,7 +11179,55 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L219",
+      "source_location": "L264",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_scannerstatuscard",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardcolors",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L151",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_scannerstatuscard",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardborder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L152",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_userrow",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardcolors",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L392",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_userrow",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardborder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -13642,7 +13974,7 @@
         "target_fqn": "android.graphics.Bitmap"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L70",
+      "source_location": "L71",
       "weight": 1.0
     },
     {
@@ -13762,7 +14094,7 @@
         "target_fqn": "android.widget.ImageView"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L69",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -13887,6 +14219,21 @@
     },
     {
       "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "borderstroke",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.foundation.BorderStroke"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
       "target": "canvas",
       "relation": "imports",
       "_origin": "ast",
@@ -13897,7 +14244,7 @@
         "target_fqn": "androidx.compose.foundation.Canvas"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -13912,7 +14259,7 @@
         "target_fqn": "androidx.compose.foundation.background"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -13927,7 +14274,7 @@
         "target_fqn": "androidx.compose.foundation.border"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
@@ -13957,7 +14304,7 @@
         "target_fqn": "androidx.compose.foundation.layout.Arrangement"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -13972,7 +14319,7 @@
         "target_fqn": "androidx.compose.foundation.layout.Box"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -13987,7 +14334,7 @@
         "target_fqn": "androidx.compose.foundation.layout.BoxScope"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -14002,7 +14349,7 @@
         "target_fqn": "androidx.compose.foundation.layout.Column"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -14017,7 +14364,7 @@
         "target_fqn": "androidx.compose.foundation.layout.PaddingValues"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -14032,7 +14379,7 @@
         "target_fqn": "androidx.compose.foundation.layout.Row"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -14047,7 +14394,7 @@
         "target_fqn": "androidx.compose.foundation.layout.Spacer"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -14062,7 +14409,7 @@
         "target_fqn": "androidx.compose.foundation.layout.aspectRatio"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -14077,7 +14424,7 @@
         "target_fqn": "androidx.compose.foundation.layout.fillMaxSize"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -14092,7 +14439,7 @@
         "target_fqn": "androidx.compose.foundation.layout.fillMaxWidth"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -14107,7 +14454,22 @@
         "target_fqn": "androidx.compose.foundation.layout.height"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L21",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "heightin",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.foundation.layout.heightIn"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -14122,7 +14484,7 @@
         "target_fqn": "androidx.compose.foundation.layout.padding"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -14137,7 +14499,7 @@
         "target_fqn": "androidx.compose.foundation.layout.size"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -14152,7 +14514,7 @@
         "target_fqn": "androidx.compose.foundation.layout.width"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
@@ -14167,7 +14529,7 @@
         "target_fqn": "androidx.compose.foundation.lazy.LazyColumn"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -14182,11 +14544,11 @@
         "target_fqn": "androidx.compose.foundation.lazy.items"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
       "target": "roundedcornershape",
       "relation": "imports",
       "_origin": "ast",
@@ -14196,8 +14558,8 @@
       "metadata": {
         "target_fqn": "androidx.compose.foundation.shape.RoundedCornerShape"
       },
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L27",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -14212,7 +14574,7 @@
         "target_fqn": "androidx.compose.material.icons.Icons"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -14227,7 +14589,7 @@
         "target_fqn": "androidx.compose.material.icons.filled.Delete"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -14242,7 +14604,7 @@
         "target_fqn": "androidx.compose.material.icons.filled.KeyboardArrowDown"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -14257,7 +14619,7 @@
         "target_fqn": "androidx.compose.material.icons.filled.KeyboardArrowUp"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -14272,7 +14634,7 @@
         "target_fqn": "androidx.compose.material3.Button"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -14287,7 +14649,7 @@
         "target_fqn": "androidx.compose.material3.Card"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -14302,7 +14664,7 @@
         "target_fqn": "androidx.compose.material3.CardDefaults"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -14317,7 +14679,7 @@
         "target_fqn": "androidx.compose.material3.CircularProgressIndicator"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -14332,7 +14694,7 @@
         "target_fqn": "androidx.compose.material3.ExperimentalMaterial3Api"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0
     },
     {
@@ -14347,7 +14709,7 @@
         "target_fqn": "androidx.compose.material3.Icon"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0
     },
     {
@@ -14362,7 +14724,7 @@
         "target_fqn": "androidx.compose.material3.IconButton"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L38",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -14377,7 +14739,7 @@
         "target_fqn": "androidx.compose.material3.MaterialTheme"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -14392,7 +14754,7 @@
         "target_fqn": "androidx.compose.material3.MaterialTheme"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -14407,7 +14769,7 @@
         "target_fqn": "androidx.compose.material3.OutlinedButton"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0
     },
     {
@@ -14422,7 +14784,7 @@
         "target_fqn": "androidx.compose.material3.OutlinedTextField"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L41",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -14437,7 +14799,22 @@
         "target_fqn": "androidx.compose.material3.Scaffold"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L42",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "shapes",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.material3.Shapes"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -14452,7 +14829,7 @@
         "target_fqn": "androidx.compose.material3.Text"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0
     },
     {
@@ -14467,7 +14844,22 @@
         "target_fqn": "androidx.compose.material3.TopAppBar"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L44",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "typography",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.material3.Typography"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -14482,7 +14874,7 @@
         "target_fqn": "androidx.compose.material3.darkColorScheme"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -14497,7 +14889,7 @@
         "target_fqn": "androidx.compose.material3.dynamicDarkColorScheme"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -14512,7 +14904,7 @@
         "target_fqn": "androidx.compose.material3.dynamicLightColorScheme"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
@@ -14527,7 +14919,7 @@
         "target_fqn": "androidx.compose.material3.lightColorScheme"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -14542,7 +14934,7 @@
         "target_fqn": "androidx.compose.runtime.Composable"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -14557,7 +14949,7 @@
         "target_fqn": "androidx.compose.runtime.Composable"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -14572,7 +14964,7 @@
         "target_fqn": "androidx.compose.runtime.getValue"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -14617,7 +15009,7 @@
         "target_fqn": "androidx.compose.runtime.mutableStateOf"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0
     },
     {
@@ -14647,7 +15039,7 @@
         "target_fqn": "androidx.compose.runtime.remember"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L48",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -14662,7 +15054,7 @@
         "target_fqn": "androidx.compose.runtime.setValue"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0
     },
     {
@@ -14692,7 +15084,7 @@
         "target_fqn": "androidx.compose.ui.Alignment"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0
     },
     {
@@ -14707,7 +15099,7 @@
         "target_fqn": "androidx.compose.ui.Modifier"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -14722,7 +15114,7 @@
         "target_fqn": "androidx.compose.ui.draw.clip"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -14737,7 +15129,7 @@
         "target_fqn": "androidx.compose.ui.geometry.Offset"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L53",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -14752,7 +15144,7 @@
         "target_fqn": "androidx.compose.ui.graphics.Color"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -14767,7 +15159,7 @@
         "target_fqn": "androidx.compose.ui.graphics.Color"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L11",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -14782,7 +15174,7 @@
         "target_fqn": "androidx.compose.ui.graphics.asImageBitmap"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L55",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -14797,7 +15189,7 @@
         "target_fqn": "androidx.compose.ui.graphics.graphicsLayer"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0
     },
     {
@@ -14812,7 +15204,82 @@
         "target_fqn": "androidx.compose.ui.platform.LocalContext"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L12",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "experimentaltextapi",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.ui.text.ExperimentalTextApi"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "textstyle",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.ui.text.TextStyle"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "font",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.ui.text.font.Font"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "fontfamily",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.ui.text.font.FontFamily"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "fontvariation",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.ui.text.font.FontVariation"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -14827,7 +15294,22 @@
         "target_fqn": "androidx.compose.ui.text.font.FontWeight"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L57",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "fontweight",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.ui.text.font.FontWeight"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -14842,7 +15324,52 @@
         "target_fqn": "androidx.compose.ui.unit.dp"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L58",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "dp",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.ui.unit.dp"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "em",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.ui.unit.em"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "sp",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "androidx.compose.ui.unit.sp"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -14857,7 +15384,7 @@
         "target_fqn": "androidx.compose.ui.viewinterop.AndroidView"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -14902,12 +15429,27 @@
         "target_fqn": "androidx.lifecycle.viewmodel.compose.viewModel"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L60",
+      "source_location": "L61",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_theme_theme",
+      "target": "r",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "target_fqn": "com.connected.palm.R"
+      },
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
       "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_data_enrolleduser_enrolleduser",
+      "target": "enrolleduser",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -14917,7 +15459,7 @@
         "target_fqn": "com.connected.palm.data.EnrolledUser"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
@@ -14952,7 +15494,7 @@
     },
     {
       "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_palm_palmmodels_palmdevicestate",
+      "target": "palmdevicestate",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -14962,7 +15504,7 @@
         "target_fqn": "com.connected.palm.palm.PalmDeviceState"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -14982,7 +15524,7 @@
     },
     {
       "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_palm_palmmodels_palmposition",
+      "target": "palmposition",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -14992,7 +15534,7 @@
         "target_fqn": "com.connected.palm.palm.PalmPosition"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L63",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -15027,7 +15569,7 @@
     },
     {
       "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_palm_palmmodels_palmzone",
+      "target": "palmzone",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -15037,7 +15579,7 @@
         "target_fqn": "com.connected.palm.palm.PalmZone"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L64",
+      "source_location": "L65",
       "weight": 1.0
     },
     {
@@ -15067,7 +15609,7 @@
         "target_fqn": "com.connected.palm.ui.theme.Adjust"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L65",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -15097,7 +15639,7 @@
         "target_fqn": "com.connected.palm.ui.theme.Danger"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L66",
+      "source_location": "L67",
       "weight": 1.0
     },
     {
@@ -15112,7 +15654,7 @@
         "target_fqn": "com.connected.palm.ui.theme.Good"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L67",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -15127,7 +15669,7 @@
         "target_fqn": "com.connected.palm.ui.theme.Idle"
       },
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L68",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -16657,7 +17199,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L355",
+      "source_location": "L421",
       "weight": 1.0
     },
     {
@@ -16669,7 +17211,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L225",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -16681,7 +17223,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L225",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -16693,7 +17235,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L244",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
@@ -16705,7 +17247,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L244",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
@@ -16717,19 +17259,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L244",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_distancemeter",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_kt_palmposition",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L170",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
@@ -16741,7 +17271,19 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L170",
+      "source_location": "L209",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_distancemeter",
+      "target": "palmposition",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -16753,7 +17295,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L288",
+      "source_location": "L333",
       "weight": 1.0
     },
     {
@@ -16765,7 +17307,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L92",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -16777,19 +17319,19 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L148",
+      "source_location": "L182",
       "weight": 1.0
     },
     {
       "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncue",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_kt_palmposition",
+      "target": "palmposition",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L234",
+      "source_location": "L279",
       "weight": 1.0
     },
     {
@@ -16801,7 +17343,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L196",
+      "source_location": "L235",
       "weight": 1.0
     },
     {
@@ -16813,7 +17355,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L312",
+      "source_location": "L369",
       "weight": 1.0
     },
     {
@@ -16825,19 +17367,19 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L128",
+      "source_location": "L146",
       "weight": 1.0
     },
     {
       "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_userrow",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_kt_enrolleduser",
+      "target": "enrolleduser",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L330",
+      "source_location": "L387",
       "weight": 1.0
     },
     {
@@ -16849,7 +17391,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L330",
+      "source_location": "L387",
       "weight": 1.0
     },
     {
@@ -17350,7 +17892,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L72",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -18010,167 +18552,13 @@
     },
     {
       "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_scannerstatuscard",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardborder",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L128",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncard",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L148",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_distancemeter",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L170",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_previewcard",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L196",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_bitmapview",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L225",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncue",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L234",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_cuebubble",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L244",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_holdstillcue",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L267",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_enrollrow",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L288",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_resultbanner",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L312",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_userrow",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L330",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_activitylogcard",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L355",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_brush",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L72",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_action",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L78",
-      "weight": 1.0
-    },
-    {
-      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
-      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_guidance",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L85",
+      "source_location": "L103",
       "weight": 1.0
     },
     {
@@ -18181,7 +18569,183 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
-      "source_location": "L92",
+      "source_location": "L107",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_scannerstatuscard",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L146",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncard",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L182",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_distancemeter",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L209",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_previewcard",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L235",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_bitmapview",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L270",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_positioncue",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L279",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_cuebubble",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L289",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_holdstillcue",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L312",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_enrollrow",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L333",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_resultbanner",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L369",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_userrow",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L387",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_activitylogcard",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L421",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_brush",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L73",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_action",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L79",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_guidance",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L86",
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen",
+      "target": "android_app_src_main_kotlin_com_connected_palm_ui_mainscreen_structuralcardcolors",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -18203,7 +18767,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt",
-      "source_location": "L29",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -22764,5 +23328,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "94e55d5d4efc99bc940267315ae25ddf35b2e060"
+  "built_at_commit": "e8ad18a472217556c7f5f45cb8a5f6244ac64fe9"
 }
