@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Minimal launch theme; all real theming (Material 3, dark mode) is done in Compose. -->
-    <style name="Theme.ConnectEdPalm" parent="android:Theme.Material.NoActionBar" />
+    <!-- Angaza colours for the moment before Compose draws, so launch doesn't flash white/black. -->
+    <style name="Theme.ConnectEdPalm" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/angaza_dark_teal</item>
+        <item name="android:colorAccent">@color/angaza_teal</item>
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
 </resources>

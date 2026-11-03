@@ -49,53 +49,96 @@ val AbsentInk = Color(0xFF600A0A)
 // Hardware attached / ready — solid high-chroma status dot
 val HardwareReady = Color(0xFF00875A)
 
-// --- Color tokens, taken verbatim from DESIGN.md's YAML frontmatter (the literal token
-// export) rather than the prose section's slightly different shorthand for the same palette. ---
+// --- Angaza Center brand ---
+// Angaza's theme palette (angazacenter.org): deep navy-teal #012A33 and #024E5D, teal
+// #0B6F84, bright teal #21AEBE, light aqua #90D3E1, cool greys #6C7C86 / #D3DFE1 / #F2F5F6.
+// The web dashboard (dashboard/src/index.css) uses the same steps. Attendance and scanner
+// states above keep their own green / amber / red so they still read as states.
+val AngazaDeep = Color(0xFF012A33)
+val AngazaTeal = Color(0xFF21AEBE)
+
+/**
+ * Background behind the camera preview and its cue bubbles. Always dark, in both themes,
+ * because those draw white text over a live (mostly dark) camera image.
+ */
+val ScannerSurface = AngazaDeep
+
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF003629),
+    primary = Color(0xFF024E5D),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFF1B4D3E),
-    onPrimaryContainer = Color(0xFF8ABDA9),
-    inversePrimary = Color(0xFF9ED1BD),
-    secondary = Color(0xFFA23F00),
+    primaryContainer = Color(0xFF0B6F84),
+    onPrimaryContainer = Color(0xFFE0F5F8),
+    inversePrimary = Color(0xFF90D3E1),
+    secondary = Color(0xFF0B6F84),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFFC7127),
-    onSecondaryContainer = Color(0xFF5C2000),
-    tertiary = Color(0xFF16342A),
+    secondaryContainer = Color(0xFF90D3E1),
+    onSecondaryContainer = Color(0xFF012A33),
+    tertiary = Color(0xFF012A33),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFF2D4B40),
-    onTertiaryContainer = Color(0xFF99BAAB),
-    background = Color(0xFFF5FBF5),
-    onBackground = Color(0xFF171D1A),
-    surface = Color(0xFFF5FBF5),
-    onSurface = Color(0xFF171D1A),
-    surfaceVariant = Color(0xFFDEE4DF),
-    onSurfaceVariant = Color(0xFF404945),
-    surfaceTint = Color(0xFF376757),
-    inverseSurface = Color(0xFF2C322E),
-    inverseOnSurface = Color(0xFFECF2ED),
+    tertiaryContainer = Color(0xFF1D4550),
+    onTertiaryContainer = Color(0xFFB6D6DD),
+    background = Color(0xFFF2F5F6),
+    onBackground = Color(0xFF012A33),
+    surface = Color(0xFFF2F5F6),
+    onSurface = Color(0xFF012A33),
+    surfaceVariant = Color(0xFFDBE7EA),
+    onSurfaceVariant = Color(0xFF2D4A53),
+    surfaceTint = Color(0xFF0B6F84),
+    inverseSurface = Color(0xFF012A33),
+    inverseOnSurface = Color(0xFFE3EFF2),
     error = Color(0xFFBA1A1A),
     onError = Color(0xFFFFFFFF),
     errorContainer = Color(0xFFFFDAD6),
     onErrorContainer = Color(0xFF93000A),
-    outline = Color(0xFF707974),
-    outlineVariant = Color(0xFFC0C9C3),
-    surfaceBright = Color(0xFFF5FBF5),
-    surfaceDim = Color(0xFFD5DBD6),
-    surfaceContainer = Color(0xFFE9EFEA),
-    surfaceContainerHigh = Color(0xFFE4EAE4),
-    surfaceContainerHighest = Color(0xFFDEE4DF),
-    surfaceContainerLow = Color(0xFFEFF5F0),
+    outline = Color(0xFF6C7C86),
+    outlineVariant = Color(0xFFBCCDD2),
+    surfaceBright = Color(0xFFF2F5F6),
+    surfaceDim = Color(0xFFD3DFE1),
+    surfaceContainer = Color(0xFFE6EEF0),
+    surfaceContainerHigh = Color(0xFFDFE9EC),
+    surfaceContainerHighest = Color(0xFFDBE7EA),
+    surfaceContainerLow = Color(0xFFEDF3F4),
     surfaceContainerLowest = Color(0xFFFFFFFF),
 )
 
-// DESIGN.md defines no dark-mode palette (the app targets bright outdoor use, not dark
-// mode) — this keeps the previous placeholder scheme's structure but pulls the brand hue
-// from the YAML's own inverse-tone roles so a device set to dark theme doesn't clash with
-// the new light palette. A real dark redesign would need its own Decision/DESIGN pass.
+// Dark scheme stepped from the same teal family (matches the dashboard's dark mode). Text
+// roles meet WCAG AA on their surfaces.
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFF9ED1BD),
-    secondary = Color(0xFFFFB595),
+    primary = Color(0xFF6FCFDC),
+    onPrimary = Color(0xFF012A33),
+    primaryContainer = Color(0xFF024E5D),
+    onPrimaryContainer = Color(0xFFB6E6EE),
+    inversePrimary = Color(0xFF024E5D),
+    secondary = Color(0xFF90D3E1),
+    onSecondary = Color(0xFF012A33),
+    secondaryContainer = Color(0xFF0B3F4A),
+    onSecondaryContainer = Color(0xFFD3EEF3),
+    tertiary = Color(0xFFB6D6DD),
+    onTertiary = Color(0xFF012A33),
+    tertiaryContainer = Color(0xFF1C3B44),
+    onTertiaryContainer = Color(0xFFD3E6EA),
+    background = Color(0xFF071B20),
+    onBackground = Color(0xFFE3EFF2),
+    surface = Color(0xFF071B20),
+    onSurface = Color(0xFFE3EFF2),
+    surfaceVariant = Color(0xFF1C3B44),
+    onSurfaceVariant = Color(0xFFB7CDD3),
+    surfaceTint = Color(0xFF6FCFDC),
+    inverseSurface = Color(0xFFE3EFF2),
+    inverseOnSurface = Color(0xFF012A33),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
+    outline = Color(0xFF87A2AA),
+    outlineVariant = Color(0xFF2F4D56),
+    surfaceBright = Color(0xFF1C3B44),
+    surfaceDim = Color(0xFF071B20),
+    surfaceContainer = Color(0xFF0F262C),
+    surfaceContainerHigh = Color(0xFF153139),
+    surfaceContainerHighest = Color(0xFF1C3B44),
+    surfaceContainerLow = Color(0xFF0B2026),
+    surfaceContainerLowest = Color(0xFF041318),
 )
 
 // --- Typography: Plus Jakarta Sans, bundled as a static resource (see res/font) rather
@@ -199,10 +242,12 @@ val ConnectEdShapes = Shapes(
     extraLarge = RoundedCornerShape(24.dp),
 )
 
+// Dynamic colour (Android 12+ wallpaper colours) is off by default so the app always shows
+// Angaza's brand palette; pass dynamicColor = true to opt back in.
 @Composable
 fun ConnectEdPalmTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current

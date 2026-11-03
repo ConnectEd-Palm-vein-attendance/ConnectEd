@@ -67,6 +67,7 @@ import com.connected.palm.ui.theme.Adjust
 import com.connected.palm.ui.theme.Danger
 import com.connected.palm.ui.theme.Good
 import com.connected.palm.ui.theme.Idle
+import com.connected.palm.ui.theme.ScannerSurface
 import android.widget.ImageView
 import android.graphics.Bitmap
 
@@ -238,7 +239,7 @@ private fun PreviewCard(vm: PalmViewModel) {
     Card(
         Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.inverseSurface),
+        colors = CardDefaults.cardColors(containerColor = ScannerSurface),
         border = structuralCardBorder(),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
@@ -297,7 +298,7 @@ private fun BoxScope.CueBubble(
         Modifier
             .align(align)
             .padding(16.dp)
-            .background(MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.8f), MaterialTheme.shapes.medium)
+            .background(ScannerSurface.copy(alpha = 0.8f), MaterialTheme.shapes.medium)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
