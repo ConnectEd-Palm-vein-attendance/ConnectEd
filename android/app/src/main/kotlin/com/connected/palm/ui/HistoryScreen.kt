@@ -219,7 +219,14 @@ private fun DetailRow(row: SessionRosterRow) {
             val (label, bg, ink) = when {
                 mark == null -> Triple("NOT MARKED", MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.colorScheme.onSurfaceVariant)
                 mark.status == AttendanceStatus.Present ->
-                    Triple(if (mark.method == MarkMethod.Palm) "PRESENT (PALM)" else "PRESENT (MANUAL)", VerifiedSurface, VerifiedInk)
+                    Triple(
+                        when (mark.method) {
+                            MarkMethod.Palm -> "PRESENT (PALM)"
+                            MarkMethod.Qr -> "PRESENT (QR)"
+                            MarkMethod.Manual -> "PRESENT (MANUAL)"
+                        },
+                        VerifiedSurface, VerifiedInk,
+                    )
                 else -> Triple("ABSENT", AbsentSurface, AbsentInk)
             }
             Box(Modifier.clip(MaterialTheme.shapes.extraSmall).background(bg).padding(horizontal = 8.dp, vertical = 4.dp)) {

@@ -33,7 +33,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-enum class ResultKind { None, Success, Failure, Info }
+enum class ResultKind { None, Success, Failure, Info, Already }
 
 class PalmViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -355,32 +355,6 @@ class PalmViewModel(application: Application) : AndroidViewModel(application) {
         users.removeAll { it.userId == userId }
         linksVersion++
         return true
-    }
-
-    fun deleteUser(user: EnrolledUser) {
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                repository.remove(user.userId)
-                classRepository.unlinkPalm(user.userId)
-            }
-            linksVersion++
-            users.remove(user)
-            scanner.removeUser(user.userId)
-            setResult(ResultKind.Info, "Removed ${user.name}.")
-        }
-    }
-
-    fun clearAll() {
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                repository.clear()
-                classRepository.unlinkAllPalms()
-            }
-            linksVersion++
-            users.clear()
-            scanner.clearUsers()
-            setResult(ResultKind.Info, "All enrolments cleared.")
-        }
     }
 
     override fun onCleared() {

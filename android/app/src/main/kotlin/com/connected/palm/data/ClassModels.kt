@@ -4,7 +4,17 @@ package com.connected.palm.data
  *  ClassRepository.pinCredentials(). */
 data class Teacher(val id: Long, val name: String, val palmUserId: String?, val hasPin: Boolean)
 
-data class SchoolClass(val id: Long, val name: String, val teacherId: Long)
+/** [schoolId]/[csgClassId] are the CSG-shaped identifiers (e.g. SCH01 / SCH01-F1A); null for legacy demo classes. */
+data class SchoolClass(
+    val id: Long,
+    val name: String,
+    val teacherId: Long,
+    val schoolId: String? = null,
+    val csgClassId: String? = null,
+)
+
+/** A school from the imported roster. */
+data class School(val schoolId: String, val name: String, val type: String)
 
 data class Student(
     val id: Long,
@@ -15,10 +25,18 @@ data class Student(
     val palmUserId: String?,
     /** True for learners a teacher added in-app (the only ones that may be edited/removed). */
     val addedByTeacher: Boolean = false,
+    /** The real key towards CSG (e.g. SCH01-0001); null for teacher-added learners. */
+    val csgStudentId: String? = null,
+    val schoolId: String? = null,
+    val gender: String? = null,
+    /** True when [name] was generated for the demo (the source data holds no names). */
+    val nameSimulated: Boolean = false,
 )
 
 enum class AttendanceStatus { Present, Absent }
-enum class MarkMethod { Palm, Manual }
+/** How a mark was captured. Stored by name in attendance.method / sync_queue.method (TEXT, no CHECK),
+ *  so adding [Qr] needs no migration. Implements: FR-03 (QR = capture_method QR, no biometric data). */
+enum class MarkMethod { Palm, Manual, Qr }
 
 data class AttendanceMark(val status: AttendanceStatus, val method: MarkMethod, val markedAt: Long)
 
@@ -41,3 +59,11 @@ data class SessionSummary(val session: AttendanceSession, val present: Int, val 
 
 /** One learner's line in a session's detail view. [mark] is null if never marked. */
 data class SessionRosterRow(val student: Student, val mark: AttendanceMark?)
+
+/** Result of the guarded attendance write. */
+sealed interface MarkOutcome {
+    data object Written : MarkOutcome
+    /** The student already had a mark that must not change; [existing] is the stored one. */
+    data class AlreadyMarked(val existing: AttendanceMark) : MarkOutcome
+    data object NotAllowed : MarkOutcome
+}

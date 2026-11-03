@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.FrontHand
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.TrackChanges
@@ -353,7 +354,7 @@ internal fun IdentifyRing(position: PalmPosition, flash: MatchFlash?, preview: B
     )
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
     val ringColor = when {
-        flash != null -> Good
+        flash != null -> if (flash.already) Adjust else Good
         position == PalmPosition.Good -> Good.copy(alpha = pulse)
         position == PalmPosition.TooClose || position == PalmPosition.TooFar -> Adjust.copy(alpha = 0.5f)
         else -> null
@@ -372,11 +373,16 @@ internal fun IdentifyRing(position: PalmPosition, flash: MatchFlash?, preview: B
             if (preview != null) BitmapView(preview, Modifier.fillMaxSize())
             if (flash != null) {
                 Column(
-                    Modifier.fillMaxSize().background(Good.copy(alpha = 0.9f)).padding(12.dp),
+                    Modifier.fillMaxSize().background((if (flash.already) Adjust else Good).copy(alpha = 0.9f)).padding(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = Color.White, modifier = Modifier.size(56.dp))
+                    Icon(
+                        if (flash.already) Icons.Filled.Info else Icons.Filled.CheckCircle,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(56.dp),
+                    )
                     Text(
                         flash.title,
                         style = MaterialTheme.typography.titleMedium,

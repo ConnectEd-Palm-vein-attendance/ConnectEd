@@ -64,6 +64,7 @@ fun ConnectEdApp(
     palm: PalmViewModel = viewModel(),
     session: SessionViewModel = viewModel(),
     enrol: EnrolViewModel = viewModel(),
+    sync: SyncViewModel = viewModel(),
 ) {
     // Palm matches come off the vendor thread via PalmViewModel.matches; collecting here delivers
     // them on the main thread to whichever of login / attendance applies.
@@ -91,15 +92,23 @@ fun ConnectEdApp(
 
     // The delay loop above doesn't tick while the app is backgrounded, so check on return too.
     val lifecycleOwner = LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner, session, palm) {
+    // FR-05: the sync VM drains the offline queue on a timer while the app is in the foreground
+    // (created here, not in the Sync tab, so it runs whichever tab is showing -- or while locked).
+    DisposableEffect(lifecycleOwner, session, palm, sync) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 if (palm.isBusy) session.touch()
                 session.checkIdleLock()
+                sync.setForeground(true)
+            } else if (event == Lifecycle.Event.ON_PAUSE) {
+                sync.setForeground(false)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            sync.setForeground(false)
+        }
     }
 
     // Root surface paints the theme background and sets the default content colour, so the
@@ -140,7 +149,7 @@ private fun MainTabs(session: SessionViewModel = viewModel()) {
         // AttendanceScreen's own inner Scaffold/TopAppBar (which reserves that same inset
         // itself), doubling the gap above its TopAppBar. Zeroing it here means each tab's
         // own content owns real insets — AttendanceScreen already does via its TopAppBar;
-        // the three placeholder tabs apply their own top inset in ComingSoonScreen. The
+        // the non-Attendance tabs (Learners, New Enrol, Sync & Stats) apply their own top inset. The
         // bottomBar below still gets its real measured height reserved regardless of this.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
@@ -178,7 +187,7 @@ private fun MainTabs(session: SessionViewModel = viewModel()) {
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (selected) {
-                AppDestination.Attendance -> AttendanceScreen()
+                AppDestination.Attendance -> AttendanceScreen(onOpenSync = { selected = AppDestination.SyncStats })
                 AppDestination.Learners -> LearnersScreen(onEnrolPalm = { studentId ->
                     session.pendingEnrolStudentId = studentId
                     selected = AppDestination.NewEnrol

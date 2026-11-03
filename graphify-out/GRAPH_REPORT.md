@@ -1,25 +1,25 @@
-# Graph Report - ConnectEd  (2026-10-01)
+# Graph Report - ConnectEd  (2026-10-12)
 
 ## Corpus Check
-- 41 files · ~74,570 words
+- 52 files · ~90,709 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: .xml 4, (none) 2, .properties 2)
 
 ## Summary
-- 794 nodes · 1357 edges · 60 communities (43 shown, 17 thin omitted)
-- Extraction: 92% EXTRACTED · 7% INFERRED · 1% AMBIGUOUS · INFERRED: 95 edges (avg confidence: 0.67)
+- 980 nodes · 1960 edges · 74 communities (48 shown, 26 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 1% AMBIGUOUS · INFERRED: 112 edges (avg confidence: 0.71)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0fe75e70`
+- Built from commit: `cd93a764`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- PalmService
-- MainScreen.kt
-- PalmViewModel.kt
-- EnrolledUser
+- .PumpPreview
+- SessionViewModel.kt
+- PalmPosition
+- PalmDatabase
 - MainViewModel.cs
 - MainViewModel
 - Android SDK Reference Docs
@@ -28,22 +28,22 @@
 - CultureInfo
 - Windows SDK Reference Docs
 - Theme.kt
-- Android SQLite Repository
-- ScannerVisual
-- AttendanceScreen
-- application
+- PalmDbHelper
+- PlaceholderScreens.kt
+- SessionViewModel
+- ClassRepository
 - Windows Project Dependencies
 - MainWindow
 - Project README
 - EnrolScreen.kt
 - Native SDK Headers
-- Gradle Wrapper Script
-- Position Visualization Converters
+- JXPalmNative
+- Student
 - Palm Match Thresholds
 - Android Setup Docs
-- Hold Scale Animation
+- PalmService
 - Android Setup Steps
-- Name Input Textbox
+- .SetResult
 - Windows SDK Vendor Reference
 - Android Native SDK Calls
 - Device Lifecycle Native Calls
@@ -51,39 +51,52 @@
 - Windows App Architecture Overview
 - Android Vendor SDK Sample
 - User Query Native Calls
-- ScanStep
-- RosterSection
-- ScannerConnectPrompt.kt
-- PlaceholderScreens.kt
+- DetailsStep
+- AttendanceMark
+- MainScreen.kt
+- LockedScreen.kt
 - AppShell.kt
-- MainActivity.kt
+- .RunOnWorker
 - PalmDeviceState
-- EnrolStep
-- AppDestination
-- DemoAttendanceStatus
-- DemoMarkMethod
+- .Enroll
+- PinHasher.kt
+- EnrolledUser
+- PinResult
 - RosterTab
 - palmdevicestate
 - palmzone
 - asimagebitmap
+- LockMode
 - darkcolorscheme
 - dynamicdarkcolorscheme
 - dynamiclightcolorscheme
-- items
+- ResultKind
 - localcontext
+- Teacher
 - topappbar
+- DemoSeeder
+- PalmDeviceState
+- PalmTracking
+- Modifier
+- Color
+- Modifier
+- PalmPosition
+- Color
+- androidx
+- person
+- SnapshotStateMap
 
 ## God Nodes (most connected - your core abstractions)
 1. `MainViewModel` - 62 edges
 2. `FluentWindow` - 59 edges
-3. `PalmService` - 40 edges
-4. `PalmScanner` - 22 edges
-5. `JXPalmNative` - 21 edges
-6. `ScanStep()` - 15 edges
-7. `EnrolledUser` - 12 edges
-8. `Windows Build (ConnectEd.Palm)` - 12 edges
-9. `SDK-ANDROID.md (com.xinran.device reference)` - 12 edges
-10. `PalmDatabase` - 11 edges
+3. `ClassRepository` - 46 edges
+4. `PalmService` - 40 edges
+5. `PalmScanner` - 25 edges
+6. `SessionViewModel` - 21 edges
+7. `JXPalmNative` - 21 edges
+8. `Student` - 13 edges
+9. `PalmDbHelper` - 13 edges
+10. `PalmDeviceState` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `PalmZone distance guidance (ported)` --semantically_similar_to--> `Positioning thresholds - known unknown`  [INFERRED] [semantically similar]
@@ -100,67 +113,71 @@
 ## Import Cycles
 - None detected.
 
-## Communities (60 total, 17 thin omitted)
+## Communities (74 total, 26 thin omitted)
 
-### Community 0 - "PalmService"
-Cohesion: 0.05
-Nodes (38): CancellationToken, ConcurrentQueue, DllImport, Func, IDisposable, IProgress, Job, ManualResetEventSlim (+30 more)
+### Community 0 - ".PumpPreview"
+Cohesion: 0.11
+Nodes (14): PalmPosition, PalmFrame, PalmPosition, Good, None, TooClose, TooFar, PalmTracking (+6 more)
 
-### Community 1 - "MainScreen.kt"
-Cohesion: 0.09
-Nodes (22): absentink, absentsurface, BitmapView(), Modifier, androidview, Bitmap, boxscope, checklist (+14 more)
+### Community 1 - "SessionViewModel.kt"
+Cohesion: 0.10
+Nodes (23): ScanEvent, application, assharedflow, bufferoverflow, cancellationexception, delay, dispatchers, enrolleduser (+15 more)
 
-### Community 2 - "PalmViewModel.kt"
-Cohesion: 0.05
-Nodes (35): EnrolledUser, IdentifyOutcome, PalmDeviceState, Connecting, Disconnected, Enrolling, Faulted, Ready (+27 more)
+### Community 2 - "PalmPosition"
+Cohesion: 0.14
+Nodes (20): PalmPosition, Good, None, TooClose, TooFar, BitmapView(), CaptureDotsRow(), CaptureRing() (+12 more)
 
-### Community 3 - "EnrolledUser"
-Cohesion: 0.07
-Nodes (21): ConnectEd.Palm.Data, DateTime, IReadOnlyList, microsoft_data_sqlite, RelayCommand, ResultKind, SqliteConnection, EnrolledUser (+13 more)
+### Community 3 - "PalmDatabase"
+Cohesion: 0.21
+Nodes (5): IReadOnlyList, SqliteConnection, PalmDatabase, FilePath, TemplateProtector
 
 ### Community 4 - "MainViewModel.cs"
-Cohesion: 0.06
-Nodes (27): communitytoolkit_mvvm_componentmodel, communitytoolkit_mvvm_input, ConnectEd.Palm.Palm, ConnectEd.Palm.Interop, ConnectEd.Palm, ConnectEd.Palm.ViewModels, ConnectEd.Palm.Views, DispatcherUnhandledExceptionEventArgs (+19 more)
+Cohesion: 0.05
+Nodes (32): communitytoolkit_mvvm_componentmodel, communitytoolkit_mvvm_input, ConnectEd.Palm.Palm, ConnectEd.Palm.Data, ConnectEd.Palm.Interop, ConnectEd.Palm, ConnectEd.Palm.ViewModels, ConnectEd.Palm.Views (+24 more)
 
 ### Community 5 - "MainViewModel"
 Cohesion: 0.06
-Nodes (31): Action, CancellationTokenSource, ImageSource, ObservableCollection, ObservableObject, MainViewModel, ActivityLog, CanEnrol (+23 more)
+Nodes (27): Action, CancellationTokenSource, ImageSource, ObservableCollection, ObservableObject, MainViewModel, ActivityLog, CanEnrol (+19 more)
 
 ### Community 6 - "Android SDK Reference Docs"
 Cohesion: 0.22
 Nodes (8): Android SDK (`com.xinran.device`) — distilled reference, Callback-driven, not poll-driven, Connect, Distance / positioning guidance — unverified assumption, Enrol (5-shot, done for you by the native layer), Hardware constraints (unchanged from earlier investigation), Other useful calls, Recognise (continuous, built-in 1:N store)
 
 ### Community 7 - "FluentWindow"
-Cohesion: 0.06
-Nodes (32): ActivityLog, ClearAllCommand, ConnectCommand, ContinuousIdentify, BoolVis, DistText, FracLen, PosBrush (+24 more)
+Cohesion: 0.05
+Nodes (45): ActivityLog, ClearAllCommand, ConnectCommand, ContinuousIdentify, BoolVis, DistText, EnumVis, FracLen (+37 more)
 
 ### Community 8 - "PalmScanner"
-Cohesion: 0.07
-Nodes (26): EnrollOutcome, ByteArray, PalmDeviceState, PalmTracking, NotExportedReceiverContext, PalmScanner, asstateflow, BroadcastReceiver (+18 more)
+Cohesion: 0.06
+Nodes (35): EnrollOutcome, IdentifyOutcome, PalmDeviceState, Connecting, Disconnected, Enrolling, Faulted, Ready (+27 more)
 
 ### Community 9 - "CultureInfo"
-Cohesion: 0.14
-Nodes (15): ConnectEd.Palm.Converters, CultureInfo, IValueConverter, SolidColorBrush, BoolToVisibilityConverter, DistanceToTextConverter, EnumToVisibilityConverter, FractionToLengthConverter (+7 more)
+Cohesion: 0.15
+Nodes (14): ConnectEd.Palm.Converters, CultureInfo, IValueConverter, SolidColorBrush, BoolToVisibilityConverter, DistanceToTextConverter, EnumToVisibilityConverter, FractionToLengthConverter (+6 more)
 
 ### Community 10 - "Windows SDK Reference Docs"
 Cohesion: 0.22
 Nodes (8): Buffer sizes, Enrol (5‑shot merge), JXPalmAPI.dll — distilled reference, Lifecycle, Match, Model / transport, Preview & positioning, Return codes
 
 ### Community 11 - "Theme.kt"
-Cohesion: 0.11
-Nodes (18): color, composable, dp, em, experimentaltextapi, font, fontfamily, fontvariation (+10 more)
+Cohesion: 0.07
+Nodes (25): MainActivity, AttendanceSounds, ConnectEdPalmTheme(), audioattributes, Bundle, ComponentActivity, concurrenthashmap, connectedpalmtheme (+17 more)
 
-### Community 12 - "Android SQLite Repository"
-Cohesion: 0.09
-Nodes (18): PalmDbHelper, ByteArray, EnrolledUser, PalmRepository, ByteArray, TemplateCrypto, cipher, contentvalues (+10 more)
+### Community 12 - "PalmDbHelper"
+Cohesion: 0.07
+Nodes (23): EnrolledUser, PalmDbHelper, ByteArray, EnrolledUser, PalmRepository, ByteArray, TemplateCrypto, cipher (+15 more)
 
-### Community 14 - "ScannerVisual"
-Cohesion: 0.25
-Nodes (9): Alignment, brush(), CueBubble(), HoldStillCue(), Color, PalmPosition, PositionCue(), ScannerVisual() (+1 more)
+### Community 14 - "PlaceholderScreens.kt"
+Cohesion: 0.18
+Nodes (14): Alignment, ComingSoonScreen(), placeholderCardBorder(), placeholderCardColors(), SyncStatsScreen(), Color, column, composable (+6 more)
 
-### Community 15 - "AttendanceScreen"
-Cohesion: 0.27
-Nodes (15): ActivityLogDisclosure(), AttendanceScreen(), AttendanceSummaryCard(), AttendanceTopBar(), DeviceDataDisclosure(), DeviceUserRow(), EnrolDisclosure(), EnrolledUser (+7 more)
+### Community 15 - "SessionViewModel"
+Cohesion: 0.06
+Nodes (64): ConnectEdApp(), EnrolViewModel, PalmViewModel, MainTabs(), DayDetail(), DetailRow(), formatDay(), formatTime() (+56 more)
+
+### Community 16 - "ClassRepository"
+Cohesion: 0.08
+Nodes (4): SchoolClass, ClassRepository, ByteArray, PinState
 
 ### Community 17 - "Windows Project Dependencies"
 Cohesion: 0.22
@@ -175,16 +192,16 @@ Cohesion: 0.17
 Nodes (11): Android, Build, ConnectEd · Palm Vein, Notes / limits, Notes / limits, Prerequisites (one‑time, per PC), Project layout, Project layout (+3 more)
 
 ### Community 20 - "EnrolScreen.kt"
-Cohesion: 0.07
-Nodes (28): adjust, aspectratio, border, canvas, checkbox, checkcircle, clickable, close (+20 more)
+Cohesion: 0.13
+Nodes (26): adjust, PalmZone, aspectratio, border, canvas, check, checkbox, checkcircle (+18 more)
 
-### Community 22 - "Gradle Wrapper Script"
-Cohesion: 0.70
-Nodes (4): gradlew script, die(), save(), warn()
+### Community 22 - "JXPalmNative"
+Cohesion: 0.23
+Nodes (3): DllImport, JXPalmNative, IntPtr
 
-### Community 23 - "Position Visualization Converters"
-Cohesion: 0.40
-Nodes (5): EnumVis, PalmPosition, PalmPosition, HoldCue, Border
+### Community 23 - "Student"
+Cohesion: 0.14
+Nodes (10): AttendanceSession, AttendanceStatus, Absent, Present, MarkMethod, Manual, Palm, SessionRosterRow (+2 more)
 
 ### Community 24 - "Palm Match Thresholds"
 Cohesion: 0.18
@@ -194,9 +211,17 @@ Nodes (13): libPalmDevice.so (native lib, Android), Android identify threshold 6
 Cohesion: 0.18
 Nodes (11): ANDROID-SETUP.md (running the Android app), Option A: USB debugging / adb install, Build step (gradlew assembleDebug), Enrol/identify interplay - known unknown, Match threshold 650 - known unknown, Positioning thresholds - known unknown, Powered OTG hub workaround, Rationale: PalmZone thresholds ported from Windows as guess (+3 more)
 
+### Community 26 - "PalmService"
+Cohesion: 0.21
+Nodes (10): ConcurrentQueue, IDisposable, Job, ManualResetEventSlim, DeviceOpenResult, PalmService, SdkVersion, State (+2 more)
+
 ### Community 27 - "Android Setup Steps"
 Cohesion: 0.29
 Nodes (6): 1. Build, 2. Get it onto a phone, 3. Connect the scanner, 4. What to check first, Known unknowns to report back, Running the Android app
+
+### Community 28 - ".SetResult"
+Cohesion: 0.28
+Nodes (4): RelayCommand, ResultKind, IdentifyResult, Task
 
 ### Community 29 - "Windows SDK Vendor Reference"
 Cohesion: 0.15
@@ -226,53 +251,61 @@ Nodes (8): SDK-ANDROID.md (com.xinran.device reference), Hardware constraints (a
 Cohesion: 0.67
 Nodes (3): JXPalm_getUserCount, JXPalm_getUserList, JXPalm_queryUser
 
-### Community 39 - "ScanStep"
-Cohesion: 0.15
-Nodes (20): CaptureDotsRow(), CaptureRing(), CapturesBadge(), ConsentRow(), DetailsStep(), DisabledQrFallbackLink(), enrolCardBorder(), enrolCardColors() (+12 more)
+### Community 39 - "DetailsStep"
+Cohesion: 0.13
+Nodes (22): ConsentRow(), DetailsStep(), DisabledQrFallbackLink(), enrolCardBorder(), enrolCardColors(), EnrolViewModel, PalmViewModel, LearnerInfoRow() (+14 more)
 
-### Community 40 - "RosterSection"
-Cohesion: 0.29
-Nodes (8): DemoLearner, DemoMark, RosterAvatar(), RosterRow(), RosterSection(), RosterTabChip(), TextButtonUndo(), SnapshotStateMap
+### Community 40 - "AttendanceMark"
+Cohesion: 0.33
+Nodes (4): AttendanceMark, RosterAvatar(), RosterRow(), TextButtonUndo()
 
-### Community 41 - "ScannerConnectPrompt.kt"
-Cohesion: 0.08
-Nodes (28): ConnectIconChain(), Color, Modifier, PalmDeviceState, ScannerConnectPrompt(), animatefloat, arrangement, arrowforward (+20 more)
+### Community 41 - "MainScreen.kt"
+Cohesion: 0.07
+Nodes (34): absentink, absentsurface, alertdialog, androidview, animatefloat, arrangement, arrowforward, boxscope (+26 more)
 
-### Community 42 - "PlaceholderScreens.kt"
+### Community 42 - "LockedScreen.kt"
 Cohesion: 0.11
-Nodes (22): ConnectEdApp(), ComingSoonScreen(), Color, LearnersScreen(), placeholderCardBorder(), placeholderCardColors(), SyncStatsScreen(), background (+14 more)
+Nodes (37): background, borderstroke, box, button, card, carddefaults, circularprogressindicator, clickable (+29 more)
 
 ### Community 43 - "AppShell.kt"
-Cohesion: 0.12
-Nodes (16): box, fillmaxsize, groups, horizontaldivider, howtoreg, icon, icons, navigationbar (+8 more)
+Cohesion: 0.07
+Nodes (28): AppDestination, Attendance, Learners, NewEnrol, SyncStats, disposableeffect, groups, horizontaldivider (+20 more)
 
-### Community 44 - "MainActivity.kt"
-Cohesion: 0.36
-Nodes (6): MainActivity, ConnectEdPalmTheme(), Bundle, ComponentActivity, enableedgetoedge, setcontent
+### Community 44 - ".RunOnWorker"
+Cohesion: 0.26
+Nodes (6): CancellationToken, Func, VerifyResult, Job, Task, TaskCompletionSource
 
 ### Community 45 - "PalmDeviceState"
 Cohesion: 0.25
 Nodes (7): PalmDeviceState, Connecting, Disconnected, Enrolling, Faulted, Identifying, Ready
 
-### Community 46 - "EnrolStep"
-Cohesion: 0.40
-Nodes (5): EnrolStep, Details, Result, Scan, StepProgressHeader()
+### Community 46 - ".Enroll"
+Cohesion: 0.24
+Nodes (6): IProgress, msg, ok, PalmCodes, EnrollResult, ver
 
-### Community 47 - "AppDestination"
-Cohesion: 0.40
-Nodes (5): AppDestination, Attendance, Learners, NewEnrol, SyncStats
+### Community 47 - "PinHasher.kt"
+Cohesion: 0.24
+Nodes (6): ByteArray, PinHasher, messagedigest, pbekeyspec, secretkeyfactory, securerandom
 
-### Community 48 - "DemoAttendanceStatus"
-Cohesion: 0.67
-Nodes (3): DemoAttendanceStatus, Absent, Present
+### Community 48 - "EnrolledUser"
+Cohesion: 0.22
+Nodes (8): DateTime, EnrolledUser, AlgoVersion, CreatedLocal, CreatedUtc, Name, Template, UserId
 
-### Community 49 - "DemoMarkMethod"
-Cohesion: 0.67
-Nodes (3): DemoMarkMethod, Palm, Qr
+### Community 49 - "PinResult"
+Cohesion: 0.25
+Nodes (8): describe(), Invalid, LockedOut, NoPin, Ok, PinResult, StudentEdit, Wrong
 
 ### Community 50 - "RosterTab"
 Cohesion: 0.67
 Nodes (3): RosterTab, NotHere, Present
+
+### Community 54 - "LockMode"
+Cohesion: 0.29
+Nodes (7): LockMode, Home, PinLogin, SetupCreatePin, SetupPalm, SetupPick, SetupVerifyPin
+
+### Community 58 - "ResultKind"
+Cohesion: 0.40
+Nodes (5): ResultKind, Failure, Info, None, Success
 
 ## Ambiguous Edges - Review These
 - `Windows match threshold 65` → `Interop/JXPalmNative.cs (referenced)`  [AMBIGUOUS]
@@ -297,9 +330,9 @@ Nodes (3): RosterTab, NotHere, Present
   docs/SDK-ANDROID.md · relation: rationale_for
 
 ## Knowledge Gaps
-- **154 isolated node(s):** `Disconnected`, `Connecting`, `Ready`, `Enrolling`, `Faulted` (+149 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 323 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **165 isolated node(s):** `Present`, `Absent`, `Palm`, `Manual`, `Disconnected` (+160 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 358 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

@@ -31,9 +31,12 @@ class AttendanceSounds(context: Context) {
 
     private val dingId = pool.load(context.applicationContext, R.raw.ding, 1)
     private val rejectId = pool.load(context.applicationContext, R.raw.reject, 1)
+    private val alreadyId = pool.load(context.applicationContext, R.raw.already, 1)
 
     fun ding() = play(dingId)
     fun reject() = play(rejectId)
+    /** Soft tone for "already marked present" -- deliberately not the success ding. */
+    fun already() = play(alreadyId)
     fun release() = pool.release()
 
     private fun play(id: Int) {

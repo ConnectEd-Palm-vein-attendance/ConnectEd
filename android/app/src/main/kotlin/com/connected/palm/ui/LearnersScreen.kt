@@ -27,6 +27,9 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FrontHand
 import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -43,6 +46,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,9 +67,11 @@ internal fun initialsOf(name: String): String =
     name.trim().split(" ").filter { it.isNotBlank() }.take(2)
         .joinToString("") { String(Character.toChars(it.codePointAt(0))).uppercase() }
 
-/** "ADM #0413 • Desk 4", dropping the desk part when the teacher left it blank. */
+/** "ADM #0413 • Desk 4", dropping the desk part when the teacher left it blank. Rostered learners
+ *  show their CSG student_id instead, and flag a generated (demo) name. */
 internal fun Student.admissionLine(): String =
-    "ADM #$admissionNo" + if (desk.isNotBlank()) " • $desk" else ""
+    if (csgStudentId != null) csgStudentId + if (nameSimulated) " • simulated name" else ""
+    else "ADM #$admissionNo" + if (desk.isNotBlank()) " • $desk" else ""
 
 /**
  * The "Learners" tab: the active class's real roster (from [SessionViewModel]) with which
@@ -86,12 +92,22 @@ fun LearnersScreen(
     var deleting by remember { mutableStateOf<Pair<Student, Int>?>(null) }
     var deleteError by remember { mutableStateOf<String?>(null) }
     var removingPalm by remember { mutableStateOf<Student?>(null) }
+    val qrSharer = rememberQrCardSharer(session)
+    // Live search over name, admission no. and desk; survives rotation/recomposition.
+    var query by rememberSaveable { mutableStateOf("") }
+    val needle = query.trim().lowercase()
+    val visible = remember(session.students.toList(), needle) {
+        if (needle.isEmpty()) session.students.toList()
+        else session.students.filter {
+            it.name.lowercase().contains(needle) || it.admissionNo.lowercase().contains(needle) || it.desk.lowercase().contains(needle)
+        }
+    }
     val scope = rememberCoroutineScope()
 
     Column(
         Modifier
             .fillMaxSize()
-            // Same nested-Scaffold-inset fix ComingSoonScreen uses (see PlaceholderScreens.kt).
+            // Same nested-Scaffold-inset fix SyncStatsScreen uses (see SyncStatsScreen.kt).
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
             .padding(horizontal = 16.dp)
             .padding(top = 16.dp),
@@ -109,12 +125,40 @@ fun LearnersScreen(
                 Text("Add learner")
             }
         }
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it.take(60) },
+            placeholder = { Text("Search name, admission no. or desk") },
+            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, contentDescription = "Clear search") }
+                }
+            },
+            singleLine = true,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        )
         Text(
-            "${session.activeClass?.name.orEmpty()} • ${session.students.size} learners • $linked with a palm linked",
+            "${session.activeClass?.name.orEmpty()}" + (session.activeSchool?.let { " (${it.name})" } ?: "") + " • " +
+                (if (needle.isEmpty()) "${session.students.size} learners" else "${visible.size} of ${session.students.size} learners") +
+                " • $linked with a palm linked",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         deleteError?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Danger) }
+        qrSharer.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Danger) }
+        // FR-03: one PDF sheet of QR cards (6 per page) for the whole active class.
+        OutlinedButton(
+            onClick = { qrSharer.share(session.students.toList()) },
+            enabled = session.students.isNotEmpty() && !qrSharer.busy,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Icon(Icons.Filled.QrCode2, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(if (qrSharer.busy) "Preparing cards…" else "Print class QR cards")
+        }
         Card(
             Modifier.fillMaxWidth().weight(1f),
             shape = MaterialTheme.shapes.medium,
@@ -126,10 +170,21 @@ fun LearnersScreen(
                 contentPadding = PaddingValues(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(session.students, key = { it.id }) { student ->
+                if (visible.isEmpty() && needle.isNotEmpty()) {
+                    item(key = "no-match") {
+                        Text(
+                            "No learners match",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        )
+                    }
+                }
+                items(visible, key = { it.id }) { student ->
                     LearnerRow(
                         student = student,
                         onEnrolPalm = { onEnrolPalm(student.id) },
+                        onQrCard = { qrSharer.share(listOf(student)) },
                         onRemovePalm = { removingPalm = student },
                         onEdit = { editing = student },
                         onDelete = {
@@ -317,7 +372,7 @@ private fun LearnerDialog(
 }
 
 @Composable
-private fun LearnerRow(student: Student, onEnrolPalm: () -> Unit, onRemovePalm: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
+private fun LearnerRow(student: Student, onEnrolPalm: () -> Unit, onQrCard: () -> Unit, onRemovePalm: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
     val initials = initialsOf(student.name)
     Column(
         Modifier
@@ -384,6 +439,7 @@ private fun LearnerRow(student: Student, onEnrolPalm: () -> Unit, onRemovePalm: 
                         Text("Enrol palm", style = MaterialTheme.typography.labelMedium)
                     }
                 }
+                IconButton(onClick = onQrCard) { Icon(Icons.Filled.QrCode2, contentDescription = "Print QR card for ${student.name}") }
                 if (student.palmUserId != null) {
                     TextButton(onClick = onRemovePalm) { Text("Remove palm", color = Danger) }
                 }

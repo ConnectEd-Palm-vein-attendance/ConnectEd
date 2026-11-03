@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import android.util.Log
+import com.connected.palm.BuildConfig
 import com.connected.palm.data.AttendanceMark
 import com.connected.palm.data.AttendanceSession
 import com.connected.palm.data.SessionRosterRow
@@ -18,10 +19,13 @@ import com.connected.palm.data.AttendanceStatus
 import com.connected.palm.data.ClassRepository
 import com.connected.palm.data.DemoSeeder
 import com.connected.palm.data.MarkMethod
+import com.connected.palm.data.MarkOutcome
 import com.connected.palm.data.PinHasher
+import com.connected.palm.data.School
 import com.connected.palm.data.SchoolClass
 import com.connected.palm.data.Student
 import com.connected.palm.data.Teacher
+import com.connected.palm.qr.QrPayload
 import com.connected.palm.palm.PalmMatchEvent
 import kotlinx.coroutines.Dispatchers
 import android.database.sqlite.SQLiteException
@@ -41,7 +45,7 @@ data class ScanEvent(val kind: ResultKind, val text: String)
 
 /** A real, just-accepted match (a learner marked present, or a teacher unlocked by palm), shown
  *  by IdentifyRing for ~1.5s in step with the ding. */
-data class MatchFlash(val title: String, val subtitle: String)
+data class MatchFlash(val title: String, val subtitle: String, val already: Boolean = false)
 
 /** Outcome of adding/editing a learner. */
 sealed interface StudentEdit {
@@ -87,6 +91,12 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         private const val MAX_ADMISSION = 16
         private const val MAX_DESK = 16
         private const val MAX_SESSION_TITLE = 40
+        private const val ALREADY_DEBOUNCE_MS = 3_000L
+        /** A QR card held in frame is decoded every few frames. The same code is ignored until it has
+         *  been out of view this long (each sighting extends the window), so one card marks once. */
+        private const val QR_DEBOUNCE_MS = 2_500L
+        /** How many distinct recent codes the debounce remembers (alternating cards, a small stack). */
+        private const val QR_RECENT_MAX = 8
         private const val SESSION_ENDED = "Session locked -- unlock and try again."
         /** How long the lock screen shows the green success state before the tabs appear. */
         private const val UNLOCK_FLASH_MS = 1_200L
@@ -101,6 +111,9 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
     val teachers = mutableStateListOf<Teacher>()
     var teacher by mutableStateOf<Teacher?>(null); private set
     val classes = mutableStateListOf<SchoolClass>()
+    /** Imported schools (demo school switcher) and the one whose classes teachers see. */
+    val schools = mutableStateListOf<School>()
+    var activeSchool by mutableStateOf<School?>(null); private set
     var activeClass by mutableStateOf<SchoolClass?>(null); private set
     val students = mutableStateListOf<Student>()
     /** studentId -> today's mark for the active class (absent key = not yet marked). */
@@ -127,6 +140,9 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
     var lastScan by mutableStateOf<ScanEvent?>(null); private set
     var highlightedStudentId by mutableStateOf<Long?>(null); private set
     var matchFlash by mutableStateOf<MatchFlash?>(null); private set
+    /** FR-03: the Attendance tab shows the QR camera instead of the palm scanner zone. */
+    var qrMode by mutableStateOf(false); private set
+    fun showQrScanner(on: Boolean) { qrMode = on; if (on) touch() }
     /** Set by the Learners tab's "Enrol palm" action; New Enrol consumes it to preselect. */
     var pendingEnrolStudentId by mutableStateOf<Long?>(null)
     /** Lock-screen feedback for palm login attempts (wrong person, not a teacher...). */
@@ -143,7 +159,11 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
     private var unlockPending = false
     private var lastRejectKey: String? = null
     private var lastRejectAt = 0L
+    /** Recently seen QR texts -> elapsed-realtime of the last sighting, oldest first (small LRU). */
+    private val recentQr = LinkedHashMap<String, Long>()
+    private var installTokenCache: String? = null
     private val undoCooldownUntil = HashMap<Long, Long>()
+    private val alreadyAnnouncedAt = HashMap<Long, Long>()
     /** Bumped by [lock] so queued/in-flight work started in an earlier session drops its result. */
     private var epoch = 0
 
@@ -157,13 +177,20 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         launchLocked {
             try {
                 io {
-                    DemoSeeder.seedIfNeeded(repo)
+                    DemoSeeder.seedIfNeeded(getApplication(), repo)
                     // Anything still open from an earlier day is closed out (unmarked -> Absent).
                     repo.endStaleSessions(today(), System.currentTimeMillis())
                 }
                 refreshTeachersLocked()
+                refreshSchoolsLocked()
             } catch (e: SQLiteException) {
                 lockMessage = "Couldn't open the local database."
+            } catch (e: org.json.JSONException) {
+                lockMessage = "Couldn't read the school rosters."
+            } catch (e: IllegalStateException) {
+                lockMessage = "Couldn't set up the school rosters."
+            } catch (e: java.io.IOException) {
+                lockMessage = "Couldn't load the school rosters."
             } finally {
                 teachersLoaded = true
             }
@@ -193,6 +220,9 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun lock() {
+        // QR card PDFs carry learner names: do not leave them in the cache across a logout.
+        val app = getApplication<Application>()
+        viewModelScope.launch(Dispatchers.IO) { com.connected.palm.qr.QrCards.clearCache(app) }
         epoch++
         teacher = null
         activeClass = null
@@ -200,6 +230,8 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         students.clear()
         marks.clear()
         lastScan = null
+        qrMode = false
+        recentQr.clear()
         highlightedStudentId = null
         highlightJob?.cancel()
         flashJob?.cancel()
@@ -207,6 +239,7 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         unlockPending = false
         pendingEnrolStudentId = null
         undoCooldownUntil.clear()
+        alreadyAnnouncedAt.clear()
         attendanceSession = null
         todaySessions.clear()
         historyClass = null
@@ -225,6 +258,44 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         teacher?.let { current -> teacher = teachers.firstOrNull { it.id == current.id } }
     }
 
+    private suspend fun refreshSchoolsLocked() {
+        val (all, activeId) = io { repo.schools() to repo.activeSchoolId() }
+        schools.clear()
+        schools.addAll(all)
+        activeSchool = all.firstOrNull { it.schoolId == activeId } ?: all.firstOrNull()
+    }
+
+    /**
+     * Demo school switcher: persists the choice and, for a signed-in teacher, swaps their class list
+     * to that school's classes and returns to the class picker. Demo-only convenience -- a real
+     * deployment has one school per teacher, assigned upstream.
+     */
+    fun switchSchool(school: School) {
+        if (!BuildConfig.DEBUG) return // demo tool: release builds keep the seeded school
+        launchLocked {
+            if (activeSchool?.schoolId == school.schoolId) return@launchLocked
+            val e = epoch
+            // Close the previous school's open sessions first (unmarked -> Absent, same as "End
+            // session"), so no lesson is left open on classes the teacher can no longer see.
+            val previous = classes.toList()
+            io {
+                val now = System.currentTimeMillis()
+                previous.forEach { c -> repo.openSessionFor(c.id)?.let { repo.endSession(it.id, now) } }
+            }
+            if (e != epoch) return@launchLocked
+            sessionVersion++
+            selectClassLocked(null, e) // drops the previous class's roster, marks and QR state
+            io { repo.setActiveSchoolId(school.schoolId) }
+            activeSchool = school
+            val t = teacher ?: return@launchLocked
+            val cs = io { repo.classesFor(t.id, school.schoolId) }
+            if (e != epoch) return@launchLocked
+            classes.clear()
+            classes.addAll(cs)
+            selectClassLocked(cs.singleOrNull(), e)
+        }
+    }
+
     fun unlock(t: Teacher) {
         launchLocked { unlockLocked(t) }
     }
@@ -233,7 +304,7 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         // One unlock at a time, and never over an already-signed-in teacher.
         if (teacher != null || unlockPending) return
         val e = epoch
-        val cs = io { repo.classesFor(t.id) }
+        val cs = io { repo.classesFor(t.id, repo.activeSchoolId()) }
         if (e != epoch) return
         classes.clear()
         classes.addAll(cs)
@@ -290,6 +361,7 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
             attendanceSession = null
             todaySessions.clear()
             lastScan = null
+            qrMode = false
             highlightedStudentId = null
             return
         }
@@ -297,6 +369,7 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         if (e != epoch) return
         applySnapshot(snapshot)
         lastScan = null
+        recentQr.clear()
         highlightedStudentId = null
         activeClass = cls
     }
@@ -502,38 +575,122 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         sounds.reject()
     }
 
-    /** Shared by real matches and the debug simulated scan, once a palm has resolved to a
-     *  student of the active class. */
-    private suspend fun applyStudentMatchLocked(student: Student, score: Int?) {
+    // --- QR cards (FR-03) -----------------------------------------------------------------------
+
+    /** Main thread. Called for every decoded QR frame, so the debounce is first: the same text is
+     *  ignored until it has been out of view for [QR_DEBOUNCE_MS] (a held card never repeats a ding
+     *  or reject tone). Resolves ONLY against the active class's roster, mirroring palm
+     *  other-class handling; works for learners with no palm link at all. Implements: FR-03. */
+    fun onQrScan(raw: String) {
+        // Late frames after "Back to palm scanner" (or a lock) must never mark anyone.
+        if (!qrMode) return
+        val now = SystemClock.elapsedRealtime()
+        if (isQrRepeat(raw.take(96), now)) return
+        val e = epoch
+        launchLocked {
+            if (e != epoch || !qrMode) return@launchLocked
+            if (teacher == null || activeClass == null) return@launchLocked
+            onQrLocked(raw)
+        }
+    }
+
+    /** Small LRU debounce: true if [key] was seen within [QR_DEBOUNCE_MS]; every sighting refreshes it,
+     *  so two cards held alternately don't each re-mark / re-reject. */
+    private fun isQrRepeat(key: String, now: Long): Boolean {
+        val last = recentQr.remove(key)
+        recentQr[key] = now
+        while (recentQr.size > QR_RECENT_MAX) recentQr.remove(recentQr.keys.first())
+        return last != null && now - last < QR_DEBOUNCE_MS
+    }
+
+    /** This phone's random token for LOC: cards (created on first use; opens the DB off-main). */
+    suspend fun installToken(): String =
+        installTokenCache ?: io { repo.installToken() }.also { installTokenCache = it }
+
+    private suspend fun onQrLocked(raw: String) {
+        val e = epoch
+        val cls = activeClass ?: return
+        ensureTodayLocked()
+        if (e != epoch) return
         if (!sessionOpen) {
             neutralNoSession()
             return
         }
-        // Already present: ignore repeats silently (no re-ding, no banner churn). A manual
-        // Absent is overwritten -- the learner's palm is proof they're here.
-        if (marks[student.id]?.status == AttendanceStatus.Present) return
-        if (SystemClock.elapsedRealtime() < (undoCooldownUntil[student.id] ?: 0L)) return
-        if (!recordMarkLocked(student, AttendanceStatus.Present, MarkMethod.Palm)) return
-        sounds.ding()
-        highlight(student.id)
-        flash(student.name, "Present")
-        lastScan = ScanEvent(
-            ResultKind.Success,
-            "✔ ${student.name}  ·  Present (Palm)" + (score?.let { "  ·  score $it" } ?: "  ·  simulated")
-        )
-    }
-
-    /** Debug-only entry (button gated on BuildConfig.DEBUG): runs the post-resolution path for
-     *  the seeded sample student, so ding/mark/roster flow can be demoed without a scanner. */
-    fun simulateSampleScan() {
-        launchLocked {
-            val sample = students.firstOrNull { it.name == DemoSeeder.SAMPLE_STUDENT_NAME }
-            if (sample == null) {
-                lastScan = ScanEvent(ResultKind.Info, "Sample Student isn't in this class -- switch to the first class.")
-            } else {
-                applyStudentMatchLocked(sample, null)
+        val parsed = QrPayload.parse(raw)
+        if (parsed == null) {
+            lastScan = ScanEvent(ResultKind.Failure, "Not a ConnectEd learner card.")
+            sounds.reject()
+            return
+        }
+        val inClass = when (parsed) {
+            is QrPayload.Csg -> students.firstOrNull { it.csgStudentId == parsed.csgStudentId }
+            is QrPayload.Local -> {
+                val token = installToken()
+                if (e != epoch) return
+                if (parsed.installToken != token) {
+                    lastScan = ScanEvent(ResultKind.Failure, "Not a card from this phone.")
+                    sounds.reject()
+                    return
+                }
+                // The id is this phone's own students.id; only teacher-added (no CSG id) rows qualify.
+                students.firstOrNull { it.id == parsed.localId && it.csgStudentId == null }
             }
         }
+        // No logging of the scanned text or student ids (identifiers; see Consent-Gate-and-Governance).
+        if (inClass != null) {
+            applyStudentMatchLocked(inClass, null, MarkMethod.Qr)
+            return
+        }
+        // Only a learner in one of THIS teacher's assigned classes may be named; anyone else
+        // (unassigned class, other school, unknown id) gets the same generic message, no name.
+        val other = if (parsed is QrPayload.Csg) io { repo.studentByCsgId(parsed.csgStudentId) } else null
+        if (e != epoch) return
+        val assignedOther = other?.let { o -> classes.firstOrNull { it.id == o.classId }?.let { o to it } }
+        lastScan = ScanEvent(
+            ResultKind.Failure,
+            if (assignedOther != null) "${assignedOther.first.name} is in ${assignedOther.second.name}, not ${cls.name}."
+            else "That card isn't on the ${cls.name} roster.",
+        )
+        sounds.reject()
+    }
+
+    /** Once a palm (or QR card) has resolved to a student of the active class. */
+    private suspend fun applyStudentMatchLocked(student: Student, score: Int?, method: MarkMethod = MarkMethod.Palm) {
+        if (!sessionOpen) {
+            neutralNoSession()
+            return
+        }
+        // Already Present in this session: never re-marked (no second ding, no row rewrite) -- say so.
+        if (marks[student.id]?.status == AttendanceStatus.Present) {
+            announceAlreadyPresent(student)
+            return
+        }
+        if (SystemClock.elapsedRealtime() < (undoCooldownUntil[student.id] ?: 0L)) return
+        // A manual Absent is overwritten by the learner's palm/QR (intended); the repository decides.
+        when (recordMarkLocked(student, AttendanceStatus.Present, method)) {
+            MarkOutcome.Written -> {
+                sounds.ding()
+                highlight(student.id)
+                flash(student.name, "Present")
+                lastScan = ScanEvent(
+                    ResultKind.Success,
+                    "\u2714 ${student.name}  \u00b7  Present (${if (method == MarkMethod.Qr) "QR" else "Palm"})" + (score?.let { "  \u00b7  score $it" } ?: "")
+                )
+            }
+            is MarkOutcome.AlreadyMarked -> announceAlreadyPresent(student)
+            MarkOutcome.NotAllowed -> Unit
+        }
+    }
+
+    /** Amber banner + flash and the soft "already" tone, at most once per student every ~3s so a
+     *  held palm doesn't spam. Changes nothing in the data, so the counters can't move. */
+    private fun announceAlreadyPresent(student: Student) {
+        val now = SystemClock.elapsedRealtime()
+        if (now - (alreadyAnnouncedAt[student.id] ?: 0L) < ALREADY_DEBOUNCE_MS) return
+        alreadyAnnouncedAt[student.id] = now
+        sounds.already()
+        flash(student.name, "Already marked present", already = true)
+        lastScan = ScanEvent(ResultKind.Already, "${student.name} is already marked present.")
     }
 
     private fun neutralNoSession() {
@@ -550,9 +707,9 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         lastRejectAt = SystemClock.elapsedRealtime()
     }
 
-    private fun flash(title: String, subtitle: String) {
+    private fun flash(title: String, subtitle: String, already: Boolean = false) {
         flashJob?.cancel()
-        matchFlash = MatchFlash(title, subtitle)
+        matchFlash = MatchFlash(title, subtitle, already)
         flashJob = viewModelScope.launch {
             delay(FLASH_MS)
             matchFlash = null
@@ -620,7 +777,7 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
     }
 
     /** Deletes a teacher-added learner and their attendance rows. The caller removes the device
-     *  palm user first (PalmViewModel.deleteUser), which also nulls palm_user_id links. */
+     *  palm user first (PalmViewModel.removePalmUser), which also nulls palm_user_id links. */
     suspend fun deleteStudent(student: Student): Boolean = dbLock.withLock {
         val deleted = try { io { repo.deleteStudent(student.id) } } catch (e: SQLiteException) { false }
         withContext(NonCancellable) { loadRosterLocked() }
@@ -639,7 +796,17 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
     // --- manual marks -------------------------------------------------------------------------
 
     fun markManual(student: Student, status: AttendanceStatus) {
-        launchLocked { recordMarkLocked(student, status, MarkMethod.Manual) }
+        launchLocked {
+            val outcome = recordMarkLocked(student, status, MarkMethod.Manual)
+            // CSG: corrections are append-only and audited, so an existing mark is never silently
+            // overwritten here -- but the teacher is told, rather than the tap doing nothing.
+            if (outcome is MarkOutcome.AlreadyMarked) {
+                lastScan = ScanEvent(
+                    ResultKind.Info,
+                    "${student.name} is already marked ${outcome.existing.status.name}. Undo first to change it.",
+                )
+            }
+        }
     }
 
     fun undo(student: Student) {
@@ -662,30 +829,36 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    /** Writes the mark -- only into the OPEN session dated today (enforced again in the repository) --
-     *  then publishes it to [marks]. False if there is no open session or the session ended meanwhile. */
-    private suspend fun recordMarkLocked(student: Student, status: AttendanceStatus, method: MarkMethod): Boolean {
+    /** Writes the mark -- only into the OPEN session dated today (all rules enforced again in the
+     *  repository, which never rewrites an existing Present) -- then syncs [marks] with what the DB
+     *  now holds. */
+    private suspend fun recordMarkLocked(student: Student, status: AttendanceStatus, method: MarkMethod): MarkOutcome {
         val e = epoch
-        if (activeClass == null) return false
+        if (activeClass == null) return MarkOutcome.NotAllowed
         ensureTodayLocked()
-        if (e != epoch) return false
+        if (e != epoch) return MarkOutcome.NotAllowed
         val current = attendanceSession
         if (current == null || !current.isOpen) {
             neutralNoSession()
-            return false
+            return MarkOutcome.NotAllowed
         }
         val mark = AttendanceMark(status, method, System.currentTimeMillis())
-        val written = io { repo.markInOpenSession(student.id, current.id, today(), mark) }
-        if (e != epoch) return false
-        if (!written) {
-            lastScan = ScanEvent(ResultKind.Info, "That session is closed -- nothing was changed.")
-            loadRosterLocked()
-            return false
+        val outcome = io { repo.markInOpenSession(student.id, current.id, today(), mark) }
+        if (e != epoch) return MarkOutcome.NotAllowed
+        when (outcome) {
+            MarkOutcome.Written -> {
+                marks[student.id] = mark
+                sessionVersion++
+                touch()
+            }
+            // Keep (or restore) the stored mark -- first marked_at/method win.
+            is MarkOutcome.AlreadyMarked -> marks[student.id] = outcome.existing
+            MarkOutcome.NotAllowed -> {
+                lastScan = ScanEvent(ResultKind.Info, "That session is closed -- nothing was changed.")
+                loadRosterLocked()
+            }
         }
-        marks[student.id] = mark
-        sessionVersion++
-        touch()
-        return true
+        return outcome
     }
 
     // --- attendance sessions --------------------------------------------------------------------

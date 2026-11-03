@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FrontHand
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Lock
@@ -58,6 +60,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,10 +76,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.connected.palm.BuildConfig
 import com.connected.palm.data.AttendanceMark
 import com.connected.palm.data.AttendanceStatus
-import com.connected.palm.data.EnrolledUser
 import com.connected.palm.data.MarkMethod
 import com.connected.palm.data.Student
 import com.connected.palm.palm.PalmDeviceState
@@ -86,6 +87,8 @@ import com.connected.palm.ui.theme.AbsentInk
 import com.connected.palm.ui.theme.AbsentSurface
 import com.connected.palm.ui.theme.Adjust
 import com.connected.palm.ui.theme.Danger
+import com.connected.palm.ui.theme.FallbackInk
+import com.connected.palm.ui.theme.FallbackSurface
 import com.connected.palm.ui.theme.Good
 import com.connected.palm.ui.theme.HardwareReady
 import com.connected.palm.ui.theme.Idle
@@ -120,7 +123,15 @@ private enum class RosterTab { NotHere, Present }
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AttendanceScreen(vm: PalmViewModel = viewModel(), session: SessionViewModel = viewModel()) {
+fun AttendanceScreen(
+    vm: PalmViewModel = viewModel(),
+    session: SessionViewModel = viewModel(),
+    sync: SyncViewModel = viewModel(),
+    onOpenSync: () -> Unit = {},
+) {
+    // Keep the header sync chip current: one cheap grouped COUNT per mark/undo/session change
+    // (and again whenever a drain finishes, which refreshes the same counts).
+    LaunchedEffect(session.sessionVersion) { sync.refreshCounts() }
     var segment by rememberSaveable { mutableStateOf(AttendanceSegment.Today) }
     // Session attendance for the ACTIVE class, derived only from the stored marks of its current
     // roster -- never from scan events, so rejected/duplicate/other-class/teacher scans can't move it.
@@ -136,7 +147,7 @@ fun AttendanceScreen(vm: PalmViewModel = viewModel(), session: SessionViewModel 
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            SegmentTabs(segment) { segment = it }
+            SegmentTabs(segment, sync, onOpenSync) { segment = it }
             when (segment) {
                 AttendanceSegment.Today -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
@@ -148,7 +159,6 @@ fun AttendanceScreen(vm: PalmViewModel = viewModel(), session: SessionViewModel 
                     // Scanning only means something inside an open session.
                     if (session.sessionOpen) item { ScannerZoneCard(vm, session) }
                     if (session.attendanceSession != null) item { RosterSection(session, editable = session.sessionOpen) }
-                    item { DeviceAndLogs(vm) }
                 }
                 AttendanceSegment.History -> HistoryContent(
                     session = session,
@@ -162,11 +172,16 @@ fun AttendanceScreen(vm: PalmViewModel = viewModel(), session: SessionViewModel 
 
 private enum class AttendanceSegment(val label: String) { Today("Today"), History("History") }
 
-/** Today | History switch at the top of the Attendance page, plus the static "Offline Safe"
- *  chip (this app is offline-first end to end -- no backend sync yet, see CLAUDE.md -- so it is
- *  always offline-safe by construction and there is no real flag to bind it to). */
+/** Today | History switch at the top of the Attendance page, plus the sync-status chip
+ *  (FR-05): "All synced" / "n waiting to sync" / "Offline - n waiting", from [SyncViewModel]
+ *  state; tapping it opens Sync & Stats. */
 @Composable
-private fun SegmentTabs(selected: AttendanceSegment, onSelect: (AttendanceSegment) -> Unit) {
+private fun SegmentTabs(
+    selected: AttendanceSegment,
+    sync: SyncViewModel,
+    onOpenSync: () -> Unit,
+    onSelect: (AttendanceSegment) -> Unit,
+) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -200,49 +215,45 @@ private fun SegmentTabs(selected: AttendanceSegment, onSelect: (AttendanceSegmen
                 }
             }
         }
-        Box(
-            Modifier
-                .clip(MaterialTheme.shapes.extraLarge)
-                .background(MaterialTheme.colorScheme.surfaceContainer)
-                .padding(horizontal = 10.dp, vertical = 6.dp),
-        ) {
-            Text(
-                "Offline Safe",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                softWrap = false,
-            )
-        }
+        SyncChip(sync, onOpenSync)
     }
 }
 
-/** The developer-facing parts -- enrolled device users and the activity log -- behind one
- *  collapsed disclosure so they don't dominate the page. */
 @Composable
-private fun DeviceAndLogs(vm: PalmViewModel) {
-    var expanded by remember { mutableStateOf(false) }
-    Card(
-        Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        colors = structuralCardColors(),
-        border = structuralCardBorder(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+private fun SyncChip(sync: SyncViewModel, onClick: () -> Unit) {
+    val waiting = sync.counts.pending
+    val failed = sync.counts.failed
+    val localOnly = sync.counts.localOnly
+    // Failures are never hidden: they take priority over "waiting"/"synced" (offline stays first since
+    // nothing can move until the connection returns).
+    val (label, surface, ink) = when {
+        sync.isOffline -> Triple(if (waiting > 0) "Offline - $waiting waiting" else "Offline", FallbackSurface, FallbackInk)
+        failed > 0 -> Triple(if (waiting > 0) "$waiting waiting - $failed failed" else "$failed need attention", AbsentSurface, AbsentInk)
+        waiting > 0 -> Triple("$waiting waiting to sync", FallbackSurface, FallbackInk)
+        localOnly > 0 -> Triple("All synced - $localOnly local only", VerifiedSurface, VerifiedInk)
+        else -> Triple("All synced", VerifiedSurface, VerifiedInk)
+    }
+    // Outer box = >=48dp touch target (the segment control beside it is already about that tall, so the
+    // header does not grow); inner pill = the visible chip. Text ellipsizes so ~320dp screens keep the tabs.
+    Box(
+        Modifier
+            .widthIn(max = 150.dp)
+            .heightIn(min = 48.dp)
+            .clip(MaterialTheme.shapes.extraLarge)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(
-                Modifier.fillMaxWidth().clickable { expanded = !expanded },
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("Device & logs", style = MaterialTheme.typography.labelLarge)
-                Icon(if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = null)
-            }
-            if (expanded) {
-                DeviceDataDisclosure(vm)
-                ActivityLogDisclosure(vm)
-            }
-        }
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = ink,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .clip(MaterialTheme.shapes.extraLarge)
+                .background(surface)
+                .padding(horizontal = 10.dp, vertical = 6.dp),
+        )
     }
 }
 
@@ -273,7 +284,8 @@ private fun AttendanceTopBar(vm: PalmViewModel, session: SessionViewModel) {
             Text("ConnectED", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
             // Real signed-in teacher + active class; tap to switch class when they have several.
             Text(
-                "${session.teacher?.name.orEmpty()} \u2022 ${session.activeClass?.name.orEmpty()}",
+                "${session.teacher?.name.orEmpty()} \u2022 ${session.activeClass?.name.orEmpty()}" +
+                    (session.activeSchool?.let { " \u2022 ${it.name}" } ?: ""),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -554,10 +566,15 @@ private fun ScannerZoneCard(vm: PalmViewModel, session: SessionViewModel) {
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ScannerVisual(vm, session)
+            // FR-03: QR mode swaps the palm zone for the camera; palm events still reach
+            // SessionViewModel if the scanner is plugged in.
+            if (session.qrMode) {
+                QrScanPanel(onCode = { session.onQrScan(it) }, onClose = { session.showQrScanner(false) })
+            } else {
+                ScannerVisual(vm, session)
+            }
             LastVerifiedRow(session)
-            if (BuildConfig.DEBUG) SimulateScanButton(session)
-            SecondaryActionsRow()
+            SecondaryActionsRow(session)
         }
     }
 }
@@ -608,7 +625,7 @@ private fun LastVerifiedRow(session: SessionViewModel) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "No scans yet — hold a palm over the sensor to begin.",
+                "No scans yet — hold a palm over the sensor, or switch to QR.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -618,48 +635,42 @@ private fun LastVerifiedRow(session: SessionViewModel) {
     val (icon, tint) = when (scan.kind) {
         ResultKind.Success -> Icons.Filled.CheckCircle to Good
         ResultKind.Failure -> Icons.Filled.Close to Danger
+        ResultKind.Already -> Icons.Filled.Info to Adjust
         ResultKind.Info, ResultKind.None -> Icons.Filled.CheckCircle to MaterialTheme.colorScheme.primary
     }
     Row(
         Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
-            .background(if (scan.kind == ResultKind.Success) VerifiedSurface else MaterialTheme.colorScheme.surfaceContainer)
+            .background(
+                when (scan.kind) {
+                    ResultKind.Success -> VerifiedSurface
+                    ResultKind.Already -> FallbackSurface
+                    else -> MaterialTheme.colorScheme.surfaceContainer
+                }
+            )
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(icon, contentDescription = null, tint = tint)
-        Text(scan.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+        Text(
+            scan.text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (scan.kind == ResultKind.Already) FallbackInk else MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 
-/** Debug builds only (call site is gated on BuildConfig.DEBUG): feeds the seeded sample student
- *  through the same mark/ding/highlight path as a real palm match. */
+/** "Switch to QR" opens the FR-03 camera mode (usable whether or not the palm scanner is
+ *  connected, and for learners with no palm enrolled). "Manual Roll Call" is still a visual
+ *  scaffold from the mockup -- manual marking happens on the roster rows below. */
 @Composable
-private fun SimulateScanButton(session: SessionViewModel) {
-    OutlinedButton(
-        onClick = { session.simulateSampleScan() },
-        shape = MaterialTheme.shapes.small,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp),
-    ) {
-        Icon(Icons.Filled.FrontHand, contentDescription = null, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(6.dp))
-        Text("Simulate scan (debug)")
-    }
-}
-
-/** Visual scaffold only, matching the mockup 1:1 — not wired to a real action. Neither a QR
- *  fallback flow nor a manual roll-call flow exists in PalmViewModel yet, and adding one is
- *  out of scope for this restructuring pass (which must not touch PalmViewModel). */
-@Composable
-private fun SecondaryActionsRow() {
+private fun SecondaryActionsRow(session: SessionViewModel) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
-            onClick = {},
-            enabled = false,
+            onClick = { session.showQrScanner(true) },
+            enabled = !session.qrMode,
             shape = MaterialTheme.shapes.small,
             modifier = Modifier
                 .weight(1f)
@@ -817,7 +828,7 @@ private fun RosterRow(
             Column {
                 Text(learner.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1)
                 Text(
-                    "ADM #${learner.admissionNo}" + if (learner.desk.isNotBlank()) " • ${learner.desk}" else "",
+                    learner.admissionLine(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -826,7 +837,11 @@ private fun RosterRow(
         when (mark?.status) {
             AttendanceStatus.Present -> {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    val methodLabel = if (mark.method == MarkMethod.Manual) "PRESENT (MANUAL)" else "PRESENT (PALM)"
+                    val methodLabel = when (mark.method) {
+                        MarkMethod.Manual -> "PRESENT (MANUAL)"
+                        MarkMethod.Qr -> "PRESENT (QR)"
+                        MarkMethod.Palm -> "PRESENT (PALM)"
+                    }
                     Row(
                         Modifier
                             .clip(MaterialTheme.shapes.extraSmall)
@@ -910,124 +925,5 @@ private fun RosterAvatar(name: String) {
         contentAlignment = Alignment.Center,
     ) {
         Text(initials, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-// --- DEVICE DATA (real, not mock) — enrolled users + activity log, tucked below the fold ---
-
-/**
- * The Stitch mockup has no enrolled-user management UI on this screen (that belongs to a
- * roster/device-admin surface this app doesn't have yet). The old layout's enrolled-user list
- * and "Clear all" were real, working device-storage management though, so rather than delete
- * that capability they move into a collapsed-by-default disclosure here — reachable, but not
- * competing with the Stitch-matched layout above it.
- */
-@Composable
-private fun DeviceDataDisclosure(vm: PalmViewModel) {
-    var expanded by remember { mutableStateOf(false) }
-    Card(
-        Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        colors = structuralCardColors(),
-        border = structuralCardBorder(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
-        Column(Modifier.padding(12.dp)) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clickable { expanded = !expanded },
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column {
-                    Text("Enrolled on this device · ${vm.users.size}", style = MaterialTheme.typography.labelLarge)
-                    Text(
-                        "SDK ${vm.sdkVersion.ifBlank { "—" }}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Icon(
-                    if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
-                    contentDescription = null,
-                )
-            }
-            if (expanded) {
-                Spacer(Modifier.height(8.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    vm.users.forEach { user -> DeviceUserRow(user, vm) }
-                }
-                if (vm.users.isNotEmpty()) {
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedButton(
-                        onClick = { vm.clearAll() },
-                        shape = MaterialTheme.shapes.small,
-                        modifier = Modifier.heightIn(min = MinTapTarget),
-                    ) { Text("Clear all") }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun DeviceUserRow(user: EnrolledUser, vm: PalmViewModel) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column {
-            Text(user.name, style = MaterialTheme.typography.bodyMedium)
-            Text(
-                "enrolled ${user.createdLocal}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        IconButton(onClick = { vm.deleteUser(user) }) {
-            Icon(Icons.Filled.Delete, contentDescription = "Delete ${user.name}")
-        }
-    }
-}
-
-/** The Stitch screen has no activity log. It is real, useful audit/debug output though, so it
- *  is kept — collapsed by default so it doesn't compete with the Stitch-matched layout above. */
-@Composable
-private fun ActivityLogDisclosure(vm: PalmViewModel) {
-    var expanded by remember { mutableStateOf(false) }
-    Card(
-        Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        colors = structuralCardColors(),
-        border = structuralCardBorder(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
-        Column(Modifier.padding(12.dp)) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clickable { expanded = !expanded },
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("Activity log", style = MaterialTheme.typography.labelLarge)
-                Icon(
-                    if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
-                    contentDescription = null,
-                )
-            }
-            if (expanded) {
-                Spacer(Modifier.height(4.dp))
-                Column(Modifier.height(160.dp)) {
-                    vm.activityLog.take(30).forEach { line ->
-                        Text(line, style = MaterialTheme.typography.bodySmall, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
-                    }
-                }
-            }
-        }
     }
 }

@@ -126,7 +126,7 @@ fun NewEnrolScreen(
     Column(
         Modifier
             .fillMaxSize()
-            // Same nested-Scaffold-inset fix ComingSoonScreen uses (see PlaceholderScreens.kt):
+            // Same nested-Scaffold-inset fix SyncStatsScreen uses (see SyncStatsScreen.kt):
             // AppShell zeroes contentWindowInsets so each tab reserves the status-bar inset itself.
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
             .verticalScroll(rememberScrollState())
@@ -145,6 +145,7 @@ fun NewEnrolScreen(
         when (enrol.step) {
             EnrolStep.Details -> DetailsStep(
                 vm = vm,
+                session = session,
                 existing = student,
                 name = enrol.name,
                 onName = { enrol.name = it },
@@ -162,6 +163,8 @@ fun NewEnrolScreen(
             )
             EnrolStep.Scan -> ScanStep(
                 vm = vm,
+                session = session,
+                student = student,
                 name = displayName,
                 consentAcknowledged = enrol.consentAcknowledged,
                 onCancel = { enrol.cancel(vm) },
@@ -252,18 +255,6 @@ private fun StepProgressHeader(step: EnrolStep) {
     }
 }
 
-/** Matches AttendanceScreen's disabled "Switch to QR" convention (see SecondaryActionsRow in
- *  MainScreen.kt): no QR/print capability exists yet, so this stays visibly inert rather than
- *  pretending to do something. */
-@Composable
-private fun DisabledQrFallbackLink() {
-    TextButton(onClick = {}, enabled = false) {
-        Icon(Icons.Filled.QrCodeScanner, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(6.dp))
-        Text("Can't scan? Print QR Card instead", style = MaterialTheme.typography.labelMedium)
-    }
-}
-
 // --- Step 1: Learner Details ------------------------------------------------------------
 
 /**
@@ -276,6 +267,7 @@ private fun DisabledQrFallbackLink() {
 @Composable
 private fun DetailsStep(
     vm: PalmViewModel,
+    session: SessionViewModel,
     existing: Student?,
     name: String,
     onName: (String) -> Unit,
@@ -337,7 +329,7 @@ private fun DetailsStep(
             Text(if (vm.isBusy || creating) "Enrolling\u2026" else "Start Palm Scan")
         }
 
-        DisabledQrFallbackLink()
+        QrCardFallbackLink(existing, session)
     }
 }
 
@@ -395,6 +387,8 @@ private fun ConsentRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
 @Composable
 private fun ScanStep(
     vm: PalmViewModel,
+    session: SessionViewModel,
+    student: Student?,
     name: String,
     consentAcknowledged: Boolean,
     onCancel: () -> Unit,
@@ -417,7 +411,8 @@ private fun ScanStep(
         ScanStatusBar(vm)
 
         TextButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) { Text("Cancel") }
-        DisabledQrFallbackLink()
+        // FR-03: the continuity path when the palm scan can't be completed.
+        QrCardFallbackLink(student, session)
     }
 }
 

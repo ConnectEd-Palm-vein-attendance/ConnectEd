@@ -59,19 +59,59 @@ class ClassRepository(context: Context) {
 
     // --- classes / students -----------------------------------------------------------------
 
-    fun classesFor(teacherId: Long): List<SchoolClass> =
+    private val classColumns = "id, name, teacher_id, school_id, csg_class_id"
+
+    private fun mapClass(c: Cursor) = SchoolClass(c.getLong(0), c.getString(1), c.getLong(2), c.stringOrNull(3), c.stringOrNull(4))
+
+    /** The teacher's classes; with [schoolId] only that school's (the demo school switcher). Legacy
+     *  demo classes (no school) are only listed when [schoolId] is null. */
+    fun classesFor(teacherId: Long, schoolId: String? = null): List<SchoolClass> =
         helper.readableDatabase.rawQuery(
-            "SELECT id, name, teacher_id FROM classes WHERE teacher_id = ? ORDER BY name;", arrayOf(teacherId.toString())
+            "SELECT $classColumns FROM classes WHERE teacher_id = ?" + (if (schoolId != null) " AND school_id = ?" else "") + " ORDER BY name;",
+            if (schoolId != null) arrayOf(teacherId.toString(), schoolId) else arrayOf(teacherId.toString())
         ).use { c ->
             val list = ArrayList<SchoolClass>(c.count)
-            while (c.moveToNext()) list.add(SchoolClass(c.getLong(0), c.getString(1), c.getLong(2)))
+            while (c.moveToNext()) list.add(mapClass(c))
             list
         }
 
     fun classById(classId: Long): SchoolClass? =
         helper.readableDatabase.rawQuery(
-            "SELECT id, name, teacher_id FROM classes WHERE id = ?;", arrayOf(classId.toString())
-        ).use { c -> if (c.moveToFirst()) SchoolClass(c.getLong(0), c.getString(1), c.getLong(2)) else null }
+            "SELECT $classColumns FROM classes WHERE id = ?;", arrayOf(classId.toString())
+        ).use { c -> if (c.moveToFirst()) mapClass(c) else null }
+
+    // --- schools (imported rosters) -----------------------------------------------------------
+
+    fun schools(): List<School> =
+        helper.readableDatabase.rawQuery("SELECT school_id, name, type FROM schools ORDER BY school_id;", null).use { c ->
+            val list = ArrayList<School>(c.count)
+            while (c.moveToNext()) list.add(School(c.getString(0), c.getString(1), c.getString(2)))
+            list
+        }
+
+    /**
+     * Random per-install token printed into LOC: QR cards (see QrPayload). Created on first use and
+     * kept in app_meta, so a card issued by another phone (or a guessed `LOC:<id>`) never resolves
+     * here. Not a secret against someone holding the phone -- only against cross-phone/guessed cards.
+     * Opens the DB: call off the main thread.
+     */
+    fun installToken(): String {
+        val db = helper.writableDatabase
+        db.rawQuery("SELECT value FROM app_meta WHERE key = 'install_token';", null)
+            .use { c -> if (c.moveToFirst()) return c.getString(0) }
+        val bytes = ByteArray(8).also { java.security.SecureRandom().nextBytes(it) }
+        val token = bytes.joinToString("") { "%02x".format(it) }
+        db.execSQL("INSERT OR IGNORE INTO app_meta (key, value) VALUES ('install_token', ?);", arrayOf<Any>(token))
+        return db.rawQuery("SELECT value FROM app_meta WHERE key = 'install_token';", null).use { it.moveToFirst(); it.getString(0) }
+    }
+
+    fun activeSchoolId(): String? =
+        helper.readableDatabase.rawQuery("SELECT value FROM app_meta WHERE key = 'active_school_id';", null)
+            .use { c -> if (c.moveToFirst()) c.getString(0) else null }
+
+    fun setActiveSchoolId(schoolId: String) {
+        helper.writableDatabase.execSQL("INSERT OR REPLACE INTO app_meta (key, value) VALUES ('active_school_id', ?);", arrayOf<Any>(schoolId))
+    }
 
     fun studentsIn(classId: Long): List<Student> = queryStudents("class_id = ?", arrayOf(classId.toString()))
 
@@ -79,13 +119,23 @@ class ClassRepository(context: Context) {
     fun studentByPalmUserId(palmUserId: String): Student? =
         queryStudents("palm_user_id = ?", arrayOf(palmUserId)).firstOrNull()
 
+    /** Any class -- used to tell "learner on another class's roster" apart from "unknown card" (FR-03). */
+    fun studentByCsgId(csgStudentId: String): Student? =
+        queryStudents("csg_student_id = ?", arrayOf(csgStudentId)).firstOrNull()
+
     private fun queryStudents(where: String, args: Array<String>): List<Student> =
         helper.readableDatabase.rawQuery(
-            "SELECT id, name, admission_no, desk, class_id, palm_user_id, added_by_teacher FROM students WHERE $where ORDER BY id;", args
+            "SELECT id, name, admission_no, desk, class_id, palm_user_id, added_by_teacher, csg_student_id, school_id, gender, name_simulated " +
+                "FROM students WHERE $where ORDER BY id;", args
         ).use { c ->
             val list = ArrayList<Student>(c.count)
             while (c.moveToNext()) {
-                list.add(Student(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), c.getLong(4), c.stringOrNull(5), c.getInt(6) == 1))
+                list.add(
+                    Student(
+                        c.getLong(0), c.getString(1), c.getString(2), c.getString(3), c.getLong(4), c.stringOrNull(5), c.getInt(6) == 1,
+                        c.stringOrNull(7), c.stringOrNull(8), c.stringOrNull(9), c.getInt(10) == 1,
+                    )
+                )
             }
             list
         }
@@ -242,33 +292,57 @@ class ClassRepository(context: Context) {
         return stale.size
     }
 
-    /** The guarded write. False (nothing written) unless the session is OPEN, dated [today], and
-     *  the student belongs to its class. */
-    fun markInOpenSession(studentId: Long, sessionId: Long, today: String, mark: AttendanceMark): Boolean {
+    /**
+     * The guarded write, airtight regardless of caller: nothing is written unless the session is
+     * OPEN, dated [today], and the student belongs to its class. A student already Present in the
+     * session is NEVER rewritten (first marked_at and method are kept) -> [MarkOutcome.AlreadyMarked];
+     * an existing Absent is also kept against a new Absent, and only upgraded by a Present (the
+     * intended Absent -> Present overwrite, done as an in-place UPDATE, not a delete+insert).
+     */
+    fun markInOpenSession(studentId: Long, sessionId: Long, today: String, mark: AttendanceMark): MarkOutcome {
         val db = helper.writableDatabase
         db.beginTransaction()
         try {
             val session = sessionById(sessionId)
-            val allowed = session != null && session.isOpen && session.sessionDate == today &&
-                db.rawQuery(
-                    "SELECT 1 FROM students WHERE id = ? AND class_id = ?;",
-                    arrayOf(studentId.toString(), session.classId.toString())
-                ).use { it.moveToFirst() }
-            if (allowed && session != null) {
-                val values = ContentValues().apply {
-                    put("student_id", studentId)
-                    put("class_id", session.classId)
-                    put("session_date", session.sessionDate)
-                    put("session_id", sessionId)
-                    put("status", mark.status.name)
-                    put("method", mark.method.name)
-                    put("marked_at", mark.markedAt)
+            if (session == null || !session.isOpen || session.sessionDate != today) return MarkOutcome.NotAllowed
+            val inClass = db.rawQuery(
+                "SELECT 1 FROM students WHERE id = ? AND class_id = ?;",
+                arrayOf(studentId.toString(), session.classId.toString())
+            ).use { it.moveToFirst() }
+            if (!inClass) return MarkOutcome.NotAllowed
+            val existing = db.rawQuery(
+                "SELECT status, method, marked_at FROM attendance WHERE session_id = ? AND student_id = ?;",
+                arrayOf(sessionId.toString(), studentId.toString())
+            ).use { c ->
+                if (c.moveToFirst()) AttendanceMark(AttendanceStatus.valueOf(c.getString(0)), MarkMethod.valueOf(c.getString(1)), c.getLong(2))
+                else null
+            }
+            val outcome = when {
+                existing == null -> {
+                    val values = ContentValues().apply {
+                        put("student_id", studentId)
+                        put("class_id", session.classId)
+                        put("session_date", session.sessionDate)
+                        put("session_id", sessionId)
+                        put("status", mark.status.name)
+                        put("method", mark.method.name)
+                        put("marked_at", mark.markedAt)
+                    }
+                    db.insertOrThrow("attendance", null, values)
+                    MarkOutcome.Written
                 }
-                // REPLACE on UNIQUE(session_id, student_id): ON CONFLICT DO UPDATE needs SQLite 3.24 (API 28).
-                db.insertWithOnConflict("attendance", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+                existing.status == AttendanceStatus.Present || mark.status == AttendanceStatus.Absent ->
+                    MarkOutcome.AlreadyMarked(existing)
+                else -> {
+                    val values = ContentValues().apply {
+                        put("status", mark.status.name); put("method", mark.method.name); put("marked_at", mark.markedAt)
+                    }
+                    db.update("attendance", values, "session_id = ? AND student_id = ?", arrayOf(sessionId.toString(), studentId.toString()))
+                    MarkOutcome.Written
+                }
             }
             db.setTransactionSuccessful()
-            return allowed
+            return outcome
         } finally {
             db.endTransaction()
         }
@@ -283,6 +357,14 @@ class ClassRepository(context: Context) {
             val open = session != null && session.isOpen && session.sessionDate == today
             if (open) {
                 db.delete("attendance", "session_id = ? AND student_id = ?", arrayOf(sessionId.toString(), studentId.toString()))
+                // Retract the NEVER-SENT queue rows of the undone mark (FR-05): last_attempt_at IS NULL
+                // (set when a batch claims a row, never cleared). Anything claimed/in flight ('sending'),
+                // attempted, synced or failed stays: it may already be at the server, and retracting it
+                // needs a tombstone mutation the CSG contract doesn't define yet (documented limitation).
+                db.delete(
+                    "sync_queue", "session_id = ? AND student_id = ? AND state IN ('pending', 'local_only') AND last_attempt_at IS NULL",
+                    arrayOf(sessionId.toString(), studentId.toString())
+                )
             }
             db.setTransactionSuccessful()
             return open
@@ -318,8 +400,8 @@ class ClassRepository(context: Context) {
         helper.readableDatabase.rawQuery("SELECT COUNT(*) FROM teachers;", null).use { it.moveToFirst(); it.getInt(0) }
 
     fun firstClass(): SchoolClass? =
-        helper.readableDatabase.rawQuery("SELECT id, name, teacher_id FROM classes ORDER BY id LIMIT 1;", null)
-            .use { c -> if (c.moveToFirst()) SchoolClass(c.getLong(0), c.getString(1), c.getLong(2)) else null }
+        helper.readableDatabase.rawQuery("SELECT $classColumns FROM classes ORDER BY id LIMIT 1;", null)
+            .use { c -> if (c.moveToFirst()) mapClass(c) else null }
 
     fun studentNamed(classId: Long, name: String): Boolean =
         helper.readableDatabase.rawQuery(
@@ -375,7 +457,15 @@ class ClassRepository(context: Context) {
             "SELECT COUNT(*) FROM attendance WHERE student_id = ?;", arrayOf(studentId.toString())
         ).use { it.moveToFirst(); it.getInt(0) }
 
-    /** Removes the learner and their attendance rows together (added_by_teacher only). */
+    /**
+     * Removes the learner and their attendance rows together (added_by_teacher only).
+     *
+     * Sync-queue policy (FR-05/FR-10): never-sent queue rows (pending, last_attempt_at IS NULL) for
+     * the learner are deleted -- there is nothing to reconcile and no learner left to attribute them
+     * to. Rows that were claimed/attempted/synced/failed are KEPT as the audit trail (they may
+     * already be at the server); they carry a `student_name` snapshot taken at enqueue time, so the
+     * audit still names the learner instead of "Learner #id".
+     */
     fun deleteStudent(studentId: Long): Boolean {
         val db = helper.writableDatabase
         var deleted = false
@@ -383,6 +473,10 @@ class ClassRepository(context: Context) {
         try {
             if (db.delete("students", "id = ? AND added_by_teacher = 1", arrayOf(studentId.toString())) > 0) {
                 db.delete("attendance", "student_id = ?", arrayOf(studentId.toString()))
+                db.delete(
+                    "sync_queue", "student_id = ? AND state IN ('pending', 'local_only') AND last_attempt_at IS NULL",
+                    arrayOf(studentId.toString())
+                )
                 deleted = true
             }
             db.setTransactionSuccessful()

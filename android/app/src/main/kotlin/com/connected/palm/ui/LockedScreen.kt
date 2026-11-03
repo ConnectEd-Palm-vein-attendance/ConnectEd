@@ -29,6 +29,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -52,6 +53,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.connected.palm.BuildConfig
 import com.connected.palm.data.SchoolClass
 import com.connected.palm.data.Teacher
 import com.connected.palm.palm.PalmDeviceState
@@ -476,7 +478,31 @@ fun ClassPickerScreen(session: SessionViewModel = viewModel()) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        session.activeSchool?.let { school ->
+            Text(
+                school.name + if (school.type.isNotBlank()) " (${school.type})" else "",
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
         session.classes.forEach { cls -> ClassCard(cls) { session.selectClass(cls) } }
+        // Demo-only school switcher (debug builds only; SessionViewModel.switchSchool also refuses in release): rosters for five schools are bundled; each teacher is dealt a
+        // few classes of whichever school is selected. A real deployment has one school per teacher.
+        if (BuildConfig.DEBUG && session.schools.size > 1) {
+            Text(
+                "Demo: switch school",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            session.schools.forEach { school ->
+                FilterChip(
+                    selected = school.schoolId == session.activeSchool?.schoolId,
+                    onClick = { session.switchSchool(school) },
+                    label = { Text("${school.schoolId} • ${school.name}", maxLines = 1) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
         OutlinedButton(
             onClick = { session.lock() },
             shape = MaterialTheme.shapes.small,
