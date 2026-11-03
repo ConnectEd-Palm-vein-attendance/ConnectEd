@@ -21,3 +21,18 @@ android/*.iml
 android/**/*.iml
 android/captures/
 android/.cxx/
+
+# JVM crash dumps (Gradle daemon, VS Code Java server). Local diagnostics only: they
+# hold this machine's paths and memory layout, so read them here and delete them.
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+
+# Thesis chapters and reading (not code)
+Project Documentation/
+
+# Knowledge base (separate repo, cloned locally)
+ConnectEd-knowledge-base/
+
+# Analytics dashboard (separate repo, cloned locally)
+dashboard/

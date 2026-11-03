@@ -44,43 +44,49 @@ val AbsentInk = Color(0xFF600A0A)
 // Hardware attached / ready — solid high-chroma status dot
 val HardwareReady = Color(0xFF00875A)
 
-// --- Color tokens, taken verbatim from DESIGN.md's YAML frontmatter (the literal token
-// export) rather than the prose section's slightly different shorthand for the same palette. ---
+// --- Angaza Center brand ---
+// Angaza's theme palette (angazacenter.org): deep navy-teal #012A33 and #024E5D, teal
+// #0B6F84, bright teal #21AEBE, light aqua #90D3E1, cool greys #6C7C86 / #D3DFE1 / #F2F5F6.
+// The web dashboard (dashboard/src/index.css) uses the same steps. Attendance and scanner
+// states above keep their own green / amber / red so they still read as states.
+val AngazaDeep = Color(0xFF012A33)
+val AngazaTeal = Color(0xFF21AEBE)
+
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF003629),
+    primary = Color(0xFF024E5D),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFF1B4D3E),
-    onPrimaryContainer = Color(0xFF8ABDA9),
-    inversePrimary = Color(0xFF9ED1BD),
-    secondary = Color(0xFFA23F00),
+    primaryContainer = Color(0xFF0B6F84),
+    onPrimaryContainer = Color(0xFFE0F5F8),
+    inversePrimary = Color(0xFF90D3E1),
+    secondary = Color(0xFF0B6F84),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFFC7127),
-    onSecondaryContainer = Color(0xFF5C2000),
-    tertiary = Color(0xFF16342A),
+    secondaryContainer = Color(0xFF90D3E1),
+    onSecondaryContainer = Color(0xFF012A33),
+    tertiary = Color(0xFF012A33),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFF2D4B40),
-    onTertiaryContainer = Color(0xFF99BAAB),
-    background = Color(0xFFF5FBF5),
-    onBackground = Color(0xFF171D1A),
-    surface = Color(0xFFF5FBF5),
-    onSurface = Color(0xFF171D1A),
-    surfaceVariant = Color(0xFFDEE4DF),
-    onSurfaceVariant = Color(0xFF404945),
-    surfaceTint = Color(0xFF376757),
-    inverseSurface = Color(0xFF2C322E),
-    inverseOnSurface = Color(0xFFECF2ED),
+    tertiaryContainer = Color(0xFF1D4550),
+    onTertiaryContainer = Color(0xFFB6D6DD),
+    background = Color(0xFFF2F5F6),
+    onBackground = Color(0xFF012A33),
+    surface = Color(0xFFF2F5F6),
+    onSurface = Color(0xFF012A33),
+    surfaceVariant = Color(0xFFDBE7EA),
+    onSurfaceVariant = Color(0xFF2D4A53),
+    surfaceTint = Color(0xFF0B6F84),
+    inverseSurface = Color(0xFF012A33),
+    inverseOnSurface = Color(0xFFE3EFF2),
     error = Color(0xFFBA1A1A),
     onError = Color(0xFFFFFFFF),
     errorContainer = Color(0xFFFFDAD6),
     onErrorContainer = Color(0xFF93000A),
-    outline = Color(0xFF707974),
-    outlineVariant = Color(0xFFC0C9C3),
-    surfaceBright = Color(0xFFF5FBF5),
-    surfaceDim = Color(0xFFD5DBD6),
-    surfaceContainer = Color(0xFFE9EFEA),
-    surfaceContainerHigh = Color(0xFFE4EAE4),
-    surfaceContainerHighest = Color(0xFFDEE4DF),
-    surfaceContainerLow = Color(0xFFEFF5F0),
+    outline = Color(0xFF6C7C86),
+    outlineVariant = Color(0xFFBCCDD2),
+    surfaceBright = Color(0xFFF2F5F6),
+    surfaceDim = Color(0xFFD3DFE1),
+    surfaceContainer = Color(0xFFE6EEF0),
+    surfaceContainerHigh = Color(0xFFDFE9EC),
+    surfaceContainerHighest = Color(0xFFDBE7EA),
+    surfaceContainerLow = Color(0xFFEDF3F4),
     surfaceContainerLowest = Color(0xFFFFFFFF),
 )
 
@@ -190,7 +196,7 @@ val ConnectEdShapes = Shapes(
 )
 
 // DESIGN.md has no dark-mode design — this app is built for outdoor daylight glare, so it
-// always renders the bespoke light "savanna" palette regardless of the phone's system theme
+// always renders the light Angaza palette regardless of the phone's system theme
 // or wallpaper. `darkTheme`/`dynamicColor` params are kept so callers don't need to change,
 // but they're intentionally ignored: Material You dynamic color and system dark theme would
 // otherwise silently override the palette DESIGN.md specifies (confirmed on-device regression).
