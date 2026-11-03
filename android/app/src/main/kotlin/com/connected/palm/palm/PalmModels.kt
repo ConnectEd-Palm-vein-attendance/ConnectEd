@@ -55,6 +55,16 @@ data class PalmUiFrame(
     val palmRect: IntArray?,
 )
 
-data class EnrollOutcome(val success: Boolean, val template: ByteArray?, val message: String)
+/** [verTemplate] is the final capture's verification template (what live recognition feeds to
+ *  dbIdentify) -- used to check the new registration template really identifies. */
+data class EnrollOutcome(
+    val success: Boolean,
+    val template: ByteArray?,
+    val message: String,
+    val verTemplate: ByteArray? = null,
+)
+
+/** One successful live recognition, already thresholded by PalmScanner. */
+data class PalmMatchEvent(val userId: String, val score: Int)
 
 data class IdentifyOutcome(val matched: Boolean, val userId: String?, val score: Int, val message: String)
