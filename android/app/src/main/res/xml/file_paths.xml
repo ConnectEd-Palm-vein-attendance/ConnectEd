@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider roots. Only the QR-card PDFs written to cache/qr/ (FR-03) are shareable. -->
+<paths>
+    <cache-path name="qr_cards" path="qr/" />
+</paths>

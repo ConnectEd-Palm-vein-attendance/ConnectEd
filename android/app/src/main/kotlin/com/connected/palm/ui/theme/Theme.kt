@@ -1,18 +1,13 @@
 package com.connected.palm.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -57,12 +52,6 @@ val HardwareReady = Color(0xFF00875A)
 val AngazaDeep = Color(0xFF012A33)
 val AngazaTeal = Color(0xFF21AEBE)
 
-/**
- * Background behind the camera preview and its cue bubbles. Always dark, in both themes,
- * because those draw white text over a live (mostly dark) camera image.
- */
-val ScannerSurface = AngazaDeep
-
 private val LightColors = lightColorScheme(
     primary = Color(0xFF024E5D),
     onPrimary = Color(0xFFFFFFFF),
@@ -101,45 +90,9 @@ private val LightColors = lightColorScheme(
     surfaceContainerLowest = Color(0xFFFFFFFF),
 )
 
-// Dark scheme stepped from the same teal family (matches the dashboard's dark mode). Text
-// roles meet WCAG AA on their surfaces.
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFF6FCFDC),
-    onPrimary = Color(0xFF012A33),
-    primaryContainer = Color(0xFF024E5D),
-    onPrimaryContainer = Color(0xFFB6E6EE),
-    inversePrimary = Color(0xFF024E5D),
-    secondary = Color(0xFF90D3E1),
-    onSecondary = Color(0xFF012A33),
-    secondaryContainer = Color(0xFF0B3F4A),
-    onSecondaryContainer = Color(0xFFD3EEF3),
-    tertiary = Color(0xFFB6D6DD),
-    onTertiary = Color(0xFF012A33),
-    tertiaryContainer = Color(0xFF1C3B44),
-    onTertiaryContainer = Color(0xFFD3E6EA),
-    background = Color(0xFF071B20),
-    onBackground = Color(0xFFE3EFF2),
-    surface = Color(0xFF071B20),
-    onSurface = Color(0xFFE3EFF2),
-    surfaceVariant = Color(0xFF1C3B44),
-    onSurfaceVariant = Color(0xFFB7CDD3),
-    surfaceTint = Color(0xFF6FCFDC),
-    inverseSurface = Color(0xFFE3EFF2),
-    inverseOnSurface = Color(0xFF012A33),
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
-    outline = Color(0xFF87A2AA),
-    outlineVariant = Color(0xFF2F4D56),
-    surfaceBright = Color(0xFF1C3B44),
-    surfaceDim = Color(0xFF071B20),
-    surfaceContainer = Color(0xFF0F262C),
-    surfaceContainerHigh = Color(0xFF153139),
-    surfaceContainerHighest = Color(0xFF1C3B44),
-    surfaceContainerLow = Color(0xFF0B2026),
-    surfaceContainerLowest = Color(0xFF041318),
-)
+// DESIGN.md defines no dark-mode palette — the app targets bright outdoor use, not dark
+// mode, so ConnectEdPalmTheme below always applies LightColors regardless of system theme.
+// A real dark redesign would need its own Decision/DESIGN pass before one is added here.
 
 // --- Typography: Plus Jakarta Sans, bundled as a static resource (see res/font) rather
 // than fetched via the Google Fonts downloadable-font provider, since this app must render
@@ -242,24 +195,20 @@ val ConnectEdShapes = Shapes(
     extraLarge = RoundedCornerShape(24.dp),
 )
 
-// Dynamic colour (Android 12+ wallpaper colours) is off by default so the app always shows
-// Angaza's brand palette; pass dynamicColor = true to opt back in.
+// DESIGN.md has no dark-mode design — this app is built for outdoor daylight glare, so it
+// always renders the light Angaza palette regardless of the phone's system theme
+// or wallpaper. `darkTheme`/`dynamicColor` params are kept so callers don't need to change,
+// but they're intentionally ignored: Material You dynamic color and system dark theme would
+// otherwise silently override the palette DESIGN.md specifies (confirmed on-device regression).
+@Suppress("UNUSED_PARAMETER")
 @Composable
 fun ConnectEdPalmTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val context = LocalContext.current
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        darkTheme -> DarkColors
-        else -> LightColors
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = LightColors,
         typography = ConnectEdTypography,
         shapes = ConnectEdShapes,
         content = content,

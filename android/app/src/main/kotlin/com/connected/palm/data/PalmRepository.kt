@@ -10,7 +10,7 @@ import java.util.UUID
  * everything else is plain metadata. Mirrors the Windows build's PalmDatabase.
  */
 class PalmRepository(context: Context) {
-    private val helper = PalmDbHelper(context)
+    private val helper = PalmDbHelper.get(context)
 
     fun getAll(): List<EnrolledUser> {
         val db = helper.readableDatabase

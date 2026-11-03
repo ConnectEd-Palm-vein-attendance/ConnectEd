@@ -4,6 +4,16 @@
     <!-- Real USB-host hardware required; no keyboard/touchscreen restrictions beyond that -->
     <uses-feature android:name="android.hardware.usb.host" android:required="true" />
 
+    <!-- FR-03 QR fallback: the camera only reads the learner's printed QR card (an identifier);
+         no image is stored or sent. Not required, so phones without a camera still install and
+         keep palm + manual attendance. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- FR-05: observe whether the phone has a network (ConnectivityManager callback) so the sync
+         queue pauses offline and drains as soon as a connection returns. Normal permission; no data access. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:allowBackup="false"
         android:icon="@android:drawable/sym_def_app_icon"
@@ -35,5 +45,16 @@
                 android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
                 android:resource="@xml/usb_device_filter" />
         </activity>
+
+        <!-- Shares generated QR-card PDFs (cache/qr/ only) with the print / share sheet. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 </manifest>
