@@ -6,9 +6,9 @@
     "semantic_hash": "657b79d99b0af6cdfa590a395faaef11"
   },
   "android/app/build.gradle.kts": {
-    "mtime": 1791800308.63981,
-    "seen": 1791813761.6747246,
-    "ast_hash": "fa5a288c5d99209f3b14035b953a2c68",
+    "mtime": 1793620346.6256955,
+    "seen": 1793700737.8705945,
+    "ast_hash": "a56f594b00fdc56cfb6273af6a57140d",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/MainActivity.kt": {
@@ -24,9 +24,9 @@
     "semantic_hash": "762aa484339f5a839b989af5683f6599"
   },
   "android/app/src/main/kotlin/com/connected/palm/data/PalmDbHelper.kt": {
-    "mtime": 1791812462.1105752,
-    "seen": 1791813761.6747634,
-    "ast_hash": "57e0ab84c76814ed8069d50e3ebb3ee9",
+    "mtime": 1793624392.6925178,
+    "seen": 1793700737.8706217,
+    "ast_hash": "4eb2fd442417a2a38d8798b4c7be1612",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/data/PalmRepository.kt": {
@@ -54,15 +54,15 @@
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/MainScreen.kt": {
-    "mtime": 1791812462.4200914,
-    "seen": 1791813761.6748307,
-    "ast_hash": "ac9d7a098639978d94e8e54c14660046",
+    "mtime": 1793625068.8973665,
+    "seen": 1793700737.8706675,
+    "ast_hash": "be97e83999cd777e09d920ae4b952bfa",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/PalmViewModel.kt": {
-    "mtime": 1791810078.6682732,
-    "seen": 1791813761.674841,
-    "ast_hash": "48329dfcc1dfdd4f1f53e36ba5aefb9d",
+    "mtime": 1791817961.5655897,
+    "seen": 1793700737.8706722,
+    "ast_hash": "d6987b60d9bc541271fe6557bccafa6d",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/theme/Theme.kt": {
@@ -240,21 +240,15 @@
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/AppShell.kt": {
-    "mtime": 1791812013.722566,
-    "seen": 1791813761.674796,
-    "ast_hash": "255a45719ae1c2c762f3dadf1b7227b2",
+    "mtime": 1793624601.477966,
+    "seen": 1793700737.8706517,
+    "ast_hash": "f2d467bda3c369f59cd9cc652777f66e",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/EnrolScreen.kt": {
-    "mtime": 1791810228.9504836,
-    "seen": 1791813761.6748068,
-    "ast_hash": "2e580023d16b023046088deb0288f3ff",
-    "semantic_hash": ""
-  },
-  "android/app/src/main/kotlin/com/connected/palm/ui/PlaceholderScreens.kt": {
-    "mtime": 1791800620.1200547,
-    "seen": 1791813761.6748455,
-    "ast_hash": "351a79cb78455cab5580909d5499cabd",
+    "mtime": 1793619447.5122664,
+    "seen": 1793700737.8706563,
+    "ast_hash": "eada8469c6269265fb8c16051c2728ed",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/ScannerConnectPrompt.kt": {
@@ -348,21 +342,21 @@
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/data/ClassModels.kt": {
-    "mtime": 1791812462.188155,
-    "seen": 1791813761.6747384,
-    "ast_hash": "75301d09b41f0b14fc2809df39ff4ee5",
+    "mtime": 1793619264.603779,
+    "seen": 1793700737.8706088,
+    "ast_hash": "94c203a8daffb44c47ebc48242f0720f",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/data/ClassRepository.kt": {
-    "mtime": 1791812462.2098587,
-    "seen": 1791813761.674744,
-    "ast_hash": "ae1386bfb69bab580a47b298e9acffc4",
+    "mtime": 1793620454.5594413,
+    "seen": 1793700737.8706117,
+    "ast_hash": "d228517fba5f34b1cdab33df88751f47",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/data/DemoSeeder.kt": {
-    "mtime": 1791800381.1974316,
-    "seen": 1791813761.674749,
-    "ast_hash": "6f2edfa5a0de688d4be358bffb8d81e2",
+    "mtime": 1793619135.489359,
+    "seen": 1793700737.870615,
+    "ast_hash": "65ea9072696c151f58345cace700eaef",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/data/PinHasher.kt": {
@@ -372,9 +366,9 @@
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/AttendanceSounds.kt": {
-    "mtime": 1791803812.3088765,
-    "seen": 1791813761.674801,
-    "ast_hash": "f1a5c6f36551941e80525efe0595f23f",
+    "mtime": 1791817929.6006722,
+    "seen": 1793700737.870654,
+    "ast_hash": "11a91ecbcae148a290991d3d9ad18031",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/EnrolViewModel.kt": {
@@ -384,33 +378,33 @@
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/HistoryScreen.kt": {
-    "mtime": 1791812501.0973568,
-    "seen": 1791813761.674816,
-    "ast_hash": "deda4a76ddb3289c22df06dc9b072f7e",
+    "mtime": 1793619264.6403651,
+    "seen": 1793700737.870661,
+    "ast_hash": "978e277df0ffead68a8eb75c334d8cf4",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/LearnersScreen.kt": {
-    "mtime": 1791810228.9483116,
-    "seen": 1791813761.674821,
-    "ast_hash": "bb349a15892a71c631a5b0e7d7db93a6",
+    "mtime": 1793619447.5134144,
+    "seen": 1793700737.8706632,
+    "ast_hash": "008ce44c46a79f00c5cff6e6c3919102",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/LockedScreen.kt": {
-    "mtime": 1791808788.306298,
-    "seen": 1791813761.6748252,
-    "ast_hash": "5ff8181fdeff8ee90264fcef1cc33c21",
+    "mtime": 1793620337.923526,
+    "seen": 1793700737.8706656,
+    "ast_hash": "3bd213d36c70041a0634ae7e64c5dca1",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/PalmScanPanel.kt": {
-    "mtime": 1791807857.2680035,
-    "seen": 1791813761.6748357,
-    "ast_hash": "6234eb22bc1b9939f79d4ec70afa38eb",
+    "mtime": 1791817961.617814,
+    "seen": 1793700737.8706698,
+    "ast_hash": "69eb0e83a73b97db4c42849333942b53",
     "semantic_hash": ""
   },
   "android/app/src/main/kotlin/com/connected/palm/ui/SessionViewModel.kt": {
-    "mtime": 1791812462.298235,
-    "seen": 1791813761.6748533,
-    "ast_hash": "b1f7282513fceb5cfff6ee689dfe5b86",
+    "mtime": 1793620325.5329216,
+    "seen": 1793700737.870681,
+    "ast_hash": "a9ae53883b586635e838ab1fd7144344",
     "semantic_hash": ""
   },
   "android/app/src/main/res/raw/ding.wav": {
@@ -423,6 +417,78 @@
     "mtime": 1791800390.0251815,
     "seen": 1791813761.6749792,
     "ast_hash": "36d16606a6e6d7bf6bee57574e77705c",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/assets/rosters.json": {
+    "mtime": 1793619114.627132,
+    "seen": 1793700737.8705997,
+    "ast_hash": "a9c6d31a5640883dccaee1a932368cba",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/kotlin/com/connected/palm/data/RosterImporter.kt": {
+    "mtime": 1793620409.865213,
+    "seen": 1793700737.870631,
+    "ast_hash": "3b1d5d8b16147868c96d7afb718602cb",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/kotlin/com/connected/palm/data/SimulatedCsgTransport.kt": {
+    "mtime": 1793624435.4974277,
+    "seen": 1793700737.8706331,
+    "ast_hash": "907f276111bb23ad97483570739b280e",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/kotlin/com/connected/palm/data/SyncRepository.kt": {
+    "mtime": 1793625022.6633227,
+    "seen": 1793700737.8706353,
+    "ast_hash": "c7ee818a6487e6ab5fbbf3e9dc3430aa",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/kotlin/com/connected/palm/qr/QrCards.kt": {
+    "mtime": 1793620259.9982278,
+    "seen": 1793700737.8706467,
+    "ast_hash": "9881e1a938321561d2c957c2037ad067",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/kotlin/com/connected/palm/qr/QrPayload.kt": {
+    "mtime": 1793620259.9969988,
+    "seen": 1793700737.870649,
+    "ast_hash": "48e2fae44900fd625af5f758f1d3cc9d",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/kotlin/com/connected/palm/ui/QrCardSharing.kt": {
+    "mtime": 1793620267.187742,
+    "seen": 1793700737.8706741,
+    "ast_hash": "64b95adc9e97e77a02bef5c536776da3",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/kotlin/com/connected/palm/ui/QrScanPanel.kt": {
+    "mtime": 1793620337.923526,
+    "seen": 1793700737.8706763,
+    "ast_hash": "eb9511c7005f156f455401b69ea9339e",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/kotlin/com/connected/palm/ui/SyncStatsScreen.kt": {
+    "mtime": 1793625068.8862748,
+    "seen": 1793700737.8706832,
+    "ast_hash": "ac077d51daa092d38152e6b080b59f75",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/kotlin/com/connected/palm/ui/SyncViewModel.kt": {
+    "mtime": 1793625043.457206,
+    "seen": 1793700737.8706853,
+    "ast_hash": "d585a84791c5f6d505cb6ed1629059d6",
+    "semantic_hash": ""
+  },
+  "tools/gen_rosters.py": {
+    "mtime": 1793619111.4919043,
+    "seen": 1793700737.8707478,
+    "ast_hash": "d1bed5c4226aa37409878b2b2e7bc85b",
+    "semantic_hash": ""
+  },
+  "android/app/src/main/res/raw/already.wav": {
+    "mtime": 1791817929.597092,
+    "seen": 1793700737.8708062,
+    "ast_hash": "abaaa3afa26d42ba824497488fcddfb5",
     "semantic_hash": ""
   }
 }

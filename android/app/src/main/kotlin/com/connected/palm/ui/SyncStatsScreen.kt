@@ -2,6 +2,7 @@ package com.connected.palm.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,29 +19,30 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.connected.palm.data.AttendanceStatus
-import com.connected.palm.data.MarkMethod
-import com.connected.palm.BuildConfig
 import com.connected.palm.data.LatencyStats
-import com.connected.palm.data.SimMode
+import com.connected.palm.data.MarkMethod
 import com.connected.palm.data.SyncEntry
 import com.connected.palm.data.SyncState
+import com.connected.palm.data.SyncWording
 import com.connected.palm.palm.PalmDeviceState
 import com.connected.palm.ui.theme.AbsentInk
 import com.connected.palm.ui.theme.AbsentSurface
@@ -48,6 +50,7 @@ import com.connected.palm.ui.theme.FallbackInk
 import com.connected.palm.ui.theme.FallbackSurface
 import com.connected.palm.ui.theme.VerifiedInk
 import com.connected.palm.ui.theme.VerifiedSurface
+import kotlinx.coroutines.withTimeoutOrNull
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -56,6 +59,9 @@ import java.util.Locale
 // duplicates reconciled shown in the sync history), FR-10 (audit list: learner, timestamp, method, capture
 // status), NFR-02 (queue is persistent); capture-to-synced latency per
 // CSG-Alignment/Evaluation-and-Performance-Targets.
+
+/** How long the heading must be held to open Setup. */
+private const val SETUP_HOLD_MS = 2_000L
 
 private fun formatDateTime(millis: Long): String =
     SimpleDateFormat("d MMM HH:mm:ss", Locale.getDefault()).format(Date(millis))
@@ -88,12 +94,10 @@ private fun MarkMethod.label() = when (this) {
 }
 
 /**
- * Sync & Stats tab. Everything shown is real local data: queue counts/lists/history come from
- * `sync_queue` / `sync_runs` via [SyncViewModel]; today's tally from [SessionViewModel]; scanner
- * state from [PalmViewModel]. The user-facing copy is deliberately neutral ("CSG sync"); the
- * backend underneath is still SimulatedCsgTransport (an on-device pretend server, see that file's
- * note) and the debug-only dev card is where that is exposed ("No backend (stub)" is selectable
- * there, and then "Sync now" sends nothing).
+ * Sync & Stats tab, in teacher words. Everything shown is real local data: queue counts/lists/history
+ * from `sync_queue` / `sync_runs` via [SyncViewModel], today's tally from [SessionViewModel], scanner
+ * state from [PalmViewModel]. One "Sync now" button does everything. Setup lives on [SetupScreen], opened by holding the heading (then the
+ * teacher's PIN). While the debug simulator is in use the screen says "practice mode".
  */
 @Composable
 fun SyncStatsScreen(
@@ -102,8 +106,25 @@ fun SyncStatsScreen(
     sync: SyncViewModel = viewModel(),
 ) {
     val classId = session.activeClass?.id
+    // Neither is saved: leaving the tab or locking the app closes Setup.
+    var askForSetup by remember { mutableStateOf(false) }
+    var setupOpen by remember { mutableStateOf(false) }
+    if (setupOpen) {
+        SetupScreen(palm, session, sync) { setupOpen = false }
+        return
+    }
     // sessionVersion bumps on every mark/undo/session change, so counts and audit stay live.
     LaunchedEffect(session.sessionVersion, classId) { sync.refresh(classId) }
+    if (askForSetup) {
+        ConfirmWithPin(
+            key = "setup",
+            title = "Open setup?",
+            confirmLabel = "Open",
+            session = session,
+            onCancel = { askForSetup = false },
+            onConfirmed = { askForSetup = false; setupOpen = true },
+        ) { Text("Setup changes where this phone sends its records.") }
+    }
 
     LazyColumn(
         Modifier
@@ -116,28 +137,39 @@ fun SyncStatsScreen(
     ) {
         item {
             Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Sync & Stats", style = MaterialTheme.typography.headlineLarge)
                 Text(
-                    "Offline queue, sync status and device health.",
+                    "Sync & Stats",
+                    style = MaterialTheme.typography.headlineLarge,
+                    modifier = Modifier.pointerInput(Unit) {
+                        detectTapGestures(onPress = {
+                            // Still held when the time is up (a release or a scroll ends the wait first).
+                            if (withTimeoutOrNull(SETUP_HOLD_MS) { tryAwaitRelease() } == null) askForSetup = true
+                        })
+                    },
+                )
+                Text(
+                    "What has been uploaded and what is waiting.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
-        item { QueueCard(sync, classId) }
+        item {
+            SyncCard(sync) {
+                sync.syncEverything(classId, session.activeSchool?.schoolId) { session.reloadRoster() }
+            }
+        }
         item { LatencyCard(sync) }
         item { HistoryCard(sync) }
-        item { RosterCard(sync, session) }
-        if (BuildConfig.DEBUG) item { DevControlsCard(sync) }
         item { TodayCard(session) }
         item { DeviceCard(palm) }
         if (sync.failed.isNotEmpty()) {
-            item { SectionTitle("Failed items (${sync.failed.size})") }
+            item { SectionTitle("Not accepted (${sync.failed.size})") }
             items(sync.failed, key = { "f${it.queueId}" }) { entry ->
                 FailedRow(entry) { sync.retryFailed(entry.queueId, classId) }
             }
         }
-        item { SectionTitle("Audit trail" + (session.activeClass?.let { " - ${it.name}" } ?: "")) }
+        item { SectionTitle("Recent records" + (session.activeClass?.let { " - ${it.name}" } ?: "")) }
         if (sync.audit.isEmpty()) {
             item {
                 Text(
@@ -148,22 +180,7 @@ fun SyncStatsScreen(
             }
         }
         items(sync.audit, key = { "a${it.queueId}" }) { AuditRow(it) }
-        item { AboutSyncFooter() }
         item { Spacer(Modifier.height(16.dp)) }
-    }
-}
-
-/** Quiet footer; the one place the UI says what the sync service is. Deliberately makes no claim about
- *  the current connection state (the status line above does that). */
-@Composable
-private fun AboutSyncFooter() {
-    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text("About sync", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(
-            "Sync uses the school's demo sync service.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
@@ -172,7 +189,7 @@ private fun SectionTitle(text: String) =
     Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
 
 @Composable
-private fun StatCard(content: @Composable () -> Unit) {
+internal fun StatCard(content: @Composable () -> Unit) {
     Card(
         Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -210,64 +227,100 @@ private fun TextTile(label: String, value: String, modifier: Modifier) {
     }
 }
 
+/** Status, counts and the one button. */
 @Composable
-private fun QueueCard(sync: SyncViewModel, classId: Long?) {
+private fun SyncCard(sync: SyncViewModel, onSyncNow: () -> Unit) {
+    val attendance = sync.backendActive
+    val practice = sync.useSimulated
+    val counts = sync.counts
+    val waiting = counts.pending - counts.otherSchool
+    val refused = attendance && sync.blocked != null
+    val broken = sync.needsAttention
+    val configured = attendance || broken
     StatCard {
-        Text("CSG sync", style = MaterialTheme.typography.titleMedium)
-        // One status line: syncing progress > offline > connected. All values come from VM state (no DB reads here).
+        Text("Sync", style = MaterialTheme.typography.titleMedium)
+        if (practice) {
+            Text(
+                "Practice mode - attendance is not really sent",
+                style = MaterialTheme.typography.labelMedium,
+                color = FallbackInk,
+                modifier = Modifier
+                    .background(FallbackSurface, MaterialTheme.shapes.extraLarge)
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+            )
+        }
         val progress = sync.progress
-        val lastRun = sync.runs.firstOrNull()
-        val lastRunHadProblems = lastRun != null && (lastRun.failed > 0 || lastRun.retried > 0 || lastRun.outcome == "Offline")
         val status = when {
             progress != null -> "Syncing ${progress.sent} of ${progress.total}"
-            sync.isOffline -> "Offline - ${sync.counts.pending} waiting"
-            !sync.useSimulated -> "Sync paused"
-            sync.counts.failed > 0 || lastRunHadProblems -> "Last attempt had errors"
-            sync.counts.pending > 0 -> "Waiting to sync"
-            // "Connected" is only claimed after something really synced and the latest run was clean.
-            sync.lastSyncedAt != null && lastRun != null -> "Connected"
+            // Not for idle background passes: those have nothing to show.
+            sync.syncingAll -> "Syncing..."
+            !configured -> "Sync isn't set up on this phone"
+            broken || refused -> "Sync needs attention"
+            attendance && !sync.online -> "No connection - $waiting waiting"
+            attendance && (counts.failed > 0 || sync.learnerProblems.isNotEmpty()) -> "Some records were not accepted"
+            attendance && waiting + counts.awaitingLearner > 0 -> "Waiting to upload"
+            practice -> "Practice mode"
+            !attendance -> "Attendance sync isn't set up on this phone"
+            // "Up to date" is only claimed once something has really been uploaded.
+            sync.lastSyncedAt != null -> "Up to date"
             else -> "Ready"
         }
         Text(status, style = MaterialTheme.typography.titleLarge)
-        Text(
-            sync.lastSyncedAt?.let { "Last synced ${formatAgo(it)}" } ?: "Nothing synced yet",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Tile("Pending", sync.counts.pending, FallbackSurface, FallbackInk, Modifier.weight(1f))
-            Tile("Synced", sync.counts.synced, VerifiedSurface, VerifiedInk, Modifier.weight(1f))
-            Tile("Failed", sync.counts.failed, AbsentSurface, AbsentInk, Modifier.weight(1f))
+        val note = when {
+            !configured -> "Attendance is saved on this phone. Ask your administrator to set up sync."
+            sync.outdated != null -> "Sync needs to be set up again after the app update. Ask your administrator. Nothing is lost."
+            broken -> "Sync needs to be set up again. Close and reopen the app, or ask your administrator. Nothing is lost."
+            refused -> "This phone isn't allowed to upload. Ask your administrator to check the setup. Nothing is lost."
+            !attendance -> "Attendance is saved on this phone but not uploaded."
+            sync.serviceUnreachable && waiting > 0 -> "The upload service couldn't be reached. It will try again automatically."
+            else -> null
         }
-        sync.lastOutcome?.let {
-            Text("Last result: $it", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        note?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = if (refused || broken) AbsentInk else MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (sync.counts.localOnly > 0) {
+        if (attendance && !practice) {
             Text(
-                "Local only: ${sync.counts.localOnly} mark${if (sync.counts.localOnly == 1) "" else "s"} for learners added on this phone " +
-                    "(no CSG student ID). They are kept here and not sent.",
+                sync.lastSyncedAt?.let { "Last uploaded ${formatAgo(it)}" } ?: "Nothing uploaded yet",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        sync.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold) }
-        Text(
-            "Syncs automatically while the app is open, and as soon as the connection returns.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { sync.syncNow(classId) }, enabled = !sync.syncing, shape = MaterialTheme.shapes.small) {
-                Text(if (sync.syncing) "Syncing..." else "Sync now")
+            Tile("Waiting", counts.pending, FallbackSurface, FallbackInk, Modifier.weight(1f))
+            if (practice) {
+                Tile("Practised", counts.practice + counts.synced, FallbackSurface, FallbackInk, Modifier.weight(1f))
+            } else {
+                Tile("Uploaded", counts.synced, VerifiedSurface, VerifiedInk, Modifier.weight(1f))
             }
-            if (sync.counts.failed > 0) {
-                OutlinedButton(
-                    onClick = { sync.retryFailed(null, classId) },
-                    enabled = !sync.syncing,
-                    shape = MaterialTheme.shapes.small,
-                ) { Text("Retry all failed") }
-            }
+            Tile("Failed", counts.failed, AbsentSurface, AbsentInk, Modifier.weight(1f))
         }
+        val extra = listOfNotNull(
+            if (!practice && counts.practice > 0) "${counts.practice} marks were only practised and haven't been uploaded." else null,
+            (counts.awaitingLearner + counts.heldForLearner).let {
+                if (it > 0) "$it marks will upload once their new learner has been added." else null
+            },
+            if (counts.localOnly - counts.awaitingLearner > 0) {
+                "${counts.localOnly - counts.awaitingLearner} marks for learners added on this phone stay on this phone."
+            } else null,
+            if (counts.otherSchool > 0) "${counts.otherSchool} waiting marks belong to another school." else null,
+        )
+        extra.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        sync.learnerProblems.forEach { Text("${it.name}: ${it.reason}", style = MaterialTheme.typography.bodyMedium, color = AbsentInk) }
+        sync.report.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold) }
+        sync.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold) }
+        if (attendance) {
+            Text(
+                "Syncs automatically while the app is open.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Button(
+            onClick = onSyncNow,
+            enabled = !sync.syncingAll && configured,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(if (sync.syncingAll) "Syncing..." else "Sync now") }
     }
 }
 
@@ -275,14 +328,14 @@ private fun QueueCard(sync: SyncViewModel, classId: Long?) {
 private fun LatencyRow(title: String, stats: LatencyStats?) {
     Text(title, style = MaterialTheme.typography.labelLarge)
     if (stats == null) {
-        Text("No synced records yet", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Nothing uploaded yet", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextTile("Median", formatDuration(stats.medianMs), Modifier.weight(1f))
             TextTile("Worst", formatDuration(stats.worstMs), Modifier.weight(1f))
         }
         Text(
-            "${stats.count} synced record${if (stats.count == 1) "" else "s"}",
+            "${stats.count} record${if (stats.count == 1) "" else "s"}",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -293,7 +346,7 @@ private fun LatencyRow(title: String, stats: LatencyStats?) {
 @Composable
 private fun LatencyCard(sync: SyncViewModel) {
     StatCard {
-        Text("Capture to synced", style = MaterialTheme.typography.titleMedium)
+        Text(if (sync.useSimulated) "Upload time (practice)" else "Time from marking to upload", style = MaterialTheme.typography.titleMedium)
         LatencyRow("Today", sync.latencyToday)
         LatencyRow("Last 7 days", sync.latencyWeek)
     }
@@ -310,65 +363,18 @@ private fun HistoryCard(sync: SyncViewModel) {
         sync.runs.forEach { run ->
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    "${formatDateTime(run.startedAt)} - ${run.outcome}",
+                    "${formatDateTime(run.startedAt)} - ${SyncWording.runOutcome(run.outcome, run.practice)}",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
-                    "${run.attempted} attempted, ${run.acked} confirmed, " +
-                        "${run.duplicates} duplicate${if (run.duplicates == 1) "" else "s"} reconciled, " +
-                        "${run.retried} to retry, ${run.failed} failed",
+                    "${run.attempted} tried, ${run.acked} ${if (run.practice) "processed on this phone" else "received"}" +
+                        (if (run.duplicates > 0) " (${run.duplicates} already there)" else "") +
+                        ", ${run.retried} to try again, ${run.failed} not accepted",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun RosterCard(sync: SyncViewModel, session: SessionViewModel) {
-    StatCard {
-        Text("Roster", style = MaterialTheme.typography.titleMedium)
-        Text(
-            (session.activeSchool?.let { "${it.name} (${it.schoolId})" } ?: "No school selected") +
-                ". Learner names are simulated; student IDs are the real keys.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        OutlinedButton(
-            onClick = { sync.refreshRoster(session.activeSchool?.schoolId) { session.reloadRoster() } },
-            enabled = session.activeSchool != null,
-            shape = MaterialTheme.shapes.small,
-        ) { Text("Refresh roster") }
-    }
-}
-
-/** Debug builds only: pick the backend and inject failures to exercise retry/duplicate/reject paths. */
-@Composable
-private fun DevControlsCard(sync: SyncViewModel) {
-    StatCard {
-        Text("Dev controls (debug build)", style = MaterialTheme.typography.titleMedium)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Switch(checked = sync.useSimulated, onCheckedChange = { sync.chooseSimulated(it) })
-            Text(if (sync.useSimulated) "Simulated CSG" else "No backend (stub)", modifier = Modifier.weight(1f))
-        }
-        if (sync.useSimulated) {
-            Text("Simulated network mode", style = MaterialTheme.typography.labelLarge)
-            SimMode.entries.forEach { mode ->
-                FilterChip(
-                    selected = sync.simMode == mode,
-                    onClick = { sync.chooseSimMode(mode) },
-                    label = { Text(mode.label) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-            Text(
-                "Simulated server holds ${sync.serverRecords} record${if (sync.serverRecords == 1) "" else "s"} " +
-                    "(${sync.serverMutations} accepted mutation${if (sync.serverMutations == 1) "" else "s"}). ${sync.backendDescription}.",
-                style = MaterialTheme.typography.bodySmall,
-            )
-            TextButton(onClick = { sync.resetSimServer() }) { Text("Clear simulated server") }
         }
     }
 }
@@ -402,15 +408,8 @@ private fun DeviceCard(palm: PalmViewModel) {
         PalmDeviceState.Faulted -> "Scanner fault"
     }
     StatCard {
-        Text("Device", style = MaterialTheme.typography.titleMedium)
+        Text("Scanner", style = MaterialTheme.typography.titleMedium)
         Text(label, style = MaterialTheme.typography.bodyLarge)
-        if (palm.sdkVersion.isNotBlank()) {
-            Text(
-                "SDK ${palm.sdkVersion}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
     }
 }
 
@@ -426,8 +425,7 @@ private fun FailedRow(entry: SyncEntry, onRetry: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    "${entry.attemptCount} attempt${if (entry.attemptCount == 1) "" else "s"}" +
-                        (entry.lastError?.let { " - $it" } ?: ""),
+                    SyncWording.markReason(entry.lastError),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AbsentInk,
                 )
@@ -440,10 +438,11 @@ private fun FailedRow(entry: SyncEntry, onRetry: () -> Unit) {
 @Composable
 private fun AuditRow(entry: SyncEntry) {
     val (stateLabel, surface, ink) = when (entry.state) {
-        SyncState.Synced -> Triple("Synced", VerifiedSurface, VerifiedInk)
+        SyncState.Synced -> Triple("Uploaded", VerifiedSurface, VerifiedInk)
         SyncState.Failed -> Triple("Failed", AbsentSurface, AbsentInk)
-        SyncState.Pending -> Triple("Pending", FallbackSurface, FallbackInk)
-        SyncState.LocalOnly -> Triple("Local only", FallbackSurface, FallbackInk)
+        SyncState.Pending -> Triple("Waiting", FallbackSurface, FallbackInk)
+        SyncState.LocalOnly -> Triple("This phone only", FallbackSurface, FallbackInk)
+        SyncState.Practice -> Triple("Practice", FallbackSurface, FallbackInk)
     }
     StatCard {
         Row(verticalAlignment = Alignment.CenterVertically) {

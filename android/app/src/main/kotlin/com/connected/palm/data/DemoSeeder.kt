@@ -20,6 +20,8 @@ object DemoSeeder {
         if (repo.teacherCount() == 0) {
             repo.inTransaction { TeacherNames.forEach { repo.insertTeacher(it) } }
         }
+        // Debug builds give teachers without a PIN the demo one (existing installs too); no-op in release.
+        DemoTeacherPins.apply(repo)
         // First run, or the bundled roster changed since last import (idempotent upsert; see RosterImporter).
         RosterImporter(context).importIfChanged()
         if (repo.activeSchoolId() == null) {

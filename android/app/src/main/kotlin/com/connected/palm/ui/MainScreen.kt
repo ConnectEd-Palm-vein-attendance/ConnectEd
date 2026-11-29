@@ -221,18 +221,25 @@ private fun SegmentTabs(
 
 @Composable
 private fun SyncChip(sync: SyncViewModel, onClick: () -> Unit) {
-    val waiting = sync.counts.pending
+    val held = sync.counts.otherSchool
+    val waiting = sync.counts.pending - held
     val failed = sync.counts.failed
     val localOnly = sync.counts.localOnly
-    // Failures are never hidden: they take priority over "waiting"/"synced" (offline stays first since
-    // nothing can move until the connection returns).
-    val (label, surface, ink) = when {
-        sync.isOffline -> Triple(if (waiting > 0) "Offline - $waiting waiting" else "Offline", FallbackSurface, FallbackInk)
+    // Failures are never hidden: they take priority over "waiting"/"synced" (not set up / blocked /
+    // offline stay first since nothing can move until that is sorted out).
+    val (state, surface, ink) = when {
+        sync.needsAttention -> Triple("Sync needs attention", AbsentSurface, AbsentInk)
+        !sync.backendActive -> Triple(if (sync.counts.pending > 0) "Not set up - ${sync.counts.pending} waiting" else "Sync not set up", FallbackSurface, FallbackInk)
+        sync.blocked != null -> Triple("Sync needs attention", AbsentSurface, AbsentInk)
+        !sync.online -> Triple(if (waiting > 0) "Offline - $waiting waiting" else "Offline", FallbackSurface, FallbackInk)
         failed > 0 -> Triple(if (waiting > 0) "$waiting waiting - $failed failed" else "$failed need attention", AbsentSurface, AbsentInk)
         waiting > 0 -> Triple("$waiting waiting to sync", FallbackSurface, FallbackInk)
+        held > 0 -> Triple("$held held: other school", FallbackSurface, FallbackInk)
         localOnly > 0 -> Triple("All synced - $localOnly local only", VerifiedSurface, VerifiedInk)
         else -> Triple("All synced", VerifiedSurface, VerifiedInk)
     }
+    // The simulator must never read as a real upload.
+    val label = if (sync.useSimulated) "Practice: $state" else state
     // Outer box = >=48dp touch target (the segment control beside it is already about that tall, so the
     // header does not grow); inner pill = the visible chip. Text ellipsizes so ~320dp screens keep the tabs.
     Box(

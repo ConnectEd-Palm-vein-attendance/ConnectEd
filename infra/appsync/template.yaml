@@ -1,0 +1,593 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: ConnectED sync (test) - AppSync API, DynamoDB tables for learners, classes and attendance, one scoped role, one API key
+
+Parameters:
+  ApiKeyExpires:
+    Type: Number
+    Description: API key expiry as epoch seconds (AppSync allows 1 to 365 days ahead)
+
+Resources:
+  StudentsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: connected-students
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: schoolId, AttributeType: S }
+        - { AttributeName: studentId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: schoolId, KeyType: HASH }
+        - { AttributeName: studentId, KeyType: RANGE }
+
+  ClassesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: connected-classes
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: schoolId, AttributeType: S }
+        - { AttributeName: classId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: schoolId, KeyType: HASH }
+        - { AttributeName: classId, KeyType: RANGE }
+
+  # One item per learner per day. The `changes` index orders a school's items by the time the server
+  # stored them (changeKey = "<epoch ms>#<date>#<studentId>"), for the web's change feed.
+  AttendanceTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: connected-attendance
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: schoolId, AttributeType: S }
+        - { AttributeName: dateStudent, AttributeType: S }
+        - { AttributeName: changeKey, AttributeType: S }
+      KeySchema:
+        - { AttributeName: schoolId, KeyType: HASH }
+        - { AttributeName: dateStudent, KeyType: RANGE }
+      GlobalSecondaryIndexes:
+        - IndexName: changes
+          KeySchema:
+            - { AttributeName: schoolId, KeyType: HASH }
+            - { AttributeName: changeKey, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  DataRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: appsync.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: { 'aws:SourceAccount': !Ref 'AWS::AccountId' }
+      Policies:
+        - PolicyName: students-table-only
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # GetItem: markAttendance checks that the learner and the class exist.
+              - Effect: Allow
+                Action: [dynamodb:UpdateItem, dynamodb:Query, dynamodb:GetItem]
+                Resource: !GetAtt StudentsTable.Arn
+              - Effect: Allow
+                Action: [dynamodb:PutItem, dynamodb:Query, dynamodb:GetItem]
+                Resource: !GetAtt ClassesTable.Arn
+              # GetItem: AppSync reads the stored item when a conditional write is refused.
+              - Effect: Allow
+                Action: [dynamodb:PutItem, dynamodb:GetItem]
+                Resource: !GetAtt AttendanceTable.Arn
+              - Effect: Allow
+                Action: [dynamodb:Query]
+                Resource: !Sub '${AttendanceTable.Arn}/index/changes'
+
+  Api:
+    Type: AWS::AppSync::GraphQLApi
+    Properties:
+      Name: connected-sync
+      AuthenticationType: API_KEY
+
+  ApiKey:
+    Type: AWS::AppSync::ApiKey
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Expires: !Ref ApiKeyExpires
+
+  Schema:
+    Type: AWS::AppSync::GraphQLSchema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Definition: |
+        type Student {
+          schoolId: ID!
+          studentId: ID!
+          name: String!
+          classId: String!
+          className: String
+          gender: String
+          admissionNo: String
+          updatedAt: AWSDateTime!
+          status: String
+          consent: String
+          nameSimulated: Boolean
+          version: Int
+          existed: Boolean
+        }
+        input StudentInput {
+          schoolId: ID!
+          studentId: ID!
+          name: String!
+          classId: String!
+          className: String
+          gender: String
+          admissionNo: String
+          status: String
+          consent: String
+          nameSimulated: Boolean
+          ifAbsent: Boolean
+        }
+        type StudentPage {
+          items: [Student!]!
+          nextToken: String
+        }
+        type SchoolClass {
+          schoolId: ID!
+          classId: ID!
+          name: String!
+          form: Int!
+          stream: String
+        }
+        input ClassInput {
+          schoolId: ID!
+          classId: ID!
+          name: String!
+          form: Int!
+          stream: String
+        }
+        type ClassPage {
+          items: [SchoolClass!]!
+          nextToken: String
+        }
+        type Attendance {
+          schoolId: ID!
+          studentId: ID!
+          classId: String!
+          date: String!
+          status: String!
+          reasonCode: String
+          captureMethod: String!
+          capturedAt: AWSDateTime!
+          syncedAt: AWSDateTime!
+          changeKey: String!
+          clientMutationId: String!
+          captureDeviceId: String
+          syncAttemptCount: Int!
+        }
+        input AttendanceInput {
+          schoolId: ID!
+          studentId: ID!
+          classId: String!
+          date: String!
+          status: String!
+          reasonCode: String
+          captureMethod: String!
+          capturedAt: AWSDateTime!
+          clientMutationId: String!
+          captureDeviceId: String
+          syncAttemptCount: Int!
+        }
+        type AttendanceAck {
+          clientMutationId: String!
+          duplicate: Boolean!
+          superseded: Boolean!
+        }
+        type AttendancePage {
+          items: [Attendance!]!
+          nextToken: String
+        }
+        type Query {
+          listStudents(schoolId: ID!, limit: Int, nextToken: String): StudentPage!
+          listClasses(schoolId: ID!, limit: Int, nextToken: String): ClassPage!
+          listAttendanceChanges(schoolId: ID!, after: String, limit: Int, nextToken: String): AttendancePage!
+        }
+        type Mutation {
+          upsertStudent(input: StudentInput!): Student!
+          upsertClass(input: ClassInput!): SchoolClass!
+          # Nullable on purpose: one refused mark in an aliased batch must not null the others.
+          markAttendance(input: AttendanceInput!): AttendanceAck
+        }
+
+  DataSource:
+    Type: AWS::AppSync::DataSource
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Name: students
+      Type: AMAZON_DYNAMODB
+      ServiceRoleArn: !GetAtt DataRole.Arn
+      DynamoDBConfig:
+        TableName: !Ref StudentsTable
+        AwsRegion: !Ref 'AWS::Region'
+
+  ClassesDataSource:
+    Type: AWS::AppSync::DataSource
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Name: classes
+      Type: AMAZON_DYNAMODB
+      ServiceRoleArn: !GetAtt DataRole.Arn
+      DynamoDBConfig:
+        TableName: !Ref ClassesTable
+        AwsRegion: !Ref 'AWS::Region'
+
+  AttendanceDataSource:
+    Type: AWS::AppSync::DataSource
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Name: attendance
+      Type: AMAZON_DYNAMODB
+      ServiceRoleArn: !GetAtt DataRole.Arn
+      DynamoDBConfig:
+        TableName: !Ref AttendanceTable
+        AwsRegion: !Ref 'AWS::Region'
+
+  UpsertStudent:
+    Type: AWS::AppSync::Resolver
+    DependsOn: Schema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      TypeName: Mutation
+      FieldName: upsertStudent
+      DataSourceName: !GetAtt DataSource.Name
+      Runtime: { Name: APPSYNC_JS, RuntimeVersion: 1.0.0 }
+      Code: |
+        import { util } from '@aws-appsync/utils'
+        // A partial write: fields left out keep their stored value, an explicit null removes one, and
+        // version only goes up. With ifAbsent nothing stored is changed (only missing attributes are
+        // filled in), so a replayed create or a re-run seed never overwrites a learner edited since.
+        export function request(ctx) {
+          const { schoolId, studentId, ifAbsent, ...rest } = ctx.args.input
+          const required = [schoolId, studentId, rest.name, rest.classId]
+          if (required.some((v) => !v.trim() || v.length > 120)) {
+            util.error('schoolId, studentId, name and classId must be 1 to 120 characters', 'ValidationError')
+          }
+          const optional = [rest.className, rest.gender, rest.admissionNo]
+          if (optional.some((v) => !!v && v.length > 120)) {
+            util.error('className, gender and admissionNo must be at most 120 characters', 'ValidationError')
+          }
+          if (!!rest.status && !['ACTIVE', 'WITHDRAWN'].includes(rest.status)) {
+            util.error('status must be ACTIVE or WITHDRAWN', 'ValidationError')
+          }
+          if (!!rest.consent && !['UNKNOWN', 'GRANTED', 'WITHDRAWN'].includes(rest.consent)) {
+            util.error('consent must be UNKNOWN, GRANTED or WITHDRAWN', 'ValidationError')
+          }
+          const now = util.time.nowISO8601()
+          ctx.stash.now = now
+          const names = { '#updatedAt': 'updatedAt', '#version': 'version' }
+          const values = { ':now': now, ':one': 1 }
+          const sets = []
+          const removes = []
+          for (const k of Object.keys(rest)) {
+            if (rest[k] === null) {
+              if (!ifAbsent) {
+                names[`#${k}`] = k
+                removes.push(`#${k}`)
+              }
+            } else {
+              names[`#${k}`] = k
+              values[`:${k}`] = rest[k]
+              sets.push(ifAbsent ? `#${k} = if_not_exists(#${k}, :${k})` : `#${k} = :${k}`)
+            }
+          }
+          if (ifAbsent) {
+            sets.push('#updatedAt = if_not_exists(#updatedAt, :now)')
+            sets.push('#version = if_not_exists(#version, :one)')
+          } else {
+            values[':zero'] = 0
+            sets.push('#updatedAt = :now')
+            sets.push('#version = if_not_exists(#version, :zero) + :one')
+          }
+          const remove = removes.length > 0 ? ` REMOVE ${removes.join(', ')}` : ''
+          return {
+            operation: 'UpdateItem',
+            key: util.dynamodb.toMapValues({ schoolId, studentId }),
+            update: {
+              expression: `SET ${sets.join(', ')}${remove}`,
+              expressionNames: names,
+              expressionValues: util.dynamodb.toMapValues(values),
+            },
+          }
+        }
+        export function response(ctx) {
+          if (ctx.error) util.error(ctx.error.message, ctx.error.type)
+          const existed = !!ctx.args.input.ifAbsent && ctx.result.updatedAt !== ctx.stash.now
+          return { ...ctx.result, existed }
+        }
+
+  ListStudents:
+    Type: AWS::AppSync::Resolver
+    DependsOn: Schema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      TypeName: Query
+      FieldName: listStudents
+      DataSourceName: !GetAtt DataSource.Name
+      Runtime: { Name: APPSYNC_JS, RuntimeVersion: 1.0.0 }
+      Code: |
+        import { util } from '@aws-appsync/utils'
+        export function request(ctx) {
+          const { schoolId, limit, nextToken } = ctx.args
+          return {
+            operation: 'Query',
+            query: {
+              expression: 'schoolId = :s',
+              expressionValues: util.dynamodb.toMapValues({ ':s': schoolId }),
+            },
+            limit: limit || 100,
+            nextToken,
+          }
+        }
+        export function response(ctx) {
+          if (ctx.error) util.error(ctx.error.message, ctx.error.type)
+          return { items: ctx.result.items, nextToken: ctx.result.nextToken }
+        }
+
+  UpsertClass:
+    Type: AWS::AppSync::Resolver
+    DependsOn: Schema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      TypeName: Mutation
+      FieldName: upsertClass
+      DataSourceName: !GetAtt ClassesDataSource.Name
+      Runtime: { Name: APPSYNC_JS, RuntimeVersion: 1.0.0 }
+      Code: |
+        import { util } from '@aws-appsync/utils'
+        export function request(ctx) {
+          const { schoolId, classId, name, form, stream } = ctx.args.input
+          const required = [schoolId, classId, name]
+          if (required.some((v) => !v.trim() || v.length > 120) || (!!stream && stream.length > 120)) {
+            util.error('schoolId, classId and name must be 1 to 120 characters', 'ValidationError')
+          }
+          if (!classId.startsWith(`${schoolId}-`)) util.error('classId must start with the schoolId', 'ValidationError')
+          return {
+            operation: 'PutItem',
+            key: util.dynamodb.toMapValues({ schoolId, classId }),
+            attributeValues: util.dynamodb.toMapValues({ name, form, stream: stream || '' }),
+          }
+        }
+        export function response(ctx) {
+          if (ctx.error) util.error(ctx.error.message, ctx.error.type)
+          return ctx.result
+        }
+
+  ListClasses:
+    Type: AWS::AppSync::Resolver
+    DependsOn: Schema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      TypeName: Query
+      FieldName: listClasses
+      DataSourceName: !GetAtt ClassesDataSource.Name
+      Runtime: { Name: APPSYNC_JS, RuntimeVersion: 1.0.0 }
+      Code: |
+        import { util } from '@aws-appsync/utils'
+        export function request(ctx) {
+          const { schoolId, limit, nextToken } = ctx.args
+          return {
+            operation: 'Query',
+            query: {
+              expression: 'schoolId = :s',
+              expressionValues: util.dynamodb.toMapValues({ ':s': schoolId }),
+            },
+            limit: limit || 100,
+            nextToken,
+          }
+        }
+        export function response(ctx) {
+          if (ctx.error) util.error(ctx.error.message, ctx.error.type)
+          return { items: ctx.result.items, nextToken: ctx.result.nextToken }
+        }
+
+  CheckStudent:
+    Type: AWS::AppSync::FunctionConfiguration
+    DependsOn: Schema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Name: checkStudent
+      DataSourceName: !GetAtt DataSource.Name
+      Runtime: { Name: APPSYNC_JS, RuntimeVersion: 1.0.0 }
+      Code: |
+        import { util } from '@aws-appsync/utils'
+        export function request(ctx) {
+          const { schoolId, studentId } = ctx.args.input
+          return { operation: 'GetItem', key: util.dynamodb.toMapValues({ schoolId, studentId }), consistentRead: true }
+        }
+        export function response(ctx) {
+          if (ctx.error) util.error(ctx.error.message, ctx.error.type)
+          if (!ctx.result) util.error('This school has no such learner', 'UnknownStudent')
+          return ctx.result
+        }
+
+  CheckClass:
+    Type: AWS::AppSync::FunctionConfiguration
+    DependsOn: Schema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Name: checkClass
+      DataSourceName: !GetAtt ClassesDataSource.Name
+      Runtime: { Name: APPSYNC_JS, RuntimeVersion: 1.0.0 }
+      Code: |
+        import { util } from '@aws-appsync/utils'
+        export function request(ctx) {
+          const { schoolId, classId } = ctx.args.input
+          return { operation: 'GetItem', key: util.dynamodb.toMapValues({ schoolId, classId }), consistentRead: true }
+        }
+        export function response(ctx) {
+          if (ctx.error) util.error(ctx.error.message, ctx.error.type)
+          if (!ctx.result) util.error('This school has no such class', 'UnknownClass')
+          return ctx.result
+        }
+
+  WriteMark:
+    Type: AWS::AppSync::FunctionConfiguration
+    DependsOn: Schema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      Name: writeMark
+      DataSourceName: !GetAtt AttendanceDataSource.Name
+      Runtime: { Name: APPSYNC_JS, RuntimeVersion: 1.0.0 }
+      Code: |
+        import { util } from '@aws-appsync/utils'
+        export function request(ctx) {
+          const i = ctx.args.input
+          const now = util.time.nowEpochMilliSeconds()
+          const capturedAtMs = util.time.parseISO8601ToEpochMilliSeconds(i.capturedAt)
+          const syncedAt = util.time.epochMilliSecondsToISO8601(now)
+          ctx.stash.syncedAt = syncedAt
+          const item = {
+            studentId: i.studentId,
+            classId: i.classId,
+            date: i.date,
+            status: i.status,
+            captureMethod: i.captureMethod,
+            capturedAt: i.capturedAt,
+            capturedAtMs,
+            syncedAt,
+            changeKey: `${now}#${i.date}#${i.studentId}`,
+            clientMutationId: i.clientMutationId,
+            syncAttemptCount: i.syncAttemptCount,
+          }
+          if (i.reasonCode) item.reasonCode = i.reasonCode
+          if (i.captureDeviceId) item.captureDeviceId = i.captureDeviceId
+          return {
+            operation: 'PutItem',
+            key: util.dynamodb.toMapValues({ schoolId: i.schoolId, dateStudent: `${i.date}#${i.studentId}` }),
+            attributeValues: util.dynamodb.toMapValues(item),
+            condition: {
+              expression: 'attribute_not_exists(#key) OR #captured < :captured',
+              expressionNames: { '#key': 'dateStudent', '#captured': 'capturedAtMs' },
+              expressionValues: util.dynamodb.toMapValues({ ':captured': capturedAtMs }),
+              // A re-sent mark differs from the stored one only here: AppSync then returns the stored item.
+              equalsIgnore: ['syncedAt', 'changeKey', 'syncAttemptCount'],
+              consistentRead: true,
+            },
+          }
+        }
+        export function response(ctx) {
+          const id = ctx.args.input.clientMutationId
+          if (ctx.error) {
+            if (ctx.error.type !== 'DynamoDB:ConditionalCheckFailedException') util.error(ctx.error.message, ctx.error.type)
+            const same = !!ctx.result && ctx.result.clientMutationId === id
+            return { clientMutationId: id, duplicate: same, superseded: !same }
+          }
+          // Success with an earlier syncedAt: nothing was written, this mark was already there.
+          return { clientMutationId: id, duplicate: ctx.result.syncedAt !== ctx.stash.syncedAt, superseded: false }
+        }
+
+  # One item per (school, date, learner). A newer capturedAt wins. An older or repeated mark changes
+  # nothing and is still answered as success: duplicate = this very mutation is already stored,
+  # superseded = another mark, captured later or at the same moment, is. A mark for a learner or class
+  # the school doesn't have is refused (UnknownStudent / UnknownClass) and not stored.
+  MarkAttendance:
+    Type: AWS::AppSync::Resolver
+    DependsOn: Schema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      TypeName: Mutation
+      FieldName: markAttendance
+      Kind: PIPELINE
+      PipelineConfig:
+        Functions:
+          - !GetAtt CheckStudent.FunctionId
+          - !GetAtt CheckClass.FunctionId
+          - !GetAtt WriteMark.FunctionId
+      Runtime: { Name: APPSYNC_JS, RuntimeVersion: 1.0.0 }
+      Code: |
+        import { util } from '@aws-appsync/utils'
+        // Input is checked here, before anything is read.
+        export function request(ctx) {
+          const i = ctx.args.input
+          if (!util.matches('^[A-Za-z0-9]{1,32}$', i.schoolId)) util.error('schoolId is not valid', 'ValidationError')
+          const ids = [i.studentId, i.classId]
+          if (ids.some((v) => !util.matches('^[A-Za-z0-9-]{1,64}$', v) || !v.startsWith(`${i.schoolId}-`))) {
+            util.error('studentId and classId must be IDs of this school', 'ValidationError')
+          }
+          if (!util.matches('^[A-Za-z0-9._:-]{1,64}$', i.clientMutationId)) {
+            util.error('clientMutationId is not valid', 'ValidationError')
+          }
+          if (!!i.captureDeviceId && !util.matches('^[A-Za-z0-9._:-]{1,64}$', i.captureDeviceId)) {
+            util.error('captureDeviceId is not valid', 'ValidationError')
+          }
+          if (!['PRESENT', 'LATE', 'ABSENT'].includes(i.status)) {
+            util.error('status must be PRESENT, LATE or ABSENT', 'ValidationError')
+          }
+          if (!['PALM_VEIN', 'QR', 'AUTHORISED_MANUAL'].includes(i.captureMethod)) {
+            util.error('captureMethod must be PALM_VEIN, QR or AUTHORISED_MANUAL', 'ValidationError')
+          }
+          if (!!i.reasonCode && !['ILLNESS', 'FAMILY', 'WEATHER', 'UNKNOWN'].includes(i.reasonCode)) {
+            util.error('reasonCode must be ILLNESS, FAMILY, WEATHER or UNKNOWN', 'ValidationError')
+          }
+          if (i.syncAttemptCount < 0 || i.syncAttemptCount > 1000) {
+            util.error('syncAttemptCount must be 0 to 1000', 'ValidationError')
+          }
+          const now = util.time.nowEpochMilliSeconds()
+          const tomorrow = util.time.epochMilliSecondsToISO8601(now + 86400000).substring(0, 10)
+          // a real calendar date, leap years included
+          const realDate = '^([0-9]{4}-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-8]))|([0-9]{2}(0[48]|[2468][048]|[13579][26])|([02468][048]|[13579][26])00)-02-29)$'
+          if (!util.matches(realDate, i.date) || i.date > tomorrow) {
+            util.error('date must be a real yyyy-mm-dd date, not in the future', 'ValidationError')
+          }
+          const capturedAtMs = util.time.parseISO8601ToEpochMilliSeconds(i.capturedAt)
+          if (capturedAtMs > now + 86400000) {
+            util.error('capturedAt is more than a day in the future (check the phone clock)', 'ValidationError')
+          }
+          // 1577836800000 = 2020-01-01
+          if (capturedAtMs < 1577836800000) util.error('capturedAt is implausibly old', 'ValidationError')
+          return {}
+        }
+        export function response(ctx) {
+          if (ctx.error) util.error(ctx.error.message, ctx.error.type)
+          return ctx.prev.result
+        }
+
+  ListAttendanceChanges:
+    Type: AWS::AppSync::Resolver
+    DependsOn: Schema
+    Properties:
+      ApiId: !GetAtt Api.ApiId
+      TypeName: Query
+      FieldName: listAttendanceChanges
+      DataSourceName: !GetAtt AttendanceDataSource.Name
+      Runtime: { Name: APPSYNC_JS, RuntimeVersion: 1.0.0 }
+      Code: |
+        import { util } from '@aws-appsync/utils'
+        // A school's attendance in the order it was stored, after the change key `after` (exclusive).
+        // The index is eventually consistent: a reader must re-read a recent window for late arrivals.
+        export function request(ctx) {
+          const { schoolId, after, limit, nextToken } = ctx.args
+          const values = { ':s': schoolId }
+          if (after) values[':after'] = after
+          return {
+            operation: 'Query',
+            index: 'changes',
+            query: {
+              expression: after ? 'schoolId = :s AND changeKey > :after' : 'schoolId = :s',
+              expressionValues: util.dynamodb.toMapValues(values),
+            },
+            limit: limit || 100,
+            nextToken,
+            scanIndexForward: true,
+          }
+        }
+        export function response(ctx) {
+          if (ctx.error) util.error(ctx.error.message, ctx.error.type)
+          return { items: ctx.result.items, nextToken: ctx.result.nextToken }
+        }
+
+Outputs:
+  GraphQLUrl:
+    Value: !GetAtt Api.GraphQLUrl
+  ApiId:
+    Value: !GetAtt Api.ApiId

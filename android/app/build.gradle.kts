@@ -53,6 +53,17 @@ android {
         getByName("main") {
             kotlin.srcDirs("src/main/kotlin")
         }
+        // Debug only: cleartext to localhost / 127.0.0.1 (a test service on the developer's PC via `adb reverse`).
+        // Not "src/debug" because the repo's .gitignore ignores every directory with that name.
+        getByName("debug") {
+            manifest.srcFile("src/debugLoopback/AndroidManifest.xml")
+            res.srcDirs("src/debugLoopback/res")
+            // DemoTeacherPins: the real one in debug, an empty one in release (not "src/release": gitignored too).
+            kotlin.srcDirs("src/debugLoopback/kotlin")
+        }
+        getByName("release") {
+            kotlin.srcDirs("src/releaseOnly/kotlin")
+        }
     }
 }
 

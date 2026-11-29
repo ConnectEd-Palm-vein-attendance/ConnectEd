@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Angaza Center brand (see ui/theme/Theme.kt). Used by the launch theme only. -->
+    <color name="angaza_deep">#FF012A33</color>
+    <color name="angaza_dark_teal">#FF024E5D</color>
+    <color name="angaza_teal">#FF21AEBE</color>
+    <color name="window_background">#FFF2F5F6</color>
+</resources>

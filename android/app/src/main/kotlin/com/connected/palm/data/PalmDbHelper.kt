@@ -253,6 +253,15 @@ class PalmDbHelper private constructor(context: Context) :
             addColumnIfMissing(db, "sync_queue", "student_name", "TEXT")
             // Machine-readable why a row is held back from sending (state 'local_only'): NO_CSG_STUDENT_ID.
             addColumnIfMissing(db, "sync_queue", "reason_code", "TEXT")
+            // Which backend gave the row its synced/failed verdict ('sim', or "<url>#<school>"); NULL on
+            // rows from builds that only had the simulator. SyncRepository.activateBackend uses it to
+            // re-queue marks that never reached the configured server, and flags them `requeued` so the
+            // capture-to-synced latency figures leave them out.
+            addColumnIfMissing(db, "sync_queue", "ack_backend", "TEXT")
+            addColumnIfMissing(db, "sync_queue", "requeued", "INTEGER NOT NULL DEFAULT 0")
+            // 1 once a real server may have received the row (claimed for one and not refused outright).
+            // While 0, an Undo can still withdraw the mark even if the simulator already "synced" it.
+            addColumnIfMissing(db, "sync_queue", "server_attempted", "INTEGER NOT NULL DEFAULT 0")
             db.execSQL("CREATE TABLE IF NOT EXISTS sync_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
             // One row per real sync run (FR-05/FR-06 history shown on Sync & Stats); capped to the
             // newest ~50 by SyncRepository. IF NOT EXISTS, so DB_VERSION stays 2.
@@ -263,6 +272,18 @@ class PalmDbHelper private constructor(context: Context) :
                     "retried INTEGER NOT NULL, failed INTEGER NOT NULL, outcome TEXT NOT NULL)"
             )
             db.execSQL("CREATE INDEX IF NOT EXISTS idx_sync_queue_due ON sync_queue(state, next_attempt_at)")
+            // Teacher-added learners sent to the sync server (HubLearnerSync). No foreign key: a row outlives
+            // a removed learner so they are neither created again nor brought back by a roster refresh.
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS hub_learners (" +
+                    "student_id INTEGER PRIMARY KEY, school_id TEXT NOT NULL, mutation_id TEXT, payload TEXT, " +
+                    "csg_id TEXT, hub TEXT, version INTEGER, base_name TEXT, base_admission TEXT, base_class TEXT, " +
+                    "update_id TEXT, update_payload TEXT, rejected TEXT, error TEXT, attempted_at INTEGER, next_attempt_at INTEGER)"
+            )
+            addColumnIfMissing(db, "hub_learners", "failures", "INTEGER NOT NULL DEFAULT 0") // for the per-learner backoff
+            // 1 = a simulator run, hidden from the history unless the simulator is in use. Older runs
+            // predate any real server, hence the default.
+            addColumnIfMissing(db, "sync_runs", "practice", "INTEGER NOT NULL DEFAULT 1")
             db.execSQL("CREATE INDEX IF NOT EXISTS idx_sync_queue_mark ON sync_queue(session_id, student_id)")
 
             // A crash mid-send leaves rows claimed; they were (possibly) transmitted, so keep

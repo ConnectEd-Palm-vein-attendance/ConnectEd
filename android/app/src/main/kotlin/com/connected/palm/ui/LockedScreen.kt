@@ -63,7 +63,7 @@ import kotlinx.coroutines.launch
 
 private enum class LockMode { Home, PinLogin, SetupPick, SetupCreatePin, SetupVerifyPin, SetupPalm }
 
-private const val PIN_LENGTH = 4
+internal const val PIN_LENGTH = 4
 
 @Composable
 private fun lockCardColors() =

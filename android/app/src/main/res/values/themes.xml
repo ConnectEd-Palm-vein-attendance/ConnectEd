@@ -2,9 +2,15 @@
 <resources>
     <!-- Minimal launch theme; all real theming (Material 3) is done in Compose. Light parent so the window
          background behind Compose is never dark-grey on a dark-mode phone (the app palette is
-         always light). -->
+         always light). Angaza colours for the moment before Compose draws. -->
     <style name="Theme.ConnectEdPalm" parent="android:Theme.Material.Light.NoActionBar">
         <!-- Palette is always light; stop OEM force-dark from inverting it. -->
         <item name="android:forceDarkAllowed">false</item>
+        <item name="android:colorPrimary">@color/angaza_dark_teal</item>
+        <item name="android:colorAccent">@color/angaza_teal</item>
+        <!-- Literal (same value as @color/window_background in values/) on purpose: values-night/colors.xml
+             overrides that name with a dark colour, which would make the launch window dark on a
+             dark-mode phone. -->
+        <item name="android:windowBackground">#FFF2F5F6</item>
     </style>
 </resources>

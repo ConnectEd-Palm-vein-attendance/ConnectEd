@@ -66,6 +66,10 @@ fun ConnectEdApp(
     enrol: EnrolViewModel = viewModel(),
     sync: SyncViewModel = viewModel(),
 ) {
+    // Upload straight after a learner is added or edited.
+    LaunchedEffect(session.learnersVersion) { if (session.learnersVersion > 0) sync.kick() }
+    // A learner just got a server ID (or a web edit reached the phone): reload the roster on screen.
+    LaunchedEffect(sync.learnersChanged) { if (sync.learnersChanged > 0) session.reloadRoster() }
     // Palm matches come off the vendor thread via PalmViewModel.matches; collecting here delivers
     // them on the main thread to whichever of login / attendance applies.
     LaunchedEffect(palm, session) { palm.matches.collect { session.onPalmMatch(it) } }

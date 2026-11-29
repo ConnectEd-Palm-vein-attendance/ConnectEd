@@ -129,6 +129,8 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
     val sessionOpen: Boolean get() = attendanceSession?.isOpen == true
     /** Bumped on any session/mark change so the History tab knows to reload. */
     var sessionVersion by mutableStateOf(0); private set
+    /** Bumped when a learner is added or edited, so sync uploads straight away. */
+    var learnersVersion by mutableStateOf(0); private set
 
     // History tab (read-only): class being viewed (null = the active class), its sessions
     // newest first, and the day opened for detail.
@@ -632,8 +634,9 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
                     sounds.reject()
                     return
                 }
-                // The id is this phone's own students.id; only teacher-added (no CSG id) rows qualify.
-                students.firstOrNull { it.id == parsed.localId && it.csgStudentId == null }
+                // The id is this phone's own students.id; only teacher-added rows qualify (with or
+                // without a server ID by now), plus legacy rows that have no CSG id.
+                students.firstOrNull { it.id == parsed.localId && (it.addedByTeacher || it.csgStudentId == null) }
             }
         }
         // No logging of the scanned text or student ids (identifiers; see Consent-Gate-and-Governance).
@@ -742,6 +745,7 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
             return@withLock StudentEdit.Invalid("Couldn't save the learner (database error).")
         }
         if (id < 0) return@withLock StudentEdit.Invalid("Admission no. $adm is already used in this class.")
+        learnersVersion++
         withContext(NonCancellable) { loadRosterLocked() }
         if (e != epoch) return@withLock StudentEdit.Invalid(SESSION_ENDED)
         students.firstOrNull { it.id == id }?.let { StudentEdit.Ok(it) }
@@ -765,6 +769,7 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
         }
         if (saved == null) return@withLock StudentEdit.Invalid("Admission no. $adm is already used in this class.")
         if (saved == false) return@withLock StudentEdit.Invalid("That learner can't be edited.")
+        learnersVersion++
         withContext(NonCancellable) { loadRosterLocked() }
         if (e != epoch) return@withLock StudentEdit.Invalid(SESSION_ENDED)
         students.firstOrNull { it.id == student.id }?.let { StudentEdit.Ok(it) }
